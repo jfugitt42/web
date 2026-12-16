@@ -60,7 +60,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 40px 16px 56px; }
   flex-direction: column;
   gap: 24px;
 }
-.face h2, .notes > h2 {
+.face h2, .grid-cal > h2, .notes > h2 {
   margin: 0;
   font-size: 15px;
   line-height: 20px;
@@ -210,7 +210,118 @@ button {
 }
 button:hover { border-color: var(--ink); }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-#cal-toggle { min-width: 96px; }
+[data-cal="toggle"] { min-width: 96px; }
+
+/* Calendar grid: one gesh as a familiar page, and the whole shar as a map of its 60 gesh. */
+.grid-cal { margin-top: 64px; }
+.grid-cal > h2 { margin-bottom: 8px; }
+.lead {
+  max-width: 640px;
+  margin: 0 auto 32px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--muted);
+  text-align: center;
+  text-wrap: balance;
+}
+.grid-layout { display: grid; gap: 32px 48px; justify-items: center; }
+.card {
+  container-type: inline-size;
+  width: 100%;
+  padding: 20px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--dial);
+}
+.card p { margin: 0; }
+.gesh-card { max-width: 600px; }
+.card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 16px; }
+.card-title { font-size: 15px; line-height: 32px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.card-title b { margin-left: 4px; font: 500 28px/32px var(--mono); letter-spacing: 0; color: var(--ink); }
+.card-sub, .card-foot { font-size: 15px; line-height: 20px; color: var(--muted); }
+.card-foot { margin-top: 14px; }
+.card-foot code { margin: 0 8px 0 2px; font: 500 15px/20px var(--mono); color: var(--ink); }
+.card .buttons { display: flex; gap: 12px; margin-top: 16px; }
+
+/* The page: weekday names across the top, then ten weeks of six days. */
+.page { display: grid; grid-template-columns: 24px repeat(6, minmax(0, 1fr)); align-items: center; row-gap: 2px; }
+.page .wd {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 10px;
+  font-size: clamp(9px, 2.9cqi, 13px);
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.page .wd b { font: 500 13px/18px var(--mono); color: var(--soft); }
+.page .wk { font: 500 12px/16px var(--mono); color: var(--tick); }
+.page .wk.now { color: var(--ink); }
+.page .d { display: flex; justify-content: center; }
+.page .d span {
+  display: grid;
+  place-items: center;
+  width: min(36px, 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 19px;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--soft);
+}
+.page .d.first span { font-weight: 600; color: var(--ink); }
+.page .wd.we, .page .wd.we b, .page .d.we span { color: var(--accent); }
+.page .d.today span { box-shadow: inset 0 0 0 2px var(--accent); color: var(--ink); }
+
+/* The shar: 60 small copies of that page, a spacer year to a row. Dots when narrow, numbers when there is room. */
+.shar { display: grid; grid-template-columns: 14px repeat(6, minmax(0, 1fr)); gap: 5px; align-items: center; }
+.shar .season { overflow: hidden; font-size: clamp(9px, 2.6cqi, 13px); line-height: 16px; text-align: center; color: var(--muted); }
+.shar .yr { font: 500 12px/16px var(--mono); text-align: center; color: var(--tick); }
+.shar .now { color: var(--ink); }
+.mini { padding: 2px; border: 1px solid var(--line); border-radius: 4px; }
+.mini.current { border-color: var(--accent); }
+.mini .mh { font: 500 9px/12px var(--mono); text-align: center; color: var(--muted); }
+.mini.current .mh { color: var(--ink); }
+.mini .mw { display: none; }
+.mini .md { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; }
+.mini .md span { aspect-ratio: 5 / 4; border-radius: 1.5px; background: var(--band-alt); font-size: 0; }
+.mini .md span:nth-child(6n+5), .mini .md span:nth-child(6n) {
+  background: #644D22;
+  background: color-mix(in srgb, var(--accent) 35%, var(--dial));
+}
+.mini .md span.today { position: relative; background: var(--accent); box-shadow: 0 0 0 1.5px var(--dial), 0 0 0 3px var(--accent); }
+
+@container (min-width: 600px) {
+  .shar { grid-template-columns: 20px repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .mini { padding: 3px 4px 5px; border-radius: 6px; }
+  .mini .mh { font-size: 12px; line-height: 18px; }
+  .mini .mw {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin-bottom: 2px;
+    border-radius: 3px;
+    background: var(--band-alt);
+  }
+  .mini .mw span, .mini .md span { font: 500 clamp(8px, 1.4cqi, 13px)/1.4 var(--sans); text-align: center; }
+  .mini .mw span { color: var(--muted); }
+  .mini .md { gap: 0; }
+  .mini .md span { aspect-ratio: auto; border-radius: 999px; background: none; color: var(--muted); }
+  .mini .md span:nth-child(6n+1) { color: var(--ink); }
+  .mini .md span:nth-child(6n+5), .mini .md span:nth-child(6n) {
+    background: none;
+    color: #C48A21;
+    color: color-mix(in srgb, var(--accent) 75%, var(--dial));
+  }
+  .mini .md span.today { background: none; box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--ink); font-weight: 600; }
+}
+
+@media (min-width: 1200px) {
+  .grid-layout { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); align-items: start; }
+}
+@media (min-width: 1200px) and (min-height: 700px) {
+  .gesh-card { position: sticky; top: 24px; }
+}
 
 /* Notes under the clocks. The blocks flow into as many columns as fit. */
 .notes { margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line); }
@@ -240,7 +351,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 @media (min-width: 720px) {
   main { padding: 56px 32px 72px; }
   .intro { margin-bottom: 56px; }
-  .notes { margin-top: 80px; }
+  .grid-cal, .notes { margin-top: 80px; }
 }
 </style>
 </head>
@@ -322,13 +433,43 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 <div class="controls">
 <p>One day passes every 0.4 seconds, one vipala. Amber marks the two weekend days, Marduk and Kayyamanu.</p>
 <div class="buttons">
-<button type="button" id="cal-toggle">Pause</button>
-<button type="button" id="cal-reset">Back to today</button>
+<button type="button" id="cal-toggle" data-cal="toggle">Pause</button>
+<button type="button" id="cal-reset" data-cal="reset">Back to today</button>
 </div>
 </div>
 </section>
 
 </div>
+
+<section class="grid-cal" aria-labelledby="grid-title">
+<h2 id="grid-title">Calendar grid</h2>
+<p class="lead">The same date as the calendar face, on a familiar grid. Every gesh uses this one page of 10 weeks by 6 days, and the circle marks the day.</p>
+
+<div class="grid-layout">
+
+<div class="card gesh-card">
+<div class="card-head">
+<p class="card-title">Gesh <b id="g-gesh">00</b></p>
+<p class="card-sub" id="g-year"></p>
+</div>
+<div class="page" id="gesh-page" aria-hidden="true"></div>
+<p class="card-foot">Circled: <code id="g-short">00.00</code><span id="g-week"></span></p>
+<div class="buttons">
+<button type="button" data-cal="toggle">Pause</button>
+<button type="button" data-cal="reset">Back to today</button>
+</div>
+</div>
+
+<div class="card shar-card">
+<div class="card-head">
+<p class="card-title">Shar <b id="g-shar">00</b></p>
+<p class="card-sub">Each small grid is one gesh. Rows are spacer years, columns are the six gesh of a year.</p>
+</div>
+<div class="shar" id="shar-map" aria-hidden="true"></div>
+</div>
+
+</div>
+</section>
 
 <section class="notes" aria-labelledby="notes-title">
 <h2 id="notes-title">Notes</h2>
@@ -725,10 +866,77 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
     return { weekday: weekday, cells: cells, gesh: gesh, day: day };
   })();
 
+  // ---- Calendar grid: the same date on a familiar page, and the whole shar as a map. ----
+
+  const gridCal = (function () {
+    const page = $('gesh-page');
+    const map = $('shar-map');
+    const box = (cls, inner) => '<div class="' + cls + '">' + inner + '</div>';
+    const spans = (count, text) => Array.from({ length: count }, (_, i) => '<span>' + text(i) + '</span>').join('');
+
+    // One gesh: weekday names across the top, then ten weeks of six days.
+    let html = '<div></div>' + WEEKDAYS.map((name, i) => box(i >= 4 ? 'wd we' : 'wd', '<b>' + i + '</b>' + name)).join('');
+    for (let week = 0; week < 10; week++) {
+      html += box('wk', week);
+      for (let d = 0; d < 6; d++) {
+        html += box(d === 0 ? 'd first' : d >= 4 ? 'd we' : 'd', '<span>' + pad(week * 6 + d) + '</span>');
+      }
+    }
+    page.innerHTML = html;
+
+    // One shar: 60 small copies of that page, a spacer year (six gesh) to a row.
+    const small = box('mw', spans(6, String)) + box('md', spans(60, pad));
+    html = '<div></div>' + SEASONS.map((name) => box('season', name)).join('');
+    for (let year = 0; year < 10; year++) {
+      html += box('yr', year);
+      for (let g = 0; g < 6; g++) {
+        html += box('mini', box('mh', pad(year * 6 + g)) + small);
+      }
+    }
+    map.innerHTML = html;
+
+    const all = (root, selector) => Array.from(root.querySelectorAll(selector));
+    return {
+      days: all(page, '.d'),
+      weeks: all(page, '.wk'),
+      minis: all(map, '.mini'),
+      years: all(map, '.yr'),
+      seasons: all(map, '.season')
+    };
+  })();
+
+  let marked = [];
+  function mark(node, cls) {
+    node.classList.add(cls);
+    marked.push([node, cls]);
+  }
+
+  // Move the circle, and the highlights that help find it, to a date.
+  function updateGrid(shar, gesh, day) {
+    const year = Math.floor(gesh / 6);
+    const season = gesh % 6;
+    const week = Math.floor(day / 6);
+
+    marked.forEach((m) => { m[0].classList.remove(m[1]); });
+    marked = [];
+    mark(gridCal.days[day], 'today');
+    mark(gridCal.weeks[week], 'now');
+    mark(gridCal.minis[gesh], 'current');
+    mark(gridCal.minis[gesh].lastElementChild.children[day], 'today');
+    mark(gridCal.years[year], 'now');
+    mark(gridCal.seasons[season], 'now');
+
+    $('g-gesh').textContent = pad(gesh);
+    $('g-year').textContent = 'Year ' + year + ' \u00b7 ' + SEASONS[season];
+    $('g-short').textContent = pad(gesh) + '.' + pad(day);   // the short date
+    $('g-week').textContent = 'week ' + week + ', ' + WEEKDAYS[day % 6];
+    $('g-shar').textContent = pad(shar);
+  }
+
   const julianDate = (ms) => (ms - NOON_MS) / DAY_MS + JD_AT_UNIX_NOON;
   const blocks = (n) => n + (n === 1 ? ' block' : ' blocks') + ' of six + ';
   const chips = Array.from($('c-weekdays').children);
-  const toggle = $('cal-toggle');
+  const toggles = Array.from(document.querySelectorAll('[data-cal="toggle"]'));
 
   const cal = {
     start: julianDate(Date.now()), // where "today" is
@@ -766,19 +974,25 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
     $('c-gesh-math').textContent = blocks(year) + season + ' \u00b7 ' + SEASONS[season];
 
     chips.forEach((chip, i) => { chip.classList.toggle('today', i === weekday); });
+    updateGrid(date[1], gesh, day);
   }
 
   function setPaused(paused) {
     cal.paused = paused;
     cal.last = Date.now();
-    toggle.textContent = paused ? 'Play' : 'Pause';
+    toggles.forEach((button) => { button.textContent = paused ? 'Play' : 'Pause'; });
   }
 
-  toggle.addEventListener('click', () => { setPaused(!cal.paused); });
-  $('cal-reset').addEventListener('click', () => {
-    cal.start = julianDate(Date.now());
-    cal.elapsed = 0;
-    updateCalendarFace();
+  // The calendar face and the calendar grid carry the same two buttons.
+  toggles.forEach((button) => {
+    button.addEventListener('click', () => { setPaused(!cal.paused); });
+  });
+  document.querySelectorAll('[data-cal="reset"]').forEach((button) => {
+    button.addEventListener('click', () => {
+      cal.start = julianDate(Date.now());
+      cal.elapsed = 0;
+      updateCalendarFace();
+    });
   });
 
   // Start paused for people who have asked their device for less motion.
