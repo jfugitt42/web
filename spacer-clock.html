@@ -424,9 +424,9 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .note b { font-weight: 600; color: var(--ink); }
 .note code { font-family: var(--mono); font-size: 0.875em; color: var(--ink); white-space: nowrap; }
 .note code.eq { white-space: normal; }
-.note a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
-.note a:hover { color: var(--ink); text-decoration-color: var(--accent); }
-.note a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.note a, .notes-foot a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.note a:hover, .notes-foot a:hover { color: var(--ink); text-decoration-color: var(--accent); }
+.note a:focus-visible, .notes-foot a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 .note ul + p { margin: 10px 0 0; }
 .note .run { font: 500 13px/22px var(--mono); color: var(--soft); }
 .note .run span { white-space: nowrap; }
@@ -757,6 +757,7 @@ body > footer a:focus-visible { outline: 2px solid var(--accent); outline-offset
 <li>2030-06-15 18:30:00 UTC = <code>G11.24.04.28/16:18:58</code> (TCB − UTC = 95.34 s)</li>
 <li>2100-01-01 00:00:00 UTC = <code>G11.31.07.49/30:05:23</code> (TCB − UTC = 129.37 s; checks the rate term)</li>
 <li>Each of the four UTC instants sits at least 0.1 s inside its vipala, so the result is the same with or without the TDB term</li>
+<li>The full set, with every leap second, is in the <a href="https://github.com/jfugitt42/spacer-time/blob/main/test-vectors.json" rel="noopener">test vectors file</a></li>
 </ul>
 </article>
 
@@ -893,7 +894,8 @@ body > footer a:focus-visible { outline: 2px solid var(--accent); outline-offset
 </div>
 
 <p class="notes-foot">The clocks on this page read your device's UTC clock and convert it to TCB. Their accuracy is the device clock's.</p>
-<p class="notes-foot">Revision 4 · <code>G11.23.43.12</code> · 17 December 2026</p>
+<p class="notes-foot">The specification, the test vectors and a reference library are in the <a href="https://github.com/jfugitt42/spacer-time" rel="noopener">spacer-time repository</a>.</p>
+<p class="notes-foot">Revision 5 · <code>G11.23.43.12</code> · 17 December 2026</p>
 </section>
 </main>
 
@@ -1071,6 +1073,7 @@ body > footer a:focus-visible { outline: 2px solid var(--accent); outline-offset
       const tail = parts.date.reduce((sum, place) => sum * 60 + place, 0);
       const cycle = Math.pow(60, parts.date.length);   // G42.36 comes round every 3,600 days
       days = isFull(parts) ? tail : tail + Math.round((today - tail) / cycle) * cycle;
+      if (days < 0) { days += cycle; }                 // there are no dates before G00.00.00.00
     }
     const t = parts.time || [];
     return fromCount(days * VIPALA_PER_DAY + ((t[0] || 0) * 60 + (t[1] || 0)) * 60 + (t[2] || 0));
@@ -1487,7 +1490,9 @@ body > footer a:focus-visible { outline: 2px solid var(--accent); outline-offset
   // The two boxes of the converter. Each reader returns { tcb } or { why }.
   function readSpacerBox(text) {
     const parts = parseSpacer(text);
-    return parts.why === undefined ? { tcb: instantOf(parts, utcToTcb(Date.now(), false)), short: !isFull(parts) } : parts;
+    if (parts.why !== undefined) { return parts; }
+    const tcbMs = instantOf(parts, utcToTcb(Date.now(), false));
+    return inRange(tcbMs) ? { tcb: tcbMs, short: !isFull(parts) } : wrong(RANGE);
   }
 
   function readUtcBox(text) {
