@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Spacer Time</title>
-<meta name="description" content="A live base-60 clock and calendar for the whole solar system: one continuous day count with no time zones.">
+<meta name="description" content="A live base-60 clock and calendar for the whole solar system: one continuous day count in Barycentric Coordinate Time, with no time zones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
@@ -24,6 +24,7 @@
   --soft: #C5CEDB;
   --ink: #E6EAF0;
   --accent: #FFB020;
+  --warn: #FF6B5E;
   --sans: 'Barlow Semi Condensed', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -40,9 +41,93 @@ body {
 }
 main { max-width: 1320px; margin: 0 auto; padding: 40px 16px 56px; }
 
-.intro { max-width: 640px; margin: 0 auto 40px; text-align: center; }
+.intro { max-width: 640px; margin: 0 auto 24px; text-align: center; }
 .intro h1 { margin: 0 0 8px; font-size: clamp(30px, 6vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: 0.02em; }
 .intro p { margin: 0; font-size: 17px; line-height: 24px; color: var(--muted); text-wrap: balance; }
+
+/* Mode switch: the live instant, accelerated time, or a chosen instant. */
+.modes {
+  max-width: 640px;
+  margin: 0 auto 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+}
+.seg button { padding: 0 14px; border-color: transparent; }
+.seg button:hover { border-color: var(--line-strong); }
+.seg button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.mode-panel { width: 100%; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 12px; }
+.mode-panel[hidden] { display: none; }
+.field { flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 20px; color: var(--muted); }
+.field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--dial);
+  color: var(--ink);
+  font: 500 16px var(--mono);
+}
+.field input::placeholder { color: var(--tick); }
+.field input[aria-invalid="true"] { border-color: var(--warn); }
+.field input.stale { color: var(--tick); }
+.mode-msg { flex: 1 1 100%; margin: 0; font-size: 15px; line-height: 22px; color: var(--warn); text-align: center; }
+.mode-msg:empty { display: none; }
+.mode-msg.is-note { color: var(--muted); }
+.mode-note, .mode-facts, .mode-approx { margin: 0; font-size: 15px; line-height: 22px; color: var(--muted); text-align: center; text-wrap: balance; }
+.mode-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 24px; }
+.mode-facts b { font: 500 15px/22px var(--mono); color: var(--ink); white-space: nowrap; }
+.mode-approx b { font-weight: 600; color: var(--accent); }
+
+/* Shown whenever the page is not showing the live instant. */
+.tag {
+  display: none;
+  margin-left: 6px;
+  padding: 2px 9px 2px 11px;
+  border-radius: 999px;
+  background: var(--warn);
+  color: var(--bg);
+  font: 600 12px/16px var(--sans);
+  letter-spacing: 0.14em;
+  vertical-align: 1px;
+}
+.not-live .tag { display: inline-block; }
+.flag {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: var(--warn);
+  color: var(--bg);
+}
+.not-live .flag { display: flex; }
+body.not-live { padding-bottom: 120px; }
+.flag-text { margin: 0; font-size: 16px; line-height: 22px; font-weight: 500; text-align: center; }
+.flag-text b { margin-right: 4px; font-weight: 600; letter-spacing: 0.14em; }
+.flag-actions { display: flex; gap: 8px; }
+.flag button { border-color: var(--bg); color: var(--bg); font-weight: 600; }
+.flag button:hover { border-color: var(--bg); background: rgba(11, 15, 23, 0.14); }
+.flag button.primary, .flag button.primary:hover { background: var(--bg); color: var(--ink); }
+.flag button:focus-visible { outline-color: var(--bg); }
+.flag button[hidden] { display: none; }
 
 /* Two faces side by side on a wide screen, stacked on a narrow one. */
 .faces {
@@ -79,6 +164,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 40px 16px 56px; }
 .clock .edge { fill: none; stroke: var(--line); stroke-width: 1.5; }
 .clock .dial { fill: var(--dial); stroke: var(--line); stroke-width: 1.5; }
 .clock .band-label { fill: var(--soft); font: 600 12px var(--sans); letter-spacing: 1.5px; text-anchor: middle; dominant-baseline: central; }
+.clock .band-num { fill: var(--ink); font-size: 15px; }
 .clock .block-num { fill: var(--soft); font: 600 16px var(--sans); text-anchor: middle; dominant-baseline: central; }
 .clock .weekend-arc { fill: none; stroke: var(--accent); stroke-width: 4; }
 .clock .marker { fill: var(--accent); }
@@ -93,20 +179,23 @@ main { max-width: 1320px; margin: 0 auto; padding: 40px 16px 56px; }
 .clock .hand-short { stroke: var(--ink); stroke-width: 10; stroke-linecap: round; }
 .clock .hand-long { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
 .clock .hand-thin { stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+.clock .gone { visibility: hidden; }
 .clock .cap { fill: var(--ink); }
 .clock .cap-dot { fill: var(--accent); }
+.clock .dial-tag { display: none; }
+.not-live .clock .dial-tag { display: inline; }
+.clock .dial-tag rect { fill: var(--warn); }
+.clock .dial-tag text { fill: var(--bg); font: 600 13px var(--sans); letter-spacing: 2.5px; text-anchor: middle; dominant-baseline: central; }
 
-/* Written form under the day face: date / time. It wraps after the slash when space is short. */
+/* Written form under the day face: G, then date / time. It stays on one line and shrinks with the face. */
 .readout {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
   align-items: flex-start;
-  gap: 14px 0.25em;
-  padding: 0 12px;
+  gap: 0.1em;
   font-family: var(--mono);
-  font-size: clamp(30px, 8vw, 40px);
-  font-size: clamp(30px, 6.6cqi, 40px);
+  font-size: clamp(15px, 5.9vw, 40px);
+  font-size: clamp(15px, 6.6cqi, 40px);
   line-height: 1.2;
 }
 .readout .grp { display: flex; align-items: flex-start; gap: 0.1em; }
@@ -117,12 +206,15 @@ main { max-width: 1320px; margin: 0 auto; padding: 40px 16px 56px; }
 .readout .slash { padding: 0 0.15em; }
 .readout .lbl {
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: clamp(8.5px, 0.42em, 13px);
   line-height: 16px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--muted);
+}
+@container (max-width: 400px) {
+  .readout .lbl { letter-spacing: 0.02em; }   /* keeps neighbouring labels apart when a wider fallback font loads */
 }
 
 .legend {
@@ -151,7 +243,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 40px 16px 56px; }
   border-top: 14px solid var(--accent);
 }
 
-/* Slider that turns the amber marker on the day face. */
+/* Slider that sets a longitude and turns the amber marker on the day face to local midday there. */
 .control {
   display: flex;
   flex-wrap: wrap;
@@ -164,7 +256,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 40px 16px 56px; }
 }
 .control input { flex: 1 1 160px; max-width: 260px; min-height: 44px; margin: 0; accent-color: var(--accent); }
 .control input:focus-visible { outline-offset: 0; border-radius: 6px; }
-.control output { min-width: 2ch; font-family: var(--mono); font-weight: 500; color: var(--ink); }
+.control output { min-width: 26ch; font-family: var(--mono); font-weight: 500; text-align: center; color: var(--ink); }
 
 /* What each calendar hand is saying. */
 .decode {
@@ -195,9 +287,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 40px 16px 56px; }
 .weekdays li.weekend { color: var(--accent); }
 .weekdays li.today { background: var(--ink); color: var(--bg); }
 
-.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
-.controls p { flex: 1 1 240px; margin: 0; font-size: 15px; line-height: 20px; color: var(--muted); }
-.controls .buttons { display: flex; gap: 12px; }
+.face-note { margin: 0; font-size: 15px; line-height: 20px; color: var(--muted); text-align: center; }
 button {
   min-height: 44px;
   padding: 0 18px;
@@ -210,7 +300,7 @@ button {
 }
 button:hover { border-color: var(--ink); }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-[data-cal="toggle"] { min-width: 96px; }
+[data-act="pause"] { min-width: 88px; }
 
 /* Calendar grid: one gesh as a familiar page, and the whole shar as a map of its 60 gesh. */
 .grid-cal { margin-top: 64px; }
@@ -241,7 +331,6 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .card-sub, .card-foot { font-size: 15px; line-height: 20px; color: var(--muted); }
 .card-foot { margin-top: 14px; }
 .card-foot code { margin: 0 8px 0 2px; font: 500 15px/20px var(--mono); color: var(--ink); }
-.card .buttons { display: flex; gap: 12px; margin-top: 16px; }
 
 /* The page: weekday names across the top, then ten weeks of six days. */
 .page { display: grid; grid-template-columns: 24px repeat(6, minmax(0, 1fr)); align-items: center; row-gap: 2px; }
@@ -276,8 +365,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 
 /* The shar: 60 small copies of that page, a spacer year to a row. Dots when narrow, numbers when there is room. */
 .shar { display: grid; grid-template-columns: 14px repeat(6, minmax(0, 1fr)); gap: 5px; align-items: center; }
-.shar .season { overflow: hidden; font-size: clamp(9px, 2.6cqi, 13px); line-height: 16px; text-align: center; color: var(--muted); }
-.shar .yr { font: 500 12px/16px var(--mono); text-align: center; color: var(--tick); }
+.shar .col, .shar .yr { font: 500 12px/16px var(--mono); text-align: center; color: var(--tick); }
 .shar .now { color: var(--ink); }
 .mini { padding: 2px; border: 1px solid var(--line); border-radius: 4px; }
 .mini.current { border-color: var(--accent); }
@@ -335,9 +423,33 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .note li::before { content: ''; position: absolute; left: 0; top: 15px; width: 8px; height: 2px; background: var(--tick); }
 .note b { font-weight: 600; color: var(--ink); }
 .note code { font-family: var(--mono); font-size: 0.875em; color: var(--ink); white-space: nowrap; }
+.note code.eq { white-space: normal; }
 .note a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 .note a:hover { color: var(--ink); text-decoration-color: var(--accent); }
 .note a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.note ul + p { margin: 10px 0 0; }
+.note .run { font: 500 13px/22px var(--mono); color: var(--soft); }
+.note .run span { white-space: nowrap; }
+
+/* A small tree of time scales: each scale hangs from the one it is defined from. */
+.note .tree ul { margin: 2px 0 0 13px; padding-left: 16px; border-left: 1.5px solid var(--line-strong); }
+.note .tree li { padding: 5px 0; }
+.note .tree li::before { content: none; }
+.note .tree ul > li::before { content: ''; left: -16px; top: 17px; width: 11px; height: 1.5px; background: var(--line-strong); }
+.note .tree ul > li:last-child::after { content: ''; position: absolute; left: -18px; top: 18.5px; bottom: 0; width: 4px; background: var(--bg); }
+.note .tree .row { display: flex; align-items: baseline; gap: 10px; }
+.note .tree .scale {
+  flex: none;
+  min-width: 46px;
+  padding: 0 6px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 6px;
+  font: 700 13px/21px var(--mono);
+  text-align: center;
+  color: var(--ink);
+}
+.note .tree .scale-root { border-color: var(--accent); color: var(--accent); }
+
 .notes-foot {
   max-width: 640px;
   margin: 28px auto 0;
@@ -347,10 +459,20 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   text-align: center;
   text-wrap: balance;
 }
+.notes-foot + .notes-foot { margin-top: 6px; }
+.notes-foot code { font: 500 13px/20px var(--mono); color: var(--soft); }
+
+/* A footer the site adds after this page's own markup. */
+body > footer { max-width: 1320px; margin: 0 auto; padding: 0 16px 40px; font-size: 15px; line-height: 20px; text-align: center; }
+body > footer p { margin: 0; }
+body > footer a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+body > footer a:hover { color: var(--ink); text-decoration-color: var(--accent); }
+body > footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 
 @media (min-width: 720px) {
   main { padding: 56px 32px 72px; }
-  .intro { margin-bottom: 56px; }
+  body.not-live { padding-bottom: 64px; }
+  .modes { margin-bottom: 56px; }
   .grid-cal, .notes { margin-top: 80px; }
 }
 </style>
@@ -360,18 +482,52 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 
 <header class="intro">
 <h1>Spacer Time</h1>
-<p>A base-60 clock and calendar for the whole solar system. One continuous day count, no time zones, and 00 falls at 12:00 UT.</p>
+<p>A base-60 clock and calendar for the whole solar system: one continuous day count in Barycentric Coordinate Time, with no time zones.</p>
 </header>
+
+<section class="modes" aria-label="Clock mode">
+<div class="seg" role="group" aria-label="Mode">
+<button type="button" data-mode="live" aria-pressed="true">Live</button>
+<button type="button" data-mode="sim" aria-pressed="false">Simulation</button>
+<button type="button" data-mode="explore" aria-pressed="false">Explore</button>
+</div>
+
+<div class="mode-panel" id="panel-sim" hidden>
+<div class="seg" role="group" aria-label="Simulation speed">
+<button type="button" data-speed="60" aria-pressed="false">×60</button>
+<button type="button" data-speed="3600" aria-pressed="false">×3,600</button>
+<button type="button" data-speed="216000" aria-pressed="false">×216,000</button>
+</div>
+<button type="button" data-act="pause">Pause</button>
+</div>
+
+<div class="mode-panel" id="panel-explore" hidden>
+<label class="field">Gregorian date and time (UTC)
+<input id="in-utc" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="2026-11-11 11:58:26.42" aria-describedby="explore-msg">
+</label>
+<label class="field">Spacer Time
+<input id="in-spacer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="G11.23.42.36/00:00:00" aria-describedby="explore-msg">
+</label>
+<p class="mode-msg" id="explore-msg" role="status"></p>
+</div>
+
+<p class="mode-msg" id="link-msg" role="status"></p>
+
+<p class="mode-note" id="mode-note">Live: your device clock (UTC), converted to TCB.</p>
+<p class="mode-facts"><span>TCB − UTC <b id="f-offset">–</b> s</span><span>Vipala since JD 0 (TCB) <b id="f-count">–</b></span></p>
+<p class="mode-approx" id="approx" hidden><b>Approximate:</b> before 1972 there is no leap-second table, so TAI − UTC is held at 10 s. Expect an error of seconds in the 1960s and more further back. Dates before 1582 use the Gregorian calendar run backward.</p>
+</section>
 
 <div class="faces">
 
 <section class="face" aria-labelledby="day-title">
-<h2 id="day-title">Day face</h2>
+<h2 id="day-title">Day face <span class="tag">Not live</span></h2>
 
-<svg class="clock" id="day-dial" viewBox="0 0 600 600" role="img" aria-label="Spacer clock day face: 60 ghati marks with 00 at the top, a ring of six watches, three hands and a date window"></svg>
+<svg class="clock" id="day-dial" viewBox="0 0 600 600" role="img" aria-label="Spacer clock day face: 60 ghati marks with 00 at the top, a ring of six numbered watches, three hands and a date window"></svg>
 
 <div class="readout">
 <div class="grp">
+<span class="sep">G</span>
 <div class="unit"><span class="num" id="d-shargal">00</span><span class="lbl">shar-gal</span></div>
 <span class="sep">.</span>
 <div class="unit"><span class="num" id="d-shar">00</span><span class="lbl">shar</span></div>
@@ -397,14 +553,14 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 </ul>
 
 <div class="control">
-<label class="key" for="midday"><span class="swatch swatch-marker"></span>Local midday marker</label>
-<input id="midday" type="range" min="0" max="59" step="1" value="0">
-<output id="midday-out" for="midday">00</output>
+<label class="key" for="longitude"><span class="swatch swatch-marker"></span>Local midday marker</label>
+<input id="longitude" type="range" min="-180" max="180" step="1" value="0" aria-label="Longitude for the local midday marker, west to the left">
+<output id="longitude-out" for="longitude"></output>
 </div>
 </section>
 
 <section class="face" aria-labelledby="cal-title">
-<h2 id="cal-title">Calendar face</h2>
+<h2 id="cal-title">Calendar face <span class="tag">Not live</span></h2>
 
 <svg class="clock" id="cal-dial" viewBox="0 0 600 600" role="img" aria-label="Spacer calendar face: 60 ticks in ten numbered blocks of six, a long day hand, a short gesh hand and a date window"></svg>
 
@@ -430,19 +586,13 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 <li class="weekend">5 Kayyamanu</li>
 </ul>
 
-<div class="controls">
-<p>One day passes every 0.4 seconds, one vipala. Amber marks the two weekend days, Marduk and Kayyamanu.</p>
-<div class="buttons">
-<button type="button" id="cal-toggle" data-cal="toggle">Pause</button>
-<button type="button" id="cal-reset" data-cal="reset">Back to today</button>
-</div>
-</div>
+<p class="face-note">Amber marks the two weekend days, Marduk and Kayyamanu.</p>
 </section>
 
 </div>
 
 <section class="grid-cal" aria-labelledby="grid-title">
-<h2 id="grid-title">Calendar grid</h2>
+<h2 id="grid-title">Calendar grid <span class="tag">Not live</span></h2>
 <p class="lead">The same date as the calendar face, on a familiar grid. Every gesh uses this one page of 10 weeks by 6 days, and the circle marks the day.</p>
 
 <div class="grid-layout">
@@ -453,17 +603,13 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 <p class="card-sub" id="g-year"></p>
 </div>
 <div class="page" id="gesh-page" aria-hidden="true"></div>
-<p class="card-foot">Circled: <code id="g-short">00.00</code><span id="g-week"></span></p>
-<div class="buttons">
-<button type="button" data-cal="toggle">Pause</button>
-<button type="button" data-cal="reset">Back to today</button>
-</div>
+<p class="card-foot">Circled: <code id="g-short">G00.00</code><span id="g-week"></span></p>
 </div>
 
 <div class="card shar-card">
 <div class="card-head">
 <p class="card-title">Shar <b id="g-shar">00</b></p>
-<p class="card-sub">Each small grid is one gesh. Rows are spacer years, columns are the six gesh of a year.</p>
+<p class="card-sub">Each small grid is one gesh. Rows are spacer years 0–9 and columns are gesh 0–5 of the year.</p>
 </div>
 <div class="shar" id="shar-map" aria-hidden="true"></div>
 </div>
@@ -483,10 +629,10 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 <li><b>Shar-gal:</b> 216,000 days</li>
 <li><b>Shar:</b> 3,600 days</li>
 <li><b>Gesh:</b> 60 days</li>
-<li><b>Day:</b> 86,400 SI seconds exactly</li>
+<li><b>Day:</b> 86,400 seconds of TCB exactly</li>
 <li><b>Ghati:</b> 24 minutes</li>
 <li><b>Pala:</b> 24 seconds</li>
-<li><b>Vipala:</b> 0.4 seconds exactly</li>
+<li><b>Vipala:</b> 0.4 seconds of TCB exactly</li>
 <li><b>Prativipala:</b> about 6.7 milliseconds</li>
 <li><b>Para:</b> about 0.11 milliseconds</li>
 <li><b>Tatpara:</b> about 1.9 microseconds (a day is exactly 60 to the 6th power tatpara)</li>
@@ -495,10 +641,11 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 
 <article class="note">
 <h3>Off-grid units</h3>
-<p>The week and the spacer year are the only units that are not powers of 60.</p>
+<p>The week, the spacer year and the watch are the only units that are not powers of 60.</p>
 <ul>
 <li><b>Week:</b> 6 days (4 work, 2 weekend)</li>
 <li><b>Spacer year:</b> 6 gesh = 60 weeks = 360 days</li>
+<li><b>Watch:</b> 10 ghati, six to a day</li>
 <li>1 gesh = 10 weeks; 1 shar = 10 spacer years</li>
 <li><b>Dropped:</b> century, and the kilo/mega labels</li>
 <li><b>Not reused:</b> second, minute, hour (they keep their SI meanings)</li>
@@ -507,32 +654,109 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 
 <article class="note">
 <h3>Definition</h3>
-<p>Spacer time is a continuous day count from the Julian Day epoch, rolling over at noon UT.</p>
+<p>Spacer Time is a continuous sexagesimal representation of Julian Date expressed in Barycentric Coordinate Time (TCB), as defined by the International Astronomical Union. One Spacer day comprises exactly 86,400 seconds of TCB. All primary subdivisions and multiples of the day are successive integer powers of sixty.</p>
+<p>TCB's origin and rate are fixed by the IAU. TCB read 1977 January 1, 00:00:32.184 at the instant 1977 January 1, 00:00:00 TAI at the geocentre (JD 2443144.5003725). JD 0 is the nominal origin of the numbering, not a measured instant.</p>
 <ul>
-<li><b>Epoch:</b> Julian Day 0 (noon UT, January 1, 4713 BCE, Julian calendar)</li>
-<li>Day rolls over at noon UT, so 00 is approximately Greenwich midday (about a minute off today, and the gap grows slowly because there are no leap seconds)</li>
-<li>No time zones, no leap seconds; counted on atomic time</li>
-<li>A coordinate time that local clocks are steered to (relativity)</li>
-<li>Everything counts from zero (days 0–59, weeks 0–9, day of week 0–5, gesh of year 0–5)</li>
+<li>The day rolls over when the Julian Date reaches a whole number</li>
+<li>00 is near Greenwich midday in this era, not tied to it. In 2026 it falls about 94 s before 12:00 UTC, and it keeps drifting because TCB gains 0.489 s a year on Earth clocks and because Earth's rotation is slowing</li>
+<li>No time zones and no leap seconds</li>
+<li>TCB is chosen on purpose over UTC, TT and TDB: beyond about 1.9 AU a habitat in a near-circular orbit around the Sun keeps time closer to TCB than to Earth. The cost, which is intended, is that Earth clocks drift against Spacer Time</li>
+<li>Everything counts from zero (days 0–59, weeks 0–9, day of week 0–5, gesh of year 0–5, watches 0–5)</li>
+</ul>
+</article>
+
+<article class="note">
+<h3>Clocks against TCB</h3>
+<p>No physical clock ticks TCB; every clock converts to it. This is how slow clocks run against TCB, in microseconds per day.</p>
+<ul>
+<li><b>Earth, sea level:</b> 1,340 (one vipala every 299 days)</li>
+<li><b>Moon:</b> about 1,284</li>
+<li><b>Mars surface:</b> about 852 on average, ranging from about 756 to 967 over a Mars year</li>
+<li><b>Habitat orbiting the Sun:</b> about 640 at 2 AU, about 246 at 5.2 AU and about 43 at 30 AU, ignoring any local gravity well</li>
+<li>Earth's figure is <code>L_B × 86,400 s</code>. The Moon's is Earth's less the 56 that NIST finds between Moon and Earth clocks. The Mars figures follow from its orbit and surface gravity</li>
+<li>Against Earth clocks that puts Mars about 488 fast on average. Ashby and Patla give 488.08 from orbital constants and 477.60 from their fuller numerical comparison (<a href="https://arxiv.org/abs/2507.21388" rel="noopener">paper</a>, <a href="https://www.nist.gov/news-events/news/2025/12/what-time-it-mars-nist-physicists-have-answer" rel="noopener">NIST summary</a>)</li>
+</ul>
+</article>
+
+<article class="note">
+<h3>Time scales</h3>
+<p>Every world's clocks convert to TCB. Each scale below hangs from the one it is defined from.</p>
+<ul class="tree">
+<li><div class="row"><b class="scale scale-root">TCB</b><span>Barycentric Coordinate Time, for the whole solar system. Spacer Time is TCB written in base 60</span></div>
+<ul>
+<li><div class="row"><b class="scale">TCG</b><span>Earth's coordinate time. Slower than TCB by 1,279 µs a day, with a yearly wobble under 2 ms</span></div>
+<ul>
+<li><div class="row"><b class="scale">TT</b><span>Terrestrial Time, for clocks at sea level. Slower than TCG by 60 µs a day</span></div>
+<ul>
+<li><div class="row"><b class="scale">TAI</b><span>Atomic time. TT − 32.184 s</span></div>
+<ul>
+<li><div class="row"><b class="scale">UTC</b><span>Civil time. TAI − 37 s</span></div></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><div class="row"><b class="scale">TCL</b><span>The Moon's coordinate time, defined by the IAU in 2024</span></div></li>
+<li><div class="row"><b class="scale">Mars</b><span>No standard time scale yet</span></div></li>
+</ul>
+</li>
+</ul>
+<p>The steps in From UTC to TCB take a shortcut from TT through TDB, which folds the two rate steps into one.</p>
+</article>
+
+<article class="note">
+<h3>From UTC to TCB</h3>
+<p>The clocks on this page read UTC and convert it in three steps.</p>
+<ul>
+<li><code class="eq">TT = UTC + 32.184 s + (TAI − UTC)</code></li>
+<li><code class="eq">TDB = TT + 0.001657 sin(g) + 0.000014 sin(2g)</code> seconds, where <code class="eq">g = 357.53° + 0.98560028° × (JD_TT − 2451545.0)</code></li>
+<li><code class="eq">TCB = TDB + L_B × (JD_TCB − T0) × 86400 s + 0.0000655 s</code>, where <code class="eq">L_B = 1.550519768e-8</code> and <code class="eq">T0 = 2443144.5003725</code></li>
+<li>In step 3, <code>JD_TDB</code> can stand in for <code>JD_TCB</code> on the right. The difference is under a microsecond this century</li>
+<li>This page includes the TDB term. It is under 2 ms, so a converter that drops it differs only within 2 ms of a vipala edge</li>
+<li>TAI − UTC in seconds, from 00:00 UTC on the date shown: <span class="run"><span>1972-01-01 10;</span> <span>1972-07-01 11;</span> <span>1973-01-01 12;</span> <span>1974-01-01 13;</span> <span>1975-01-01 14;</span> <span>1976-01-01 15;</span> <span>1977-01-01 16;</span> <span>1978-01-01 17;</span> <span>1979-01-01 18;</span> <span>1980-01-01 19;</span> <span>1981-07-01 20;</span> <span>1982-07-01 21;</span> <span>1983-07-01 22;</span> <span>1985-07-01 23;</span> <span>1988-01-01 24;</span> <span>1990-01-01 25;</span> <span>1991-01-01 26;</span> <span>1992-07-01 27;</span> <span>1993-07-01 28;</span> <span>1994-07-01 29;</span> <span>1996-01-01 30;</span> <span>1997-07-01 31;</span> <span>1999-01-01 32;</span> <span>2006-01-01 33;</span> <span>2009-01-01 34;</span> <span>2012-07-01 35;</span> <span>2015-07-01 36;</span> <span>2017-01-01 37</span></span></li>
+<li>The last value is assumed to stay: <a href="https://www.bipm.org/en/cgpm-2026/resolution-5" rel="noopener">CGPM Resolution 5 (2026)</a> makes UTC continuous from 20 May 2027. Before 1972 the conversion is approximate</li>
+<li>Spacer Time reads about 93.6 s ahead of UTC in December 2026, and the gap grows by 0.489 s a year (about 1.2 vipala)</li>
 </ul>
 </article>
 
 <article class="note">
 <h3>Written form</h3>
-<p>Dates use dots, times use colons, and a slash separates them.</p>
+<p>Every Spacer value starts with an uppercase G, attached with no space. Dates use dots, times use colons, and a slash separates them.</p>
 <ul>
-<li><b>Full:</b> <code>shar-gal.shar.gesh.day / </code><wbr><code>ghati:pala:vipala</code></li>
-<li><b>Example:</b> <code>11.23.42.36 / </code><wbr><code>30:00:00</code></li>
-<li><b>Short date:</b> <code>gesh.day</code> (<code>42.36</code>), unambiguous for 3,600 days</li>
-<li><b>Medium date:</b> <code>shar.gesh.day</code> (<code>23.42.36</code>), unambiguous for about 591 Earth years</li>
+<li><b>Full:</b> <code>G</code>, then <code>shar-gal.shar.gesh.day/</code><wbr><code>ghati:pala:vipala</code>, with no spaces around the slash</li>
+<li><b>Example:</b> <code>G11.23.42.36/44:35:00</code></li>
+<li><b>Short date:</b> <code>G42.36</code> (gesh.day), unambiguous for 3,600 days</li>
+<li><b>Medium date:</b> <code>G23.42.36</code> (shar.gesh.day), unambiguous for about 591 Earth years</li>
+<li><b>Time:</b> <code>G44:35:00</code> (ghati:pala:vipala)</li>
+<li><b>Short time:</b> <code>G44:35</code> (ghati:pala)</li>
+<li>A date is shortened from the left and always ends at the day. A time is shortened from the right and always starts at ghati</li>
 <li>Each place is written 00–59 in ordinary digits, so no new numerals are needed</li>
-<li><b>Test value:</b> November 11, 2026, 12:00 UT = <code>11.23.42.36 / </code><wbr><code>00:00:00</code></li>
-<li>Machines store one number: vipala since the epoch (the test value is 531,652,896,000)</li>
-<li>The written form is that number in base 60</li>
-<li>Durations use the same notation</li>
+<li>Truncate, never round: each place shows the unit currently in progress</li>
+<li><b>Why the G:</b> bare Spacer values look like other things. <code>11.23.42.36</code> is a valid IPv4 address, <code>23.42.36</code> a version number, <code>42.36</code> a decimal and <code>10:30:00</code> a clock time. A prefix makes existing parsers fail on the first character instead of misreading</li>
+<li>G stands for gesh (sixty, the base), and both short forms start with a G unit: gesh.day and ghati:pala. S was rejected because <code>S42.36</code> reads as a south latitude</li>
+<li>Machines store one number: vipala since JD 0 (TCB)</li>
+<li>The written form is that number in base 60, after the G</li>
+<li><b>Durations</b> carry a sign after the G: <code>G+02:30:00</code> is 2 ghati 30 pala, and <code>G-00:00:01</code> is one vipala back. Days go before a slash: <code>G+03/02:30:00</code> is 3 days, 2 ghati and 30 pala</li>
+<li><code>G11.23.42.36/44:35:00</code> plus <code>G+03/02:30:00</code> is <code>G11.23.42.39/47:05:00</code></li>
 <li>Messages are stamped with send time (light delay)</li>
 <li>No place goes above 59; when the leading place fills, a new place is added in front of it (the shunutag place comes next, around the year 30,800 CE)</li>
-<li>Finer precision adds places after vipala: prativipala, para, tatpara, then unnamed places</li>
+<li>Finer precision adds places after vipala, each behind another colon: prativipala, para, tatpara, then unnamed places. <code>G44:35:00:12</code> is 12 prativipala past <code>G44:35:00</code></li>
+<li>The converter on this page reads four date places and time to the vipala. The notation allows more in both directions</li>
+</ul>
+</article>
+
+<article class="note">
+<h3>Test vectors</h3>
+<p>A converter should reproduce all of these.</p>
+<ul>
+<li><code>G11.23.42.36/00:00:00</code> = vipala 531,652,896,000 exactly</li>
+<li>That vipala opens a day. It begins at 2026-11-11 11:58:26.4202 UTC, or 26.4189 without the TDB term</li>
+<li>2026-11-11 11:58:26.60 UTC = <code>G11.23.42.36/00:00:00</code> (TCB − UTC = 93.58 s)</li>
+<li>2000-01-01 12:00:00 UTC = <code>G11.20.59.05/00:03:08</code> (TCB − UTC = 75.44 s; checks the leap table)</li>
+<li>2030-06-15 18:30:00 UTC = <code>G11.24.04.28/16:18:58</code> (TCB − UTC = 95.34 s)</li>
+<li>2100-01-01 00:00:00 UTC = <code>G11.31.07.49/30:05:23</code> (TCB − UTC = 129.37 s; checks the rate term)</li>
+<li>Each of the four UTC instants sits at least 0.1 s inside its vipala, so the result is the same with or without the TDB term</li>
 </ul>
 </article>
 
@@ -541,13 +765,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 <p>The calendar is perpetual: every gesh, spacer year and shar has the same layout.</p>
 <ul>
 <li>Every gesh starts on day 0 of the week</li>
-<li><b>Gesh 0:</b> Vasanta (spring)</li>
-<li><b>Gesh 1:</b> Grishma (summer)</li>
-<li><b>Gesh 2:</b> Varsha (monsoon)</li>
-<li><b>Gesh 3:</b> Sharad (autumn)</li>
-<li><b>Gesh 4:</b> Hemanta (early winter)</li>
-<li><b>Gesh 5:</b> Shishira (winter)</li>
-<li>Ritu names are labels only (the year drifts about 5 days a year against Earth's seasons)</li>
+<li>The six gesh of a spacer year are numbered 0–5 and have no season names</li>
+<li>The 360-day year slips about 5.24 days a year against Earth's seasons, so a season name would lap the real seasons every 69 years or so, and the system is for places that have no seasons</li>
 <li>One calendar page forever: a single grid of 10 weeks by 6 days is the entire calendar</li>
 </ul>
 </article>
@@ -577,19 +796,21 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 <h3>Six watches</h3>
 <p>A day is six watches of 10 ghati each, starting at 00 and the same everywhere. Watches are fixed, so crews do not rotate.</p>
 <ul>
-<li><b>Afternoon:</b> 00–10</li>
-<li><b>Evening:</b> 10–20</li>
-<li><b>First:</b> 20–30</li>
-<li><b>Middle:</b> 30–40</li>
-<li><b>Morning:</b> 40–50</li>
-<li><b>Forenoon:</b> 50–60</li>
-<li>The names are traditional labels; they describe the sun only near Greenwich</li>
+<li><b>Watch 0:</b> 00–10, Afternoon</li>
+<li><b>Watch 1:</b> 10–20, Evening</li>
+<li><b>Watch 2:</b> 20–30, First</li>
+<li><b>Watch 3:</b> 30–40, Middle</li>
+<li><b>Watch 4:</b> 40–50, Morning</li>
+<li><b>Watch 5:</b> 50–60, Forenoon</li>
+<li>The watch number is the first ghati digit: <code>G44:35:00</code> is in watch 4</li>
+<li>The names are nicknames. On a habitat that sets its lights by Spacer Time, 00 is local midday, so the names are true there. They only misfire on Earth and Mars, where local time runs alongside anyway</li>
+<li>On such a habitat the date changes at midday. It runs around the clock, so the change lands in someone's shift wherever it is put</li>
 </ul>
 </article>
 
 <article class="note">
 <h3>Earth conversions</h3>
-<p>One hour is exactly 2.5 ghati.</p>
+<p>The 2.5 rule: one hour is 2.5 ghati, one minute is 2.5 pala and one second is 2.5 vipala.</p>
 <ul>
 <li>5 ghati = 2 hours</li>
 <li>10 ghati = 4 hours = one watch</li>
@@ -598,6 +819,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 <li>1 shar-gal ≈ 591.4 Earth years</li>
 <li>1 shunutag ≈ 35,500 Earth years</li>
 <li>20 ghati = 8 hours, so a day splits evenly into work, leisure and sleep (the 20-20-20 day)</li>
+<li>These conversions are exact for TCB seconds only. An hour on an Earth clock is longer by 1.55 parts in 100 million</li>
 </ul>
 </article>
 
@@ -617,8 +839,12 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 <p>Two faces share one 60-tick dial: a day face for the time and a calendar face for the date.</p>
 <ul>
 <li><b>Day face:</b> three hands (ghati, pala, vipala), date shown in digits</li>
-<li>00 at the top, approximately Greenwich midday, 30 at the bottom</li>
-<li>Watch ring is fixed to the dial; a separate rotating marker shows local midday on Earth and Mars</li>
+<li>00 at the top and 30 at the bottom; 00 is near Greenwich midday in this era</li>
+<li>Watch ring is fixed to the dial; a separate rotating marker shows local midday</li>
+<li>The marker sits at the Spacer time of day when local mean solar noon occurs: (west longitude / 6) ghati + (TCB − UT1) / 1440 ghati, taken mod 60, with east longitudes negative. The second term is 0.065 ghati in 2026</li>
+<li>UT1 is time by Earth's rotation. This page uses UTC in its place: the two agree within a second today, and continuous UTC may drift up to an hour from UT1</li>
+<li>Sun-position math stays on Earth's own time scales, and only the final reading is converted</li>
+<li>On this page the marker is set by an Earth longitude. Mars needs its own solar-time calculation, which is not here</li>
 <li><b>Calendar face:</b> same dial, numbered by sixes, in ten blocks of six</li>
 <li><b>Long hand:</b> day of the gesh; its block is the week</li>
 <li><b>Short hand:</b> gesh of the shar; its block is the spacer year</li>
@@ -627,13 +853,13 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 
 <article class="note">
 <h3>Scope</h3>
-<p>Spacer time works alone everywhere except Earth and the surface of Mars.</p>
+<p>Spacer Time works alone everywhere except Earth and the surface of Mars.</p>
 <ul>
-<li><b>Spacer time alone:</b> stations, ships, sealed habitats</li>
+<li><b>Spacer Time alone:</b> stations, ships, sealed habitats</li>
 <li><b>Days too long to live by:</b> the Moon (29.5 days), Mercury (176 days), Titan (16 days), Callisto (17 days)</li>
 <li><b>Days too short to live by:</b> Ceres (about 9 hours), Vesta (about 5 hours)</li>
 <li>Mars surface crews also track local sunlight</li>
-<li>Mars sol = 61.65 ghati; sunrise slips 1.65 ghati a day, a full cycle about every 36 days</li>
+<li>Mars sol = 61.65 ghati; local solar time slips 1.65 ghati per sol, a full cycle every 36.4 sols, which is 37.4 days</li>
 <li>Earth keeps the Gregorian calendar alongside for seasons</li>
 </ul>
 </article>
@@ -645,7 +871,6 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 <li><b>Below the day:</b> Indian astronomy (ghati, pala, vipala, prativipala, para, tatpara)</li>
 <li><b>Above the day:</b> Sumerian number words (gesh, shar, shar-gal, shunutag)</li>
 <li><b>Weekdays:</b> Babylonian names for the planets, with the Sumerian word Ki for Earth</li>
-<li><b>Gesh of the year:</b> the six Indian seasons (ritu)</li>
 <li><b>"Saros" avoided:</b> it already means the eclipse cycle</li>
 <li><b>Shunutag:</b> shortened from the Sumerian shar-gal shu-nu-tag, usually read "the great shar that is not touched" (<a href="https://arxiv.org/pdf/2207.12102v2" rel="noopener">source</a>); the reading of its last word is disputed (<a href="https://www.cambridge.org/core/journals/iraq/article/untouchable-or-unrepeatable-the-upper-end-of-the-old-babylonian-metrological-systems-for-capacity-and-area/DDEBA01B8A6CFEDCA46DDC22CC540B24" rel="noopener">source</a>); the short form is a modern coinage</li>
 <li><b>Weekday names checked:</b> Nabu (Mercury), Ishtar (Venus), Marduk (Jupiter) and Kayyamanu (Saturn) match scholarly sources (<a href="https://academic.oup.com/edited-volume/62111/chapter/549101768" rel="noopener">Oxford Research Encyclopedia of Planetary Science</a>, <a href="https://userpage.fu-berlin.de/ossendrijver/isaw-1.pdf" rel="noopener">Ossendrijver lecture notes</a>)</li>
@@ -659,43 +884,245 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 <article class="note">
 <h3>Future considerations</h3>
 <ul>
-<li><b>Longitude rule:</b> Earth turns 6 degrees per ghati, 6 arcminutes per pala and 6 arcseconds per vipala, so a bezel setting on Earth is the longitude divided by 6</li>
-<li><b>Distance as time:</b> light delay written in the same notation as a duration (the Sun is about <code>20:48</code> away in pala:vipala, the Moon about 3 vipala, Mars always under one ghati)</li>
+<li><b>Longitude rule:</b> Earth turns 6 degrees per ghati, 6 arcminutes per pala and 6 arcseconds per vipala, so as a rule of thumb a bezel setting on Earth is the west longitude divided by 6. The exact setting adds the TCB − UT1 offset, 0.065 ghati in 2026</li>
+<li><b>Distance as time:</b> light delay written as a duration. From Earth the Sun is about <code>G+00:20:47</code> away and the Moon about <code>G+00:00:03</code>, and Mars is always under one ghati</li>
+<li>A Mars setting for the local midday marker</li>
+<li>A calculator for durations</li>
 </ul>
 </article>
 </div>
 
-<p class="notes-foot">The clocks on this page read your device's clock, which follows UTC. The count described in these notes runs on atomic time, so a reference clock would differ by about a minute.</p>
+<p class="notes-foot">The clocks on this page read your device's UTC clock and convert it to TCB. Their accuracy is the device clock's.</p>
+<p class="notes-foot">Revision 4 · <code>G11.23.43.12</code> · 17 December 2026</p>
 </section>
 </main>
+
+<div class="flag" id="flag">
+<p class="flag-text" role="status"><b>NOT LIVE</b> <span id="flag-detail"></span></p>
+<div class="flag-actions">
+<button type="button" data-act="pause" id="flag-pause" hidden>Pause</button>
+<button type="button" class="primary" data-mode="live">Return to live</button>
+</div>
+</div>
 
 <script>
 (function () {
   'use strict';
 
-  // Spacer time is the Julian day number written in base 60, with the day
-  // turning over at 12:00 UT. Each unit is 60 of the one below it:
-  // shar-gal . shar . gesh . day / ghati : pala : vipala
+  // Spacer Time is the Julian Date in Barycentric Coordinate Time (TCB), written in base 60:
+  //   G shar-gal . shar . gesh . day / ghati : pala : vipala
+  // One Spacer day is exactly 86,400 seconds of TCB. The day turns over when the Julian Date
+  // reaches a whole number, and each unit is 60 of the one below it.
   //
-  // This page reads the device clock, which follows UTC. The day count is
-  // defined on atomic time with no leap seconds, so a reference clock would
-  // differ from this one by the leap seconds added so far (roughly a minute).
+  // No clock ticks TCB, so this page reads the device clock (UTC) and converts:
+  //   TT  = UTC + 32.184 s + (TAI - UTC)
+  //   TDB = TT + 0.001657 sin(g) + 0.000014 sin(2g) s, where g = 357.53 deg + 0.98560028 deg x (JD_TT - 2451545.0)
+  //   TCB = TDB + L_B x (JD_TCB - T0) x 86400 s + 0.0000655 s
+  //
+  // Every instant below is a count of milliseconds from 1970-01-01 00:00 on its own time scale,
+  // the way a JavaScript Date counts UTC. On any scale, Julian Date = 2440587.5 + ms / 86,400,000.
+  // A UTC count cannot hold a leap second (23:59:60), so a UTC reading carries a flag for it.
 
-  const DAY_MS = 86400000;         // one day
-  const GHATI_MS = DAY_MS / 60;    // 24 minutes
-  const VIPALA_MS = 400;           // 0.4 seconds
+  const DAY_MS = 86400000;
+  const GHATI_MS = DAY_MS / 60;                        // 24 minutes
+  const VIPALA_MS = 400;                               // 0.4 seconds
+  const VIPALA_PER_DAY = 216000;
   const NOON_MS = DAY_MS / 2;
-  const JD_AT_UNIX_NOON = 2440588; // Julian day number that began at 12:00 UT on 1 January 1970
+  const JD_AT_UNIX_NOON = 2440588;                     // the Julian day number that began at 12:00 on 1 January 1970
+  const JD0_MS = NOON_MS - JD_AT_UNIX_NOON * DAY_MS;   // JD 0, the nominal origin of the numbering
+  const LIMIT_MS = JD0_MS + 12960000 * DAY_MS;         // 60^4 days: the four date places run out, around the year 30,800
+
+  const L_B = 1.550519768e-8;
+  const T0_MS = Date.UTC(1977, 0, 1) + 32184;          // T0 = JD 2443144.5003725
+  const TDB0_MS = 0.0655;
+  const TT_MINUS_TAI_MS = 32184;
+  const J2000_MS = Date.UTC(2000, 0, 1, 12);           // JD 2451545.0
+
+  // TAI - UTC in seconds, from 00:00 UTC on the first of the month shown. The last value is kept for
+  // every later date: leap seconds end on 20 May 2027. Before 1972 the page holds 10 s and calls the
+  // result approximate.
+  const LEAPS = [
+    [1972, 1, 10], [1972, 7, 11], [1973, 1, 12], [1974, 1, 13], [1975, 1, 14], [1976, 1, 15], [1977, 1, 16],
+    [1978, 1, 17], [1979, 1, 18], [1980, 1, 19], [1981, 7, 20], [1982, 7, 21], [1983, 7, 22], [1985, 7, 23],
+    [1988, 1, 24], [1990, 1, 25], [1991, 1, 26], [1992, 7, 27], [1993, 7, 28], [1994, 7, 29], [1996, 1, 30],
+    [1997, 7, 31], [1999, 1, 32], [2006, 1, 33], [2009, 1, 34], [2012, 7, 35], [2015, 7, 36], [2017, 1, 37]
+  ].map((row) => [Date.UTC(row[0], row[1] - 1, 1), row[2] * 1000]);
+  const TABLE_START_MS = LEAPS[0][0];
+  const BEFORE_TABLE_MS = 10000;
 
   const WATCHES = ['Afternoon', 'Evening', 'First', 'Middle', 'Morning', 'Forenoon'];
   const WEEKDAYS = ['Nabu', 'Ishtar', 'Ki', 'Erra', 'Marduk', 'Kayyamanu'];
-  const SEASONS = ['Vasanta', 'Grishma', 'Varsha', 'Sharad', 'Hemanta', 'Shishira'];
+  const DASH = '\u2013\u2013';
 
   const $ = (id) => document.getElementById(id);
   const pad = (n) => (n < 10 ? '0' : '') + n;
+  const wrap = (value, size) => ((value % size) + size) % size;
 
-  // The four date places of a whole day count: shar-gal, shar, gesh, day.
-  const places = (n) => [Math.floor(n / 216000), Math.floor(n / 3600) % 60, Math.floor(n / 60) % 60, n % 60];
+  // ---- Time scales. ----
+
+  function taiMinusUtc(utcMs) {
+    for (let i = LEAPS.length - 1; i >= 0; i--) {
+      if (utcMs >= LEAPS[i][0]) { return LEAPS[i][1]; }
+    }
+    return BEFORE_TABLE_MS;
+  }
+
+  // A reading inside a leap second is given as the 23:59:59 before it, with leap set.
+  const utcToTai = (utcMs, leap) => utcMs + taiMinusUtc(utcMs) + (leap ? 1000 : 0);
+
+  function taiToUtc(taiMs) {
+    for (let i = LEAPS.length - 1; i >= 0; i--) {
+      if (taiMs - LEAPS[i][1] >= LEAPS[i][0]) { return { ms: taiMs - LEAPS[i][1], leap: false }; }
+      // The second before a table entry takes effect is a leap second.
+      if (i > 0 && taiMs - LEAPS[i - 1][1] >= LEAPS[i][0]) { return { ms: taiMs - LEAPS[i - 1][1] - 1000, leap: true }; }
+    }
+    return { ms: taiMs - BEFORE_TABLE_MS, leap: false };
+  }
+
+  // TDB - TT in milliseconds: a yearly wobble from Earth's eccentric orbit, under 2 ms.
+  function tdbMinusTt(ms) {
+    const g = (357.53 + 0.98560028 * (ms - J2000_MS) / DAY_MS) * Math.PI / 180;
+    return 1.657 * Math.sin(g) + 0.014 * Math.sin(2 * g);
+  }
+
+  function taiToTcb(taiMs) {
+    const ttMs = taiMs + TT_MINUS_TAI_MS;
+    const tdbMs = ttMs + tdbMinusTt(ttMs);
+    // JD_TCB sits on both sides of the definition, so solve it for TCB - TDB.
+    return tdbMs + (L_B * (tdbMs - T0_MS) + TDB0_MS) / (1 - L_B);
+  }
+
+  function tcbToTai(tcbMs) {
+    const tdbMs = tcbMs - (L_B * (tcbMs - T0_MS) + TDB0_MS);
+    // Reading the wobble at TDB instead of TT changes it by under a picosecond.
+    return tdbMs - tdbMinusTt(tdbMs) - TT_MINUS_TAI_MS;
+  }
+
+  const utcToTcb = (utcMs, leap) => taiToTcb(utcToTai(utcMs, leap));
+
+  // ---- Reading and writing Spacer values. ----
+
+  // Break a TCB instant into its places. Truncate, never round: each place shows the unit in progress.
+  function read(tcbMs) {
+    const sinceNoon = tcbMs - NOON_MS;               // the Julian Date reaches a whole number at 12:00
+    const whole = Math.floor(sinceNoon / DAY_MS);
+    const ms = sinceNoon - whole * DAY_MS;           // milliseconds into the Spacer day
+    const days = whole + JD_AT_UNIX_NOON;            // the Julian day number
+    const v = Math.floor(ms / VIPALA_MS);            // whole vipala into the day
+    return {
+      days: days,
+      ms: ms,
+      count: days * VIPALA_PER_DAY + v,              // the machine number: vipala since JD 0 (TCB)
+      date: [Math.floor(days / 216000), Math.floor(days / 3600) % 60, Math.floor(days / 60) % 60, days % 60],
+      time: [Math.floor(v / 3600), Math.floor(v / 60) % 60, v % 60]
+    };
+  }
+
+  // The instant at which a vipala count begins.
+  const fromCount = (count) => JD0_MS + count * VIPALA_MS;
+  const inRange = (tcbMs) => tcbMs >= JD0_MS && tcbMs < LIMIT_MS;
+
+  // The canonical written form: G, the date, a slash and the time, with no spaces.
+  const written = (r) => 'G' + r.date.map(pad).join('.') + '/' + r.time.map(pad).join(':');
+
+  // Read what a person wrote as a Spacer value: the full form, a date alone, or a short form.
+  // A date is shortened from the left and ends at the day (G42.36). A time is shortened from the
+  // right and starts at ghati (G44:35). A missing or lowercase g and spaces around the slash are forgiven.
+  // Returns { date, time } holding the places given, or { why } saying what is wrong. "sure" marks a
+  // value that is complete and wrong, as opposed to one that may still be half typed.
+  const PLACE_NAMES = ['Shar-gal', 'Shar', 'Gesh', 'Day', 'Ghati', 'Pala', 'Vipala'];
+  const SPACER_SHAPE = 'A Spacer value looks like G11.23.42.36/44:35:00.';
+  const RANGE = 'That date is outside G00.00.00.00 to G59.59.59.59, which run from -4713-11-24 to 30771-03-05.';
+  const wrong = (why) => ({ why: why, sure: true });
+
+  function parseSpacer(text) {
+    const body = text.trim().replace(/^[Gg]\s*/, '').replace(/\s*\/\s*/, '/');
+    if (/^[+\-\u2212]/.test(body)) { return wrong('That is a duration. This box takes a date, a time or both.'); }
+    const halves = body.split('/');
+    const lone = halves.length === 1;
+    const dateText = lone && body.indexOf(':') >= 0 ? '' : halves[0];
+    const timeText = lone ? (dateText ? '' : body) : halves[1];
+    if (halves.length > 2 || !/^(\d+(\.\d+)*)?$/.test(dateText) || !/^(\d+(:\d+)*)?$/.test(timeText) ||
+        (lone ? !body : !dateText || !timeText)) {
+      return { why: SPACER_SHAPE };
+    }
+    const date = dateText ? dateText.split('.') : [];
+    const time = timeText ? timeText.split(':') : [];
+    if (date.concat(time).some((place) => place.length !== 2)) { return { why: 'Write every place with two digits, 00 to 59.' }; }
+    if (date.length === 1) { return { why: 'A date needs at least gesh and day, as in G42.36.' }; }
+    if (time.length === 1) { return { why: 'A time needs at least ghati and pala, as in G44:35.' }; }
+    if (date.length > 4) { return wrong('This page reads four date places. The notation allows more.'); }
+    if (time.length > 3) { return wrong('This page reads time to the vipala. Leave off the finer places.'); }
+    const names = PLACE_NAMES.slice(4 - date.length, 4 + time.length);
+    const values = date.concat(time).map(Number);
+    const bad = values.findIndex((value) => value > 59);
+    if (bad >= 0) { return wrong(names[bad] + ' must be between 00 and 59.'); }
+    return { date: dateText ? values.slice(0, date.length) : null, time: timeText ? values.slice(date.length) : null };
+  }
+
+  const isFull = (parts) => parts.date !== null && parts.date.length === 4;
+
+  // The instant a written value names. A short form leaves out its leading places, and they are read
+  // from "now": the nearest date that ends in the places given, or today for a time alone.
+  function instantOf(parts, nowMs) {
+    const today = read(nowMs).days;
+    let days = today;
+    if (parts.date) {
+      const tail = parts.date.reduce((sum, place) => sum * 60 + place, 0);
+      const cycle = Math.pow(60, parts.date.length);   // G42.36 comes round every 3,600 days
+      days = isFull(parts) ? tail : tail + Math.round((today - tail) / cycle) * cycle;
+    }
+    const t = parts.time || [];
+    return fromCount(days * VIPALA_PER_DAY + ((t[0] || 0) * 60 + (t[1] || 0)) * 60 + (t[2] || 0));
+  }
+
+  // A Gregorian date and time in UTC, such as 2026-11-11 11:58:26.42. The time may be left off.
+  // Returns a UTC reading, or { why }. Seconds may be 60 only in a leap second that happened.
+  const UTC_FORM = /^\s*([+-]?\d{1,6})-(\d{1,2})-(\d{1,2})(?:[T\s]\s*(\d{1,2}):(\d\d)(?::(\d\d)(?:[.,](\d{1,6}))?)?)?\s*(?:Z|UTC)?\s*$/i;
+  const UTC_SHAPE = 'A date looks like 2026-11-11 11:58:26.42, in UTC.';
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  function parseUtc(text) {
+    const m = UTC_FORM.exec(text);
+    if (!m) { return { why: UTC_SHAPE }; }
+    const year = Number(m[1]);
+    const month = Number(m[2]);
+    const day = Number(m[3]);
+    const hour = Number(m[4] || 0);
+    const minute = Number(m[5] || 0);
+    const second = Number(m[6] || 0);
+    const leapYear = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+    const length = [31, leapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1];
+    if (month < 1 || month > 12) { return wrong('Months run from 01 to 12.'); }
+    if (day < 1) { return wrong('Days start at 01.'); }
+    if (day > length) { return wrong(MONTHS[month - 1] + ' ' + year + ' has ' + length + ' days.'); }
+    if (hour > 23) { return wrong('Hours run from 00 to 23.'); }
+    if (minute > 59) { return wrong('Minutes run from 00 to 59.'); }
+    if (second > 60) { return wrong('Seconds run from 00 to 59.'); }
+    const leap = second === 60;
+    const date = new Date(Date.UTC(2000, 0, 1, hour, minute, leap ? 59 : second));
+    date.setUTCFullYear(year, month - 1, day);
+    if (leap && !LEAPS.some((row, i) => i > 0 && row[0] === date.getTime() + 1000)) { return wrong('No leap second occurred at that time.'); }
+    const ms = date.getTime() + Number(((m[7] || '') + '000000').slice(0, 6)) / 1000;
+    return Number.isFinite(ms) ? { ms: ms, leap: leap } : wrong(RANGE);
+  }
+
+  function utcText(utc) {
+    const date = new Date(utc.ms);
+    const year = date.getUTCFullYear();
+    return (year < 0 ? '-' : '') + String(Math.abs(year)).padStart(4, '0') +
+      '-' + pad(date.getUTCMonth() + 1) + '-' + pad(date.getUTCDate()) +
+      ' ' + pad(date.getUTCHours()) + ':' + pad(date.getUTCMinutes()) + ':' + pad(date.getUTCSeconds() + (utc.leap ? 1 : 0)) +
+      '.' + pad(Math.floor(date.getUTCMilliseconds() / 10));
+  }
+
+  // The first hundredth of a second of UTC inside the vipala that begins at tcbMs, so that typing
+  // the result back in returns the same Spacer value. TAI and UTC differ by whole seconds.
+  function utcInside(tcbMs) {
+    let taiMs = Math.ceil(tcbToTai(tcbMs) / 10) * 10;
+    if (taiToTcb(taiMs) < tcbMs) { taiMs += 10; }
+    return taiToUtc(taiMs);
+  }
 
   // ---- Drawing helpers. Both dials are 600 x 600 with the center at 300, 300. ----
 
@@ -768,6 +1195,13 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
     return cells;
   }
 
+  // Drawn inside each dial and shown whenever the page is not live, so a picture of the dial alone says so.
+  function dialTag(root) {
+    const group = draw('g', { class: 'dial-tag' }, root);
+    draw('rect', { x: 246, y: 440, width: 108, height: 26, rx: 13 }, group);
+    label(group, 'dial-tag-text', 301.25, 453.5, 'NOT LIVE');
+  }
+
   const hand = (root, cls, tail, reach) =>
     draw('line', { class: cls, x1: 300, y1: 300 + tail, x2: 300, y2: 300 - reach }, root);
 
@@ -776,18 +1210,21 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
     draw('circle', { class: 'cap-dot', cx: 300, cy: 300, r: 3.5 }, root);
   }
 
-  // ---- Day face: live time. ----
+  // ---- Day face: the time of day. ----
 
   const dayFace = (function () {
     const root = $('day-dial');
 
-    // Six fixed watches of 10 ghati each, the same everywhere.
+    // Six fixed watches of 10 ghati each, the same everywhere. The number is the first ghati digit,
+    // and the name is a nickname.
     ring(root, 6);
     WATCHES.forEach((name, i) => {
       const mid = i * 60 + 30;
       const lower = mid > 90 && mid < 270; // flip the lower labels so they read upright
-      label(root, 'band-label', 300, lower ? 577 : 23, name.toUpperCase())
-        .setAttribute('transform', turn(lower ? mid - 180 : mid));
+      const text = label(root, 'band-label', 300, lower ? 577 : 23, '');
+      text.setAttribute('transform', turn(lower ? mid - 180 : mid));
+      draw('tspan', { class: 'band-num' }, text).textContent = String(i);
+      draw('tspan', {}, text).textContent = ' \u00b7 ' + name.toUpperCase();
     });
 
     ticks(root, (i) => (i % 5 === 0 ? 'major' : ''));
@@ -795,52 +1232,19 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
     label(root, 'wordmark', 303, 204, 'SPACER');
     const watch = label(root, 'status', 301, 230, '');
     const cells = dateWindow(root);
+    dialTag(root);
     const ghati = hand(root, 'hand-short', 26, 140);
     const pala = hand(root, 'hand-long', 36, 216);
     const vipala = hand(root, 'hand-thin', 52, 234);
     cap(root);
 
-    // Local midday marker. It rides outside the ring so it never covers a watch name.
+    // Local midday marker. It rides outside the ring so it never covers a watch label.
     const marker = draw('polygon', { class: 'marker', points: '300,12 290,-10 310,-10' }, root);
 
     return { marker: marker, watch: watch, cells: cells, ghati: ghati, pala: pala, vipala: vipala };
   })();
 
-  const dayText = ['d-shargal', 'd-shar', 'd-gesh', 'd-day', 'd-ghati', 'd-pala', 'd-vipala'].map($);
-  let shownVipala = -1;
-
-  function updateDayFace(now) {
-    const sinceNoon = now - NOON_MS;                  // shift so the day turns over at 12:00 UT
-    const count = Math.floor(sinceNoon / VIPALA_MS);  // whole vipala so far
-    if (count === shownVipala) { return; }
-    shownVipala = count;
-
-    const days = Math.floor(sinceNoon / DAY_MS);
-    const ms = sinceNoon - days * DAY_MS;             // milliseconds into the spacer day
-    const v = Math.floor(ms / VIPALA_MS);             // vipala into the spacer day
-    const time = [Math.floor(v / 3600), Math.floor(v / 60) % 60, v % 60];
-    const date = places(days + JD_AT_UNIX_NOON);
-
-    date.concat(time).forEach((value, i) => { dayText[i].textContent = pad(value); });
-    date.forEach((value, i) => { dayFace.cells[i].textContent = pad(value); });
-    dayFace.watch.textContent = WATCHES[Math.floor(time[0] / 10)].toUpperCase() + ' WATCH';
-
-    dayFace.ghati.setAttribute('transform', turn(ms / DAY_MS * 360));               // once around per day
-    dayFace.pala.setAttribute('transform', turn(ms % GHATI_MS / GHATI_MS * 360));   // once around per ghati
-    dayFace.vipala.setAttribute('transform', turn(time[2] * 6));                    // one tick per vipala
-  }
-
-  // The amber marker turns to wherever local midday falls.
-  const midday = $('midday');
-  function setMidday() {
-    const value = Number(midday.value) || 0;
-    dayFace.marker.setAttribute('transform', turn(value * 6));
-    $('midday-out').textContent = pad(value);
-  }
-  midday.addEventListener('input', setMidday);
-  setMidday();
-
-  // ---- Calendar face: the date, sped up so one day passes every vipala. ----
+  // ---- Calendar face: the date. ----
 
   const calFace = (function () {
     const root = $('cal-dial');
@@ -859,6 +1263,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
     label(root, 'wordmark', 303, 204, 'CALENDAR');
     const weekday = label(root, 'status', 301, 230, '');
     const cells = dateWindow(root);
+    dialTag(root);
     const gesh = hand(root, 'hand-short', 26, 140);
     const day = hand(root, 'hand-long', 36, 216);
     cap(root);
@@ -884,9 +1289,10 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
     }
     page.innerHTML = html;
 
-    // One shar: 60 small copies of that page, a spacer year (six gesh) to a row.
+    // One shar: 60 small copies of that page. Each row is a spacer year, and the six gesh of a year
+    // are numbered 0 to 5 across the top.
     const small = box('mw', spans(6, String)) + box('md', spans(60, pad));
-    html = '<div></div>' + SEASONS.map((name) => box('season', name)).join('');
+    html = '<div></div>' + [0, 1, 2, 3, 4, 5].map((g) => box('col', g)).join('');
     for (let year = 0; year < 10; year++) {
       html += box('yr', year);
       for (let g = 0; g < 6; g++) {
@@ -901,7 +1307,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
       weeks: all(page, '.wk'),
       minis: all(map, '.mini'),
       years: all(map, '.yr'),
-      seasons: all(map, '.season')
+      cols: all(map, '.col')
     };
   })();
 
@@ -912,9 +1318,9 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   }
 
   // Move the circle, and the highlights that help find it, to a date.
-  function updateGrid(shar, gesh, day) {
+  function showGrid(shar, gesh, day) {
     const year = Math.floor(gesh / 6);
-    const season = gesh % 6;
+    const ofYear = gesh % 6;
     const week = Math.floor(day / 6);
 
     marked.forEach((m) => { m[0].classList.remove(m[1]); });
@@ -924,92 +1330,344 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
     mark(gridCal.minis[gesh], 'current');
     mark(gridCal.minis[gesh].lastElementChild.children[day], 'today');
     mark(gridCal.years[year], 'now');
-    mark(gridCal.seasons[season], 'now');
+    mark(gridCal.cols[ofYear], 'now');
 
     $('g-gesh').textContent = pad(gesh);
-    $('g-year').textContent = 'Year ' + year + ' \u00b7 ' + SEASONS[season];
-    $('g-short').textContent = pad(gesh) + '.' + pad(day);   // the short date
+    $('g-year').textContent = 'Year ' + year + ' \u00b7 gesh ' + ofYear + ' of the year';
+    $('g-short').textContent = 'G' + pad(gesh) + '.' + pad(day);   // the short date
     $('g-week').textContent = 'week ' + week + ', ' + WEEKDAYS[day % 6];
     $('g-shar').textContent = pad(shar);
   }
 
-  const julianDate = (ms) => (ms - NOON_MS) / DAY_MS + JD_AT_UNIX_NOON;
-  const blocks = (n) => n + (n === 1 ? ' block' : ' blocks') + ' of six + ';
-  const chips = Array.from($('c-weekdays').children);
-  const toggles = Array.from(document.querySelectorAll('[data-cal="toggle"]'));
+  // ---- Modes. Live shows the current instant, simulation runs time fast, explore holds a chosen instant. ----
 
-  const cal = {
-    start: julianDate(Date.now()), // where "today" is
-    elapsed: 0,                    // running time in milliseconds
-    last: Date.now(),
-    paused: false,
-    shownDay: -1
+  const SPEEDS = { 60: '\u00d760', 3600: '\u00d73,600', 216000: '\u00d7216,000' };
+  const MODE_NOTES = {
+    live: 'Live: your device clock (UTC), converted to TCB.',
+    sim: 'Simulation runs on from the instant shown. \u00d7216,000 is one day per vipala. Hands and digits that would blur are hidden.',
+    explore: 'Explore: type either value and the other follows. A Spacer value lasts one vipala (0.4 s), and the UTC shown ' +
+      'is its first hundredth of a second. Short forms such as G42.36 or G44:35 are read from now. ' +
+      'The address keeps the Spacer value, to one vipala.'
   };
 
-  function updateCalendarFace() {
-    const jd = cal.start + cal.elapsed / VIPALA_MS;
-    calFace.day.setAttribute('transform', turn(jd % 60 * 6));          // once around per gesh
-    calFace.gesh.setAttribute('transform', turn(jd % 3600 / 60 * 6));  // once around per shar
+  const state = {
+    mode: 'live',
+    tcb: utcToTcb(Date.now(), false),   // the instant on show
+    speed: 3600,
+    paused: false,
+    last: Date.now(),
+    stamp: 0                            // goes up whenever something other than the instant changes
+  };
 
-    const n = Math.floor(jd);
-    if (n === cal.shownDay) { return; }
-    cal.shownDay = n;
+  const modeButtons = Array.from(document.querySelectorAll('[data-mode]'));
+  const speedButtons = Array.from(document.querySelectorAll('[data-speed]'));
+  const pauseButtons = Array.from(document.querySelectorAll('[data-act="pause"]'));
+  const utcInput = $('in-utc');
+  const spacerInput = $('in-spacer');
+  const longitude = $('longitude');
 
-    const date = places(n);
-    const gesh = date[2];
-    const day = date[3];
+  const exploreMsg = $('explore-msg');
+  const linkMsg = $('link-msg');
+
+  // A message under the converter. A note is information; anything else is a problem with what was typed.
+  function say(text, note) {
+    exploreMsg.textContent = text;
+    exploreMsg.classList.toggle('is-note', Boolean(note));
+  }
+
+  // The address carries the Spacer value while exploring, as in #G11.23.42.36/44:35:00.
+  function setAddress(value) {
+    if (window.location.hash === (value ? '#' + value : '')) { return; }
+    try {
+      window.history.replaceState(null, '', value ? '#' + value : window.location.pathname + window.location.search);
+    } catch (error) {
+      window.location.hash = value;
+    }
+  }
+
+  // What the address links to: { tcb } for a full Spacer value, { bad } for something that starts like
+  // one but is not full, and null for an ordinary anchor. A link must be full so that it never changes
+  // its meaning with the day it is opened.
+  function linked() {
+    let text = window.location.hash.slice(1);
+    try { text = decodeURIComponent(text); } catch (error) { return null; }
+    if (!/^[Gg][\d+\-]/.test(text)) { return null; }
+    const parts = parseSpacer(text);
+    return parts.why === undefined && isFull(parts) ? { tcb: instantOf(parts, 0) } : { bad: text };
+  }
+
+  function sayBadLink(text) {
+    linkMsg.textContent = 'The link value ' + (text.length > 30 ? text.slice(0, 30) + '\u2026' : text) + ' is not a full Spacer value.';
+  }
+
+  // Bring every button, panel and label in line with the mode.
+  function refresh() {
+    const sim = state.mode === 'sim';
+    document.body.classList.toggle('not-live', state.mode !== 'live');
+    modeButtons.forEach((button) => {
+      if (button.hasAttribute('aria-pressed')) { button.setAttribute('aria-pressed', String(button.dataset.mode === state.mode)); }
+    });
+    speedButtons.forEach((button) => {
+      button.setAttribute('aria-pressed', String(sim && Number(button.dataset.speed) === state.speed));
+    });
+    pauseButtons.forEach((button) => { button.textContent = state.paused ? 'Play' : 'Pause'; });
+    $('flag-pause').hidden = !sim;
+    $('panel-sim').hidden = !sim;
+    $('panel-explore').hidden = state.mode !== 'explore';
+    $('mode-note').textContent = MODE_NOTES[state.mode];
+    $('flag-detail').textContent = sim
+      ? 'Simulation ' + SPEEDS[state.speed] + (state.paused ? ', paused' : '')
+      : 'Explore: a chosen instant';
+    linkMsg.textContent = '';
+    state.stamp += 1;
+  }
+
+  function goLive() {
+    state.mode = 'live';
+    state.paused = false;
+    setAddress('');
+    refresh();
+  }
+
+  function simulate(speed) {
+    state.mode = 'sim';
+    state.speed = speed;
+    state.paused = false;
+    state.last = Date.now();
+    setAddress('');
+    refresh();
+  }
+
+  // Hold one instant. "from" is the box being typed in, which is left as the person typed it.
+  function explore(tcbMs, from) {
+    const r = read(tcbMs);
+    state.mode = 'explore';
+    state.paused = false;
+    state.tcb = tcbMs;
+    if (from !== spacerInput) {
+      spacerInput.value = written(r);
+      spacerInput.removeAttribute('aria-invalid');
+    }
+    if (from !== utcInput) {
+      utcInput.value = utcText(utcInside(fromCount(r.count)));
+      utcInput.removeAttribute('aria-invalid');
+    }
+    spacerInput.classList.remove('stale');
+    utcInput.classList.remove('stale');
+    say('');
+    setAddress(written(r));
+    refresh();
+  }
+
+  modeButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const mode = button.dataset.mode;
+      if (mode === 'live') {
+        goLive();
+      } else if (mode === 'sim' && state.mode !== 'sim') {
+        simulate(state.speed);
+      } else if (mode === 'explore' && state.mode !== 'explore') {
+        explore(fromCount(read(state.tcb).count));   // the start of the vipala on show
+      }
+    });
+  });
+
+  speedButtons.forEach((button) => {
+    button.addEventListener('click', () => { simulate(Number(button.dataset.speed)); });
+  });
+
+  pauseButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      state.paused = !state.paused;
+      state.last = Date.now();
+      refresh();
+    });
+  });
+
+  // The two boxes of the converter. Each reader returns { tcb } or { why }.
+  function readSpacerBox(text) {
+    const parts = parseSpacer(text);
+    return parts.why === undefined ? { tcb: instantOf(parts, utcToTcb(Date.now(), false)), short: !isFull(parts) } : parts;
+  }
+
+  function readUtcBox(text) {
+    const utc = parseUtc(text);
+    if (utc.why !== undefined) { return utc; }
+    const tcbMs = utcToTcb(utc.ms, utc.leap);
+    return inRange(tcbMs) ? { tcb: tcbMs } : wrong(RANGE);
+  }
+
+  // A full value takes effect as it is typed. A short form waits until the box is left, because
+  // G11.23 may be the start of a full value. While a box is wrong or waiting, the other box is
+  // dimmed: it no longer matches.
+  function converter(input, other, readBox) {
+    input.addEventListener('input', () => {
+      const got = readBox(input.value);
+      const good = got.why === undefined;
+      input.setAttribute('aria-invalid', String(!good));
+      if (good && !got.short) {
+        explore(got.tcb, input);
+      } else {
+        other.classList.add('stale');
+        say(good ? 'Short form. Press Enter to read it from now.' : got.sure ? got.why : '', good);
+      }
+    });
+    input.addEventListener('change', () => {
+      const got = readBox(input.value);
+      if (got.why !== undefined) {
+        say(got.why);
+      } else if (got.short) {
+        explore(got.tcb);
+        say('Short form, read from now.', true);
+      } else if (input === spacerInput) {
+        input.value = written(read(got.tcb));   // tidy it into the canonical form
+      }
+    });
+  }
+
+  converter(spacerInput, utcInput, readSpacerBox);
+  converter(utcInput, spacerInput, readUtcBox);
+
+  window.addEventListener('hashchange', () => {
+    const link = linked();
+    if (link && link.tcb !== undefined) {
+      if (state.mode !== 'explore' || read(link.tcb).count !== read(state.tcb).count) { explore(link.tcb); }
+    } else if (link) {
+      sayBadLink(link.bad);
+    } else if (!window.location.hash && state.mode === 'explore') {
+      goLive();
+    }
+  });
+
+  longitude.addEventListener('input', () => { state.stamp += 1; });
+
+  // ---- Drawing an instant. ----
+
+  // Write to the page only when something changed.
+  const shown = new Map();
+  function write(node, text) {
+    if (shown.get(node) !== text) {
+      shown.set(node, text);
+      node.textContent = text;
+    }
+  }
+  function rotate(node, deg) {
+    const value = turn(deg);
+    if (shown.get(node) !== value) {
+      shown.set(node, value);
+      node.setAttribute('transform', value);
+    }
+  }
+
+  const dayText = ['d-shargal', 'd-shar', 'd-gesh', 'd-day', 'd-ghati', 'd-pala', 'd-vipala'].map($);
+  const chips = Array.from($('c-weekdays').children);
+  const offsetText = $('f-offset');
+  const countText = $('f-count');
+  const approx = $('approx');
+  const longitudeOut = $('longitude-out');
+  const blocks = (n) => n + (n === 1 ? ' block' : ' blocks') + ' of six + ';
+  let drawn = { count: NaN, days: NaN, stamp: -1 };
+
+  // The amber marker sits at the Spacer time of day of local mean solar noon. The sun is worked
+  // out on UTC: 12:00 UTC, four minutes later for each degree west. Only that final reading is
+  // converted, by adding TCB - UTC.
+  function showMarker(offsetMs) {
+    const east = Number(longitude.value) || 0;
+    const noonUtcMs = NOON_MS - east * 240000;
+    const intoDay = wrap(noonUtcMs + offsetMs - NOON_MS, DAY_MS);   // milliseconds into the Spacer day
+    const v = Math.floor(intoDay / VIPALA_MS);
+    const where = east === 0 ? '0\u00b0' : Math.abs(east) + '\u00b0 ' + (east < 0 ? 'W' : 'E');
+    rotate(dayFace.marker, intoDay / DAY_MS * 360);
+    write(longitudeOut, where + ' \u00b7 noon at G' + [Math.floor(v / 3600), Math.floor(v / 60) % 60, v % 60].map(pad).join(':'));
+  }
+
+  // Everything that changes with the day.
+  function showDate(r) {
+    const gesh = r.date[2];
+    const day = r.date[3];
     const week = Math.floor(day / 6);
     const weekday = day % 6;
     const year = Math.floor(gesh / 6);
-    const season = gesh % 6;
+    const ofYear = gesh % 6;
 
-    date.forEach((value, i) => { calFace.cells[i].textContent = pad(value); });
-    calFace.weekday.textContent = WEEKDAYS[weekday].toUpperCase();
+    r.date.forEach((value, i) => {
+      write(dayFace.cells[i], pad(value));
+      write(calFace.cells[i], pad(value));
+    });
+    write(calFace.weekday, WEEKDAYS[weekday].toUpperCase());
 
     $('c-day').textContent = pad(day);
     $('c-day-meaning').textContent = 'week ' + week + ', ' + WEEKDAYS[weekday];
     $('c-day-math').textContent = blocks(week) + weekday + ' \u00b7 ' + (weekday >= 4 ? 'weekend' : 'workday');
     $('c-gesh').textContent = pad(gesh);
-    $('c-gesh-meaning').textContent = 'year ' + year + ', gesh ' + season;
-    $('c-gesh-math').textContent = blocks(year) + season + ' \u00b7 ' + SEASONS[season];
+    $('c-gesh-meaning').textContent = 'year ' + year + ', gesh ' + ofYear;
+    $('c-gesh-math').textContent = blocks(year) + ofYear;
 
     chips.forEach((chip, i) => { chip.classList.toggle('today', i === weekday); });
-    updateGrid(date[1], gesh, day);
+    showGrid(r.date[1], gesh, day);
   }
 
-  function setPaused(paused) {
-    cal.paused = paused;
-    cal.last = Date.now();
-    toggles.forEach((button) => { button.textContent = paused ? 'Play' : 'Pause'; });
+  function render() {
+    const r = read(state.tcb);
+    const fresh = state.stamp !== drawn.stamp;
+    const part = r.ms / DAY_MS;   // how far through the day, from 0 to 1
+
+    // In a running simulation, a hand that would spin faster than the eye can follow is hidden,
+    // and its digits are replaced by dashes.
+    const running = state.mode === 'sim' && !state.paused;
+    const blur = [running && state.speed >= 216000, running && state.speed >= 3600, running];   // ghati, pala, vipala
+
+    if (fresh) {
+      dayFace.ghati.classList.toggle('gone', blur[0]);
+      dayFace.pala.classList.toggle('gone', blur[1]);
+      dayFace.vipala.classList.toggle('gone', blur[2]);
+    }
+    if (!blur[0]) { rotate(dayFace.ghati, part * 360); }                        // once around per day
+    if (!blur[1]) { rotate(dayFace.pala, r.ms % GHATI_MS / GHATI_MS * 360); }   // once around per ghati
+    if (!blur[2]) { rotate(dayFace.vipala, r.time[2] * 6); }                    // one tick per vipala
+    rotate(calFace.day, (r.days % 60 + part) * 6);                              // once around per gesh
+    rotate(calFace.gesh, (r.days % 3600 + part) / 60 * 6);                      // once around per shar
+
+    if (fresh || r.count !== drawn.count) {
+      const utc = taiToUtc(tcbToTai(state.tcb));
+      const offsetMs = state.tcb - utc.ms - (utc.leap ? 1000 : 0);   // TCB - UTC
+      const watch = Math.floor(r.time[0] / 10);
+      r.date.concat(r.time).forEach((value, i) => { write(dayText[i], i > 3 && blur[i - 4] ? DASH : pad(value)); });
+      write(dayFace.watch, blur[0] ? 'WATCH \u2013' : 'WATCH ' + watch + ' \u00b7 ' + WATCHES[watch].toUpperCase());
+      write(offsetText, (offsetMs / 1000).toFixed(2));
+      write(countText, blur[2] ? DASH : r.count.toLocaleString('en-US'));
+      if (approx.hidden !== (utc.ms >= TABLE_START_MS)) { approx.hidden = utc.ms >= TABLE_START_MS; }
+      showMarker(offsetMs);
+    }
+    if (fresh || r.days !== drawn.days) { showDate(r); }
+    drawn = { count: r.count, days: r.days, stamp: state.stamp };
   }
-
-  // The calendar face and the calendar grid carry the same two buttons.
-  toggles.forEach((button) => {
-    button.addEventListener('click', () => { setPaused(!cal.paused); });
-  });
-  document.querySelectorAll('[data-cal="reset"]').forEach((button) => {
-    button.addEventListener('click', () => {
-      cal.start = julianDate(Date.now());
-      cal.elapsed = 0;
-      updateCalendarFace();
-    });
-  });
-
-  // Start paused for people who have asked their device for less motion.
-  setPaused(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   function frame() {
     const now = Date.now();
-    updateDayFace(now);
-    if (!cal.paused) {
-      cal.elapsed += Math.min(now - cal.last, 1000); // do not leap ahead after the tab was in the background
-      updateCalendarFace();
+    if (state.mode === 'live') {
+      state.tcb = utcToTcb(now, false);
+    } else if (state.mode === 'sim' && !state.paused) {
+      state.tcb += Math.min(now - state.last, 1000) * state.speed;   // do not leap ahead after the tab was in the background
+      if (state.tcb >= LIMIT_MS) {
+        state.tcb = LIMIT_MS - VIPALA_MS;
+        state.paused = true;
+        refresh();
+      }
     }
-    cal.last = now;
+    state.last = now;
+    render();
     window.requestAnimationFrame(frame);
   }
 
-  updateCalendarFace();
+  // A page opened from a link to a full Spacer value shows that instant. Otherwise it opens live.
+  const start = linked();
+  if (start && start.tcb !== undefined) {
+    explore(start.tcb);
+  } else {
+    refresh();
+    if (start) { sayBadLink(start.bad); }
+  }
   frame();
 })();
 </script>
