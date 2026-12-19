@@ -1,22 +1,51 @@
-<html>
-  <body style="background-color: #038387;">
-    <img src="..\images\twiddler 1a.png">
-    <br><img src="..\images\twiddler 1b.png">
-    <br><img src="..\images\twiddler 1c.png">
-    <br><img src="..\images\twiddler 2a.png">
-    <br><img src="..\images\twiddler 2b.png">
-    <br><img src="..\images\twiddler 2c.png">
-    <br><img src="..\images\twiddler 2d.png">
-    <br><img src="..\images\twiddler 3a.png">
-    <br><img src="..\images\twiddler 3b.png">
-    <br><img src="..\images\twiddler 3c.png">
-    <br><img src="..\images\twiddler 3d.png">
-    <br><img src="..\images\twiddler 4a.png">
-    <br><img src="..\images\twiddler 4b.png">
-    <br><img src="..\images\twiddler 4c.png">
-    <br><img src="..\images\twiddler 4d.png">
-    <footer>
-      <p><a href="https://jonathan.fugitt.org">← Back to jonathan.fugitt.org</a></p>
-    </footer>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Tells phones to lay the page out at the screen's real width
+       instead of as a zoomed-out 980px "desktop" page -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twiddler keys</title>
+  <style>
+    body {
+      margin: 0;                  /* no gutter, so images can touch both edges */
+      background-color: #038387;
+    }
+    img {
+      display: block;             /* one image per row, so no <br> needed */
+      max-width: 100%;            /* never wider than the window */
+      height: auto;               /* keep each image's proportions */
+    }
+    footer {
+      padding: 0 12px;
+    }
+
+    /* Phones and small tablets: stretch every image edge to edge,
+       whatever its original pixel width. Delete the @media wrapper
+       (keep the img rule) to do this on desktop too. */
+    @media (max-width: 900px) {
+      img { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <img src="../images/twiddler 1a.png" alt="Twiddler 1a">
+  <img src="../images/twiddler 1b.png" alt="Twiddler 1b">
+  <img src="../images/twiddler 1c.png" alt="Twiddler 1c">
+  <img src="../images/twiddler 2a.png" alt="Twiddler 2a">
+  <img src="../images/twiddler 2b.png" alt="Twiddler 2b">
+  <img src="../images/twiddler 2c.png" alt="Twiddler 2c">
+  <img src="../images/twiddler 2d.png" alt="Twiddler 2d">
+  <img src="../images/twiddler 3a.png" alt="Twiddler 3a">
+  <img src="../images/twiddler 3b.png" alt="Twiddler 3b">
+  <img src="../images/twiddler 3c.png" alt="Twiddler 3c">
+  <img src="../images/twiddler 3d.png" alt="Twiddler 3d">
+  <img src="../images/twiddler 4a.png" alt="Twiddler 4a">
+  <img src="../images/twiddler 4b.png" alt="Twiddler 4b">
+  <img src="../images/twiddler 4c.png" alt="Twiddler 4c">
+  <img src="../images/twiddler 4d.png" alt="Twiddler 4d">
+  <footer>
+    <p><a href="https://jonathan.fugitt.org">← Back to jonathan.fugitt.org</a></p>
+  </footer>
+</body>
 </html>
