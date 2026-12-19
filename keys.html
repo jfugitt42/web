@@ -18,6 +18,8 @@
       display: block;             /* one image per row, so no <br> needed */
       max-width: 100%;            /* never wider than the window */
       height: auto;               /* keep each image's proportions */
+      cursor: pointer;            /* tapping an image goes back to the buttons */
+      -webkit-tap-highlight-color: transparent;
     }
     footer {
       padding: 0 12px;
@@ -81,7 +83,9 @@
   </style>
 </head>
 <body>
-  <!-- The buttons go here. They are built from the data-keys lists below. -->
+  <!-- The buttons go here. They are built from the data-keys lists below.
+       Tapping a button brings its image to the top of the screen;
+       tapping an image takes you back to the buttons. -->
   <nav id="keys" aria-label="Jump to a key"></nav>
 
   <!-- data-keys lists everything printed on that image, separated by spaces.
@@ -160,14 +164,28 @@
         key.href = '#' + ids[0];
         if (ids.length > 1) key.dataset.places = ids.length;
 
-        // A key that is on several images steps to the next one
-        // each time the same button is tapped again.
-        key.addEventListener('click', () => {
+        key.addEventListener('click', event => {
+          event.preventDefault();
+          // A key that is on several images steps to the next one
+          // each time the same button is tapped again.
           turn = key === lastKey ? (turn + 1) % ids.length : 0;
           lastKey = key;
-          key.href = '#' + ids[turn];
+          // Note the jump in the browser history, so that Back (or a tap on
+          // the image) returns to this spot, then bring the image to the top.
+          history.pushState({ fromKeys: true }, '', '#' + ids[turn]);
+          document.getElementById(ids[turn]).scrollIntoView();
         });
       }
+
+      // Tapping an image goes back to the buttons: to the spot the jump started
+      // from, or to the top of the page if you scrolled to the image by hand.
+      document.querySelectorAll('img[data-keys]').forEach(img => {
+        img.title = 'Back to the buttons';
+        img.addEventListener('click', () => {
+          if (history.state && history.state.fromKeys) history.back();
+          else window.scrollTo(0, 0);
+        });
+      });
     })();
   </script>
 </body>
