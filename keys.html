@@ -6,6 +6,15 @@
        instead of as a zoomed-out 980px "desktop" page -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Twiddler keys</title>
+
+  <!-- Home Screen icon. On the iPhone: Share, then Add to Home Screen.
+       The other tags make it open full screen, like an app, under the name "Twiddler". -->
+  <link rel="apple-touch-icon" href="../images/twiddler-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Twiddler">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
   <style>
     html {
       scroll-behavior: smooth;    /* glide to the image instead of jumping */
@@ -23,6 +32,9 @@
     }
     footer {
       padding: 0 12px;
+    }
+    .credit {
+      font-size: 0.8em;
     }
 
     /* ---- Key buttons (built by the script at the bottom of the page) ---- */
@@ -64,16 +76,16 @@
       color: #038387;
     }
 
-    /* Phones and small tablets: stretch every image edge to edge,
-       whatever its original pixel width. Delete the @media wrapper
-       (keep the img rule) to do this on desktop too. */
+    /* Phones and small tablets: every image fills the screen edge to edge.
+       The files are 1179 px wide, exactly the iPhone 16's screen, so they stay sharp. */
     @media (max-width: 900px) {
       img { width: 100%; }
     }
 
-    /* Desktop: the images are short there, so leave room below the page
-       for even the last image to scroll up to the top of the window. */
+    /* Desktop: show the images at a comfortable fixed width (change 320px to taste),
+       and leave room below the page so even the last image can scroll up to the top. */
     @media (min-width: 901px) {
+      img { width: 320px; }
       body { padding-bottom: 100vh; }
     }
 
@@ -91,40 +103,44 @@
   <!-- data-keys lists everything printed on that image, separated by spaces.
        Edit a list and the buttons update themselves, already sorted.
        Four characters have to be written as codes inside the quotes:
-       &quot; for "    &amp; for &    &lt; for <    &gt; for >            -->
-  <img id="t1a" src="../images/twiddler 1a.png" alt="Twiddler 1a"
+       &quot; for "    &amp; for &    &lt; for <    &gt; for >
+       width and height are the image file's size in pixels; they let the page
+       hold the right amount of room for each image before it has loaded. -->
+  <img id="t1a" src="../images/twiddler 1a.png" alt="Twiddler 1a" width="1179" height="2346"
        data-keys="BS SP TAB ENT . i e o n t r an hn th ar st rs at ns a h s">
-  <img id="t1b" src="../images/twiddler 1b.png" alt="Twiddler 1b"
+  <img id="t1b" src="../images/twiddler 1b.png" alt="Twiddler 1b" width="1179" height="2346"
        data-keys="c d u b nd p of qu v ing f l q w z j ch k wh x g m y">
-  <img id="t1c" src="../images/twiddler 1c.png" alt="Twiddler 1c"
+  <img id="t1c" src="../images/twiddler 1c.png" alt="Twiddler 1c" width="1179" height="2346"
        data-keys="1 2 3 0 . - 4 5 6 &lt; &gt; ai 7 8 9">
-  <img id="t2a" src="../images/twiddler 2a.png" alt="Twiddler 2a"
-       data-keys="- ENT . [ ] ; ( ) , { } oa ' _ &quot;">
-  <img id="t2b" src="../images/twiddler 2b.png" alt="Twiddler 2b"
+  <img id="t2a" src="../images/twiddler 2a.png" alt="Twiddler 2a" width="1179" height="2346"
+       data-keys="- ENT . [ ] ; ( ) , { } : ' _ &quot;">
+  <img id="t2b" src="../images/twiddler 2b.png" alt="Twiddler 2b" width="1179" height="2346"
        data-keys="^ + - % * /">
-  <img id="t2c" src="../images/twiddler 2c.png" alt="Twiddler 2c"
+  <img id="t2c" src="../images/twiddler 2c.png" alt="Twiddler 2c" width="1179" height="2346"
        data-keys="! ? ; &amp; @ ~ # $">
-  <img id="t2d" src="../images/twiddler 2d.png" alt="Twiddler 2d"
+  <img id="t2d" src="../images/twiddler 2d.png" alt="Twiddler 2d" width="1179" height="2346"
        data-keys="| &amp; ^ ~">
-  <img id="t3a" src="../images/twiddler 3a.png" alt="Twiddler 3a"
+  <img id="t3a" src="../images/twiddler 3a.png" alt="Twiddler 3a" width="1179" height="2346"
        data-keys="in it ri ain = hi is">
-  <img id="t3b" src="../images/twiddler 3b.png" alt="Twiddler 3b"
+  <img id="t3b" src="../images/twiddler 3b.png" alt="Twiddler 3b" width="1179" height="2346"
        data-keys="nd p and">
-  <img id="t3c" src="../images/twiddler 3c.png" alt="Twiddler 3c"
+  <img id="t3c" src="../images/twiddler 3c.png" alt="Twiddler 3c" width="1179" height="2346"
        data-keys="of ong qu">
-  <img id="t3d" src="../images/twiddler 3d.png" alt="Twiddler 3d"
+  <img id="t3d" src="../images/twiddler 3d.png" alt="Twiddler 3d" width="1179" height="2442"
        data-keys="F1 F2 F3 F10 F11 F12 F4 F5 F6 F7 F8 F9">
-  <img id="t4a" src="../images/twiddler 4a.png" alt="Twiddler 4a"
+  <img id="t4a" src="../images/twiddler 4a.png" alt="Twiddler 4a" width="1179" height="2346"
        data-keys="/ \ % `">
-  <img id="t4b" src="../images/twiddler 4b.png" alt="Twiddler 4b"
+  <img id="t4b" src="../images/twiddler 4b.png" alt="Twiddler 4b" width="1179" height="2445"
        data-keys="DEL ESC ← ↑ → PGUP ↓ HOM NUML CAPL SCRL PGDN INS END">
-  <img id="t4c" src="../images/twiddler 4c.png" alt="Twiddler 4c"
-       data-keys="on to or : ho so">
-  <img id="t4d" src="../images/twiddler 4d.png" alt="Twiddler 4d"
+  <img id="t4c" src="../images/twiddler 4c.png" alt="Twiddler 4c" width="1179" height="2346"
+       data-keys="on to or oa ho so">
+  <img id="t4d" src="../images/twiddler 4d.png" alt="Twiddler 4d" width="1179" height="2346"
        data-keys="en te er the are ea he es">
 
   <footer>
     <p><a href="https://jonathan.fugitt.org">← Back to jonathan.fugitt.org</a></p>
+    <p class="credit">Cheat-sheet artwork adapted from
+      <a href="https://github.com/Griatch/twiddler-configs">twiddler-configs</a> by Griatch (BSD license).</p>
   </footer>
 
   <script>
@@ -187,9 +203,6 @@
         });
       });
     })();
-  </script>  
-<footer>
-    <p><a href="https://jonathan.fugitt.org">← Back to jonathan.fugitt.org</a></p>
-  </footer>
+  </script>
 </body>
 </html>
