@@ -1,1 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twiddler chord check</title>
+<meta name="claude:search" content="A daily chord drill for a Twiddler one-handed chording keyboard running the TabSpace-Python rev 2 layout. It shows one target at a time in random order, checks what the keyboard sends, lights up the right buttons on a device diagram after a miss, and brings missed chords back later in the pass. A coverage tape shows every chord and a summary lists the ones that were fumbled. Typing tutor, flash cards, keyboard trainer.">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Martian+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Plan: a practice console. One stage holds the prompt glyph (the one bold element) beside the device. A telemetry line sits above it and a coverage tape of every chord below. Neutrals stay quiet: red, blue and green belong to the device's index buttons only. */
+:root{--bg:#e8ebee;--surface:#f6f7f8;--ink:#12161b;--muted:#55616d;--line:#c8cfd6;--good:#1b7a42;--bad:#bd2e1c;--focus:#5548d9;--dev:#c3c8ce;--key:#eceef0;--keyink:#2a3138;--red:#ad1410;--blue:#1a1f8c;--green:#215c0b;--display:"Martian Mono",ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;--body:"Hanken Grotesk",system-ui,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1014;--surface:#161b21;--ink:#eaeef2;--muted:#93a0ac;--line:#2c343d;--good:#4cc481;--bad:#ff6f5b;--focus:#a79dff;--dev:#232a32;--key:#39424c;--keyink:#e6ebf0;--red:#e5483c;--blue:#5f7dff;--green:#56b84a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1014;--surface:#161b21;--ink:#eaeef2;--muted:#93a0ac;--line:#2c343d;--good:#4cc481;--bad:#ff6f5b;--focus:#a79dff;--dev:#232a32;--key:#39424c;--keyink:#e6ebf0;--red:#e5483c;--blue:#5f7dff;--green:#56b84a}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--body);display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--muted)}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:default}
+.mono{font-family:var(--display);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
 
+<style>
+claude-header{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--surface);--claude-color:var(--ink);--claude-background:var(--surface);--claude-radius:8px;--claude-font-family:var(--body)}
+.bar{display:flex;align-items:center;gap:10px;flex:1;min-width:0;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.01em;white-space:nowrap}
+.layout{color:var(--muted);font-size:13px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:560px){.layout{visibility:hidden;height:0}#btn-new{display:none}claude-header{padding:8px 12px}}
+</style>
+<claude-header>
+  <div class="bar">
+    <span class="brand">Twiddler chord check</span>
+    <span class="layout" id="layout-note">TabSpace-Python rev 2</span>
+    <button class="btn" id="btn-settings" type="button">Settings</button>
+    <button class="btn solid" id="btn-new" type="button">New pass</button>
+  </div>
+</claude-header>
+
+<main id="main">
+<style>
+main{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:14px 16px 18px;max-width:1040px;width:100%;margin:0 auto}
+.tele{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+.read{display:flex;align-items:baseline;gap:7px}
+.read b{font-family:var(--display);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}
+.read span{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.read.bad b{color:var(--bad)}
+.read.warn span{color:var(--bad);border:1px solid currentColor;border-radius:99px;padding:1px 9px;font-weight:600}
+.modes{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.modes button{border:0;background:transparent;padding:6px 11px;font-size:13px;font-weight:600;color:var(--muted)}
+.modes button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.modes button[disabled]{opacity:.45;cursor:default}
+</style>
+<section class="tele" aria-label="Progress">
+  <div class="read"><b id="r-clean">0</b><span>clean</span></div>
+  <div class="read bad"><b id="r-missed">0</b><span>missed</span></div>
+  <div class="read"><b id="r-left">0</b><span>left</span></div>
+  <div class="read"><b id="r-time">T+00:00</b><span>time</span></div>
+  <div class="read warn" id="r-caps" hidden><span>Caps Lock is on</span></div>
+  <div class="modes" role="group" aria-label="What to drill">
+    <button type="button" id="mode-full" aria-pressed="true">Full pass</button>
+    <button type="button" id="mode-weak" aria-pressed="false">Weak chords 0</button>
+  </div>
+</section>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:14px;align-items:stretch}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-height:330px;outline:none;transition:border-color .15s, box-shadow .15s}
+.card.hit{border-color:var(--good);box-shadow:inset 0 0 0 2px var(--good)}
+.card.miss{border-color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad)}
+.cap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);min-height:24px}
+.pill{border:1px solid currentColor;border-radius:99px;padding:1px 9px;font-weight:600;letter-spacing:.05em}
+.pill.red{color:var(--red)}.pill.green{color:var(--green)}.pill.again{color:var(--bad)}
+.glyphbox{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:6px 0;min-width:0}
+.glyph{font-family:var(--display);font-weight:800;line-height:1;white-space:pre}
+.glyph.g1{font-size:clamp(92px,19vw,184px)}
+.glyph.g2{font-size:clamp(64px,13vw,128px)}
+.glyph.g3{font-size:clamp(34px,7.4vw,76px)}
+.glyph.keycap{border:.05em solid var(--ink);border-radius:.2em;padding:.16em .3em .2em;font-weight:600}
+.card.miss .glyph{animation:nudge .28s}
+@keyframes nudge{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.gname{color:var(--muted);font-size:15px;min-height:22px}
+.say{min-height:46px;font-size:15px}
+.say .got{font-family:var(--display);font-weight:600;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 6px;white-space:pre}
+.say.bad{color:var(--bad)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.acts .hint{margin-left:auto;color:var(--muted);font-size:13px}
+.arm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 28px);background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 16px;font-weight:600;text-align:center;z-index:1}
+.card.asleep>:not(.arm){opacity:.3}
+.device{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.device svg{width:100%;max-width:204px;height:auto;display:block}
+.dv-body{fill:var(--dev)}
+.dv-key rect,.dv-th circle{fill:var(--key);stroke:rgba(0,0,0,.16);stroke-width:1}
+.dv-key text,.dv-th text{fill:var(--keyink);font-family:var(--display);font-weight:600;text-anchor:middle;dominant-baseline:central}
+.dv-key .dot{stroke:none}
+.dv-key .sub{font-weight:800}
+.sub.red{fill:var(--red)}.sub.blue{fill:var(--blue)}.sub.green{fill:var(--green)}
+.dot.red{fill:var(--red)}.dot.blue{fill:var(--blue)}.dot.green{fill:var(--green)}
+.dv-key.on rect,.dv-th.on circle{fill:var(--ink);stroke:var(--ink)}
+.dv-key.on text,.dv-th.on text{fill:var(--bg)}
+.dv-key.on.red rect{fill:var(--red);stroke:var(--red)}
+.dv-key.on.blue rect{fill:var(--blue);stroke:var(--blue)}
+.dv-key.on.green rect{fill:var(--green);stroke:var(--green)}
+.dv-key.on.red text,.dv-key.on.blue text,.dv-key.on.green text{fill:#fff}
+.dv-key.on .dot{fill:#fff}
+.dv-note{font-size:13px;color:var(--muted);text-align:center;min-height:38px}
+.dv-note b{color:var(--ink);font-family:var(--display);font-weight:600}
+@media (max-width:720px){main{gap:10px;padding:10px 12px 14px}.tele{gap:4px 16px}.read b{font-size:17px}.stage{grid-template-columns:1fr;gap:10px}.card{min-height:0;padding:12px 14px;gap:6px}.glyphbox{min-height:118px;padding:0}.glyph.g1{font-size:88px}.glyph.g2{font-size:64px}.say{min-height:44px}.device{flex-direction:row;justify-content:center;gap:14px;padding:10px}#dev{flex:0 0 128px}.dv-note{text-align:left;max-width:170px;min-height:0}}
+</style>
+<section class="stage">
+  <div class="card" id="card" tabindex="-1" aria-label="Current target">
+    <div class="cap"><span id="cap-text">Letter</span><span class="pill" id="cap-tag" hidden></span><span class="pill again" id="cap-again" hidden>back again</span><span class="pill" id="cap-fill" hidden>review</span></div>
+    <div class="arm" id="arm">Click or tap here so the page can hear the Twiddler</div>
+    <div class="glyphbox">
+      <div class="glyph g1" id="glyph" aria-live="polite">a</div>
+      <div class="gname" id="gname"></div>
+    </div>
+    <div class="say" id="say" aria-live="polite">Press the chord for the target above. The clock starts on your first press.</div>
+    <div class="acts">
+      <button class="btn" type="button" id="btn-peek">Show the chord</button>
+      <button class="btn" type="button" id="btn-skip">Skip</button>
+      <span class="hint" id="pace"></span>
+    </div>
+  </div>
+  <aside class="device" aria-label="Twiddler buttons">
+    <div id="dev"></div>
+    <div class="dv-note" id="dv-note">Seen from behind, as you hold it.</div>
+  </aside>
+</section>
+
+<style>
+.tape{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tape h2{margin:0 0 8px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}
+.key-leg{display:inline-flex;align-items:center;gap:5px;text-transform:none;letter-spacing:0;font-weight:400}
+.rows{display:flex;flex-wrap:wrap;gap:10px 18px}
+.grp{display:flex;flex-direction:column;gap:4px;min-width:0}
+.grp small{font-size:11px;color:var(--muted)}
+.ticks{display:flex;flex-wrap:wrap;gap:3px;max-width:100%}
+.tick{width:7px;height:16px;border-radius:2px;border:1px solid var(--muted);background:transparent;display:inline-block}
+.tick.clean{background:var(--good);border-color:var(--good)}
+.tick.missed{background:transparent;border-color:var(--bad);box-shadow:inset 0 -6px 0 var(--bad)}
+.tick.recovered{background:var(--good);border-color:var(--good);box-shadow:inset 0 -6px 0 var(--bad)}
+.tick.skipped{border-style:dashed;opacity:.6}
+.tick.now{outline:2px solid var(--ink);outline-offset:1px}
+</style>
+<section class="tape" aria-label="Coverage of every chord in this pass">
+  <h2>Coverage
+    <span class="key-leg"><i class="tick clean"></i> clean</span>
+    <span class="key-leg"><i class="tick recovered"></i> missed, then cleared</span>
+    <span class="key-leg"><i class="tick missed"></i> still to clear</span>
+    <span class="key-leg"><i class="tick"></i> not yet asked</span>
+  </h2>
+  <div class="rows" id="tape"></div>
+</section>
+</main>
+
+<style>
+.veil{position:fixed;inset:0;background:rgba(10,13,17,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.panel{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:18px 20px;width:min(580px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px;outline:none}
+.panel h2{margin:0;font-family:var(--display);font-size:18px;font-weight:800;text-wrap:balance}
+.panel p{margin:0;color:var(--muted);font-size:14px}
+.sum{display:flex;flex-wrap:wrap;gap:8px 24px}
+.sum .read b{font-size:26px}
+.missed{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;column-gap:14px;border-top:1px solid var(--line)}
+.missed li{display:contents}
+.missed li>*{padding:6px 0;border-bottom:1px solid var(--line);align-self:stretch;display:flex;align-items:center;flex-wrap:wrap;gap:0 8px}
+.missed b{font-family:var(--display);font-weight:800;font-size:17px;color:var(--bad);white-space:pre}
+.missed .how{font-family:var(--display);font-size:13px;font-weight:600}
+.missed .how small{font-family:var(--body);font-weight:400;color:var(--muted);font-size:13px}
+.missed .n{color:var(--muted);font-size:13px}
+.missed li.skip b{color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 14px}
+legend{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:0 4px}
+label.opt{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+label.opt small{color:var(--muted)}
+.opt-wide{grid-column:1/-1}
+input[type=range]{width:100%;accent-color:var(--ink)}
+input[type=checkbox],input[type=radio]{accent-color:var(--ink);margin-top:3px}
+</style>
+
+<div class="veil" id="summary" hidden>
+  <div class="panel" id="sum-panel" role="dialog" aria-modal="true" aria-labelledby="sum-title" tabindex="-1">
+    <h2 id="sum-title">Pass complete</h2>
+    <div class="sum">
+      <div class="read"><b id="s-clean">0</b><span>clean first time</span></div>
+      <div class="read bad"><b id="s-missed">0</b><span>missed</span></div>
+      <div class="read"><b id="s-time">00:00</b><span>time</span></div>
+      <div class="read"><b id="s-rate">0</b><span>chords a minute</span></div>
+    </div>
+    <p id="sum-note"></p>
+    <ul class="missed" id="sum-list"></ul>
+    <p id="sum-prev" hidden></p>
+    <div class="row">
+      <button class="btn solid" type="button" id="btn-again-missed">Drill the misses</button>
+      <button class="btn" type="button" id="btn-again-full">New full pass</button>
+      <button class="btn" type="button" id="btn-sum-close">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="veil" id="settings" hidden>
+  <div class="panel" id="set-panel" role="dialog" aria-modal="true" aria-labelledby="set-title" tabindex="-1">
+    <h2 id="set-title">Settings</h2>
+    <fieldset id="set-cats"><legend>What a full pass covers</legend></fieldset>
+    <fieldset>
+      <legend>Checking</legend>
+      <label class="opt opt-wide"><input type="checkbox" id="opt-show"> <span>Show the chord from the start <small>(learning mode: nothing is hidden)</small></span></label>
+      <label class="opt opt-wide"><input type="checkbox" id="opt-strict"> <span>Pairs and strings must arrive as one chord <small>(typing the letters one by one counts as a miss)</small></span></label>
+      <label class="opt opt-wide" for="opt-gap"><span>Chord window: <b class="mono" id="gap-val">120</b> ms <small>(keys closer together than this count as one chord. Raise it if single chords get reported as separate presses.)</small></span></label>
+      <input class="opt-wide" type="range" id="opt-gap" min="60" max="300" step="10" value="120" aria-label="Chord window in milliseconds">
+    </fieldset>
+    <fieldset>
+      <legend>Diagram</legend>
+      <label class="opt"><input type="radio" name="view" id="view-rear" value="rear"> <span>From behind <small>(as you hold it)</small></span></label>
+      <label class="opt"><input type="radio" name="view" id="view-front" value="front"> <span>Facing the buttons</span></label>
+    </fieldset>
+    <p>F-keys, Esc and the lock keys reach this page in most browsers, but a browser or system can keep some for itself. Skip any that do nothing here, or leave their group out.</p>
+    <div class="row">
+      <button class="btn solid" type="button" id="btn-set-apply">Start a new pass with these</button>
+      <button class="btn" type="button" id="btn-set-close">Close</button>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="cards">[{"id":"0R00","cat":"letters","show":"i","keys":["i"]},{"id":"0M00","cat":"letters","show":"e","keys":["e"]},{"id":"0L00","cat":"letters","show":"o","keys":["o"]},{"id":"00R0","cat":"letters","show":"n","keys":["n"]},{"id":"00M0","cat":"letters","show":"t","keys":["t"]},{"id":"00L0","cat":"letters","show":"r","keys":["r"]},{"id":"000R","cat":"letters","show":"a","keys":["a"]},{"id":"000M","cat":"letters","show":"h","keys":["h"]},{"id":"000L","cat":"letters","show":"s","keys":["s"]},{"id":"MR00","cat":"letters","show":"c","keys":["c"]},{"id":"MM00","cat":"letters","show":"d","keys":["d"]},{"id":"ML00","cat":"letters","show":"u","keys":["u"]},{"id":"M0R0","cat":"letters","show":"f","keys":["f"]},{"id":"M0M0","cat":"letters","show":"l","keys":["l"]},{"id":"M0L0","cat":"letters","show":"w","keys":["w"]},{"id":"M00R","cat":"letters","show":"g","keys":["g"]},{"id":"M00M","cat":"letters","show":"m","keys":["m"]},{"id":"M00L","cat":"letters","show":"y","keys":["y"]},{"id":"MRR0","cat":"letters","show":"b","keys":["b"]},{"id":"MMM0","cat":"letters","show":"p","keys":["p"]},{"id":"MLL0","cat":"letters","show":"v","keys":["v"]},{"id":"M0RR","cat":"letters","show":"j","keys":["j"]},{"id":"M0MM","cat":"letters","show":"k","keys":["k"]},{"id":"M0LL","cat":"letters","show":"x","keys":["x"]},{"id":"MM0M","cat":"letters","show":"q","keys":["q"]},{"id":"ML0L","cat":"letters","show":"z","keys":["z"]},{"id":"RR00","cat":"numbers","show":"1","keys":["1"]},{"id":"RM00","cat":"numbers","show":"2","keys":["2"]},{"id":"RL00","cat":"numbers","show":"3","keys":["3"]},{"id":"R0R0","cat":"numbers","show":"4","keys":["4"]},{"id":"R0M0","cat":"numbers","show":"5","keys":["5"]},{"id":"R0L0","cat":"numbers","show":"6","keys":["6"]},{"id":"R00R","cat":"numbers","show":"7","keys":["7"]},{"id":"R00M","cat":"numbers","show":"8","keys":["8"]},{"id":"R00L","cat":"numbers","show":"9","keys":["9"]},{"id":"RRR0","cat":"numbers","show":"0","keys":["0"]},{"id":"RMM0","cat":"symbols","show":".","keys":["."],"name":"period","tag":"green"},{"id":"RLL0","cat":"symbols","show":"-","keys":["-"],"name":"hyphen","tag":"green"},{"id":"R0RR","cat":"symbols","show":"\u003c","keys":["\u003c"],"name":"less than"},{"id":"R0MM","cat":"symbols","show":">","keys":[">"],"name":"greater than"},{"id":"LR00","cat":"symbols","show":"-","keys":["-"],"name":"hyphen","tag":"red"},{"id":"LL00","cat":"symbols","show":".","keys":["."],"name":"period","tag":"red"},{"id":"L0R0","cat":"symbols","show":"(","keys":["("],"name":"open paren"},{"id":"L0M0","cat":"symbols","show":")","keys":[")"],"name":"close paren"},{"id":"L0L0","cat":"symbols","show":",","keys":[","],"name":"comma"},{"id":"L00R","cat":"symbols","show":"'","keys":["'"],"name":"single quote"},{"id":"L00M","cat":"symbols","show":"_","keys":["_"],"name":"underscore"},{"id":"L00L","cat":"symbols","show":"\"","keys":["\""],"name":"double quote"},{"id":"LRR0","cat":"symbols","show":"[","keys":["["],"name":"open bracket"},{"id":"LMM0","cat":"symbols","show":"]","keys":["]"],"name":"close bracket"},{"id":"LLL0","cat":"symbols","show":";","keys":[";"],"name":"semicolon"},{"id":"L0RR","cat":"symbols","show":"{","keys":["{"],"name":"open brace"},{"id":"L0MM","cat":"symbols","show":"}","keys":["}"],"name":"close brace"},{"id":"L0LL","cat":"symbols","show":":","keys":[":"],"name":"colon"},{"id":"LLR0","cat":"symbols","show":"!","keys":["!"],"name":"exclamation mark"},{"id":"LLM0","cat":"symbols","show":"?","keys":["?"],"name":"question mark"},{"id":"LLMM","cat":"symbols","show":"&","keys":["&"],"name":"ampersand","tag":"red"},{"id":"LLLL","cat":"symbols","show":"@","keys":["@"],"name":"at sign"},{"id":"LL0R","cat":"symbols","show":"~","keys":["~"],"name":"tilde","tag":"red"},{"id":"LL0M","cat":"symbols","show":"#","keys":["#"],"name":"hash"},{"id":"LL0L","cat":"symbols","show":"$","keys":["$"],"name":"dollar"},{"id":"LMR0","cat":"symbols","show":"/","keys":["/"],"name":"slash","tag":"red"},{"id":"LML0","cat":"symbols","show":"\\","keys":["\\"],"name":"backslash"},{"id":"LM0R","cat":"symbols","show":"%","keys":["%"],"name":"percent","tag":"red"},{"id":"LM0M","cat":"symbols","show":"`","keys":["`"],"name":"backtick"},{"id":"RLR0","cat":"symbols","show":"^","keys":["^"],"name":"caret","tag":"green, with o"},{"id":"RLM0","cat":"symbols","show":"+","keys":["+"],"name":"plus"},{"id":"RL0R","cat":"symbols","show":"%","keys":["%"],"name":"percent","tag":"green"},{"id":"RL0M","cat":"symbols","show":"*","keys":["*"],"name":"asterisk"},{"id":"RL0L","cat":"symbols","show":"/","keys":["/"],"name":"slash","tag":"green"},{"id":"RMR0","cat":"symbols","show":"|","keys":["|"],"name":"pipe"},{"id":"RML0","cat":"symbols","show":"&","keys":["&"],"name":"ampersand","tag":"green"},{"id":"RM0R","cat":"symbols","show":"^","keys":["^"],"name":"caret","tag":"green, with e"},{"id":"RM0M","cat":"symbols","show":"~","keys":["~"],"name":"tilde","tag":"green"},{"id":"0R0R","cat":"symbols","show":"=","keys":["="],"name":"equals"},{"id":"0LR0","cat":"strings","show":"on","keys":["o","n"]},{"id":"0LM0","cat":"strings","show":"to","keys":["t","o"]},{"id":"0LL0","cat":"strings","show":"or","keys":["o","r"]},{"id":"0L0R","cat":"strings","show":"oa","keys":["o","a"]},{"id":"0L0M","cat":"strings","show":"ho","keys":["h","o"]},{"id":"0L0L","cat":"strings","show":"so","keys":["s","o"]},{"id":"0MR0","cat":"strings","show":"en","keys":["e","n"]},{"id":"0MM0","cat":"strings","show":"te","keys":["t","e"]},{"id":"0ML0","cat":"strings","show":"er","keys":["e","r"]},{"id":"0M0R","cat":"strings","show":"ea","keys":["e","a"]},{"id":"0M0M","cat":"strings","show":"he","keys":["h","e"]},{"id":"0M0L","cat":"strings","show":"es","keys":["e","s"]},{"id":"0RR0","cat":"strings","show":"in","keys":["i","n"]},{"id":"0RM0","cat":"strings","show":"it","keys":["i","t"]},{"id":"0RL0","cat":"strings","show":"ri","keys":["r","i"]},{"id":"0R0M","cat":"strings","show":"hi","keys":["h","i"]},{"id":"0R0L","cat":"strings","show":"is","keys":["i","s"]},{"id":"00RR","cat":"strings","show":"an","keys":["a","n"]},{"id":"00MM","cat":"strings","show":"th","keys":["t","h"]},{"id":"00LL","cat":"strings","show":"rs","keys":["r","s"]},{"id":"00RM","cat":"strings","show":"hn","keys":["h","n"]},{"id":"00MR","cat":"strings","show":"at","keys":["a","t"]},{"id":"00ML","cat":"strings","show":"st","keys":["s","t"]},{"id":"00LR","cat":"strings","show":"ar","keys":["a","r"]},{"id":"00RL","cat":"strings","show":"ns","keys":["n","s"]},{"id":"00LM","cat":"strings","show":"hr","keys":["h","r"]},{"id":"0MMM","cat":"strings","show":"the","keys":["t","h","e"]},{"id":"0MLR","cat":"strings","show":"are","keys":["a","r","e"]},{"id":"0RRR","cat":"strings","show":"ain","keys":["a","i","n"]},{"id":"MMR0","cat":"strings","show":"nd","keys":["n","d"]},{"id":"MLR0","cat":"strings","show":"of","keys":["o","f"]},{"id":"MR0M","cat":"strings","show":"ch","keys":["c","h"]},{"id":"ML0M","cat":"strings","show":"qu","keys":["q","u"]},{"id":"M0LM","cat":"strings","show":"wh","keys":["w","h"]},{"id":"MMRR","cat":"strings","show":"and","keys":["a","n","d"]},{"id":"MLRR","cat":"strings","show":"ong","keys":["o","n","g"]},{"id":"MRRR","cat":"strings","show":"ing","keys":["i","n","g"]},{"id":"R0LL","cat":"strings","show":"ai","keys":["a","i"]},{"id":"M000","cat":"edit","show":"Space","keys":[" "]},{"id":"L000","cat":"edit","show":"Tab","keys":["Tab"]},{"id":"R000","cat":"edit","show":"Backspace","keys":["Backspace"]},{"id":"LM00","cat":"edit","show":"Enter","keys":["Enter"]},{"id":"N+R000","cat":"nav","show":"Del","keys":["Delete"]},{"id":"N+L000","cat":"nav","show":"Esc","keys":["Escape"]},{"id":"N+0R00","cat":"nav","show":"Left","keys":["ArrowLeft"]},{"id":"N+0M00","cat":"nav","show":"Up","keys":["ArrowUp"]},{"id":"N+0L00","cat":"nav","show":"Right","keys":["ArrowRight"]},{"id":"N+00R0","cat":"nav","show":"PgUp","keys":["PageUp"]},{"id":"N+00M0","cat":"nav","show":"Down","keys":["ArrowDown"]},{"id":"N+00L0","cat":"nav","show":"Home","keys":["Home"]},{"id":"N+000R","cat":"nav","show":"PgDn","keys":["PageDown"]},{"id":"N+000M","cat":"nav","show":"Ins","keys":["Insert"]},{"id":"N+000L","cat":"nav","show":"End","keys":["End"]},{"id":"N+00RR","cat":"locks","show":"NumLock","keys":["NumLock"]},{"id":"N+00MM","cat":"locks","show":"CapsLock","keys":["CapsLock"]},{"id":"N+00LL","cat":"locks","show":"ScrollLock","keys":["ScrollLock"]},{"id":"N+RR00","cat":"fkeys","show":"F1","keys":["F1"]},{"id":"N+RM00","cat":"fkeys","show":"F2","keys":["F2"]},{"id":"N+RL00","cat":"fkeys","show":"F3","keys":["F3"]},{"id":"N+R0R0","cat":"fkeys","show":"F4","keys":["F4"]},{"id":"N+R0M0","cat":"fkeys","show":"F5","keys":["F5"]},{"id":"N+R0L0","cat":"fkeys","show":"F6","keys":["F6"]},{"id":"N+R00R","cat":"fkeys","show":"F7","keys":["F7"]},{"id":"N+R00M","cat":"fkeys","show":"F8","keys":["F8"]},{"id":"N+R00L","cat":"fkeys","show":"F9","keys":["F9"]},{"id":"N+RRR0","cat":"fkeys","show":"F10","keys":["F10"]},{"id":"N+RMM0","cat":"fkeys","show":"F11","keys":["F11"]},{"id":"N+RLL0","cat":"fkeys","show":"F12","keys":["F12"]},{"id":"S+000R","cat":"caps","show":"A","keys":["A"]},{"id":"S+MRR0","cat":"caps","show":"B","keys":["B"]},{"id":"S+MR00","cat":"caps","show":"C","keys":["C"]},{"id":"S+MM00","cat":"caps","show":"D","keys":["D"]},{"id":"S+0M00","cat":"caps","show":"E","keys":["E"]},{"id":"S+M0R0","cat":"caps","show":"F","keys":["F"]},{"id":"S+M00R","cat":"caps","show":"G","keys":["G"]},{"id":"S+000M","cat":"caps","show":"H","keys":["H"]},{"id":"S+0R00","cat":"caps","show":"I","keys":["I"]},{"id":"S+M0RR","cat":"caps","show":"J","keys":["J"]},{"id":"S+M0MM","cat":"caps","show":"K","keys":["K"]},{"id":"S+M0M0","cat":"caps","show":"L","keys":["L"]},{"id":"S+M00M","cat":"caps","show":"M","keys":["M"]},{"id":"S+00R0","cat":"caps","show":"N","keys":["N"]},{"id":"S+0L00","cat":"caps","show":"O","keys":["O"]},{"id":"S+MMM0","cat":"caps","show":"P","keys":["P"]},{"id":"S+MM0M","cat":"caps","show":"Q","keys":["Q"]},{"id":"S+00L0","cat":"caps","show":"R","keys":["R"]},{"id":"S+000L","cat":"caps","show":"S","keys":["S"]},{"id":"S+00M0","cat":"caps","show":"T","keys":["T"]},{"id":"S+ML00","cat":"caps","show":"U","keys":["U"]},{"id":"S+MLL0","cat":"caps","show":"V","keys":["V"]},{"id":"S+M0L0","cat":"caps","show":"W","keys":["W"]},{"id":"S+M0LL","cat":"caps","show":"X","keys":["X"]},{"id":"S+M00L","cat":"caps","show":"Y","keys":["Y"]},{"id":"S+ML0L","cat":"caps","show":"Z","keys":["Z"]},{"id":"S+LM00","cat":"combos","show":"Shift+Enter","keys":["Shift+Enter"]},{"id":"C+LM00","cat":"combos","show":"Ctrl+Enter","keys":["Ctrl+Enter"]},{"id":"S+L000","cat":"combos","show":"Shift+Tab","keys":["Shift+Tab"]},{"id":"C+LMR0","cat":"combos","show":"Ctrl+/","keys":["Ctrl+/"]},{"id":"C+ML0L","cat":"combos","show":"Ctrl+Z","keys":["Ctrl+z"]},{"id":"C+MR00","cat":"combos","show":"Ctrl+C","keys":["Ctrl+c"]},{"id":"C+MLL0","cat":"combos","show":"Ctrl+V","keys":["Ctrl+v"]},{"id":"C+M0LL","cat":"combos","show":"Ctrl+X","keys":["Ctrl+x"]},{"id":"C+000R","cat":"combos","show":"Ctrl+A","keys":["Ctrl+a"]},{"id":"C+000L","cat":"combos","show":"Ctrl+S","keys":["Ctrl+s"]}]</script>
+<script>
+'use strict';
+const CARDS = JSON.parse(document.getElementById('cards').textContent);
+const BY = Object.fromEntries(CARDS.map(c => [c.id, c]));
+const CATS = [
+  {id: 'letters', label: 'Letters', on: true},
+  {id: 'numbers', label: 'Digits', on: true},
+  {id: 'symbols', label: 'Symbols', on: true},
+  {id: 'strings', label: 'Pairs and strings', on: true},
+  {id: 'edit', label: 'Space, Tab, Backspace, Enter', on: true},
+  {id: 'nav', label: 'Navigation keys', on: true},
+  {id: 'locks', label: 'Lock keys', on: true},
+  {id: 'fkeys', label: 'F1 to F12', on: true},
+  {id: 'caps', label: 'Capitals with Shift', on: false},
+  {id: 'combos', label: 'Ctrl and Shift combos', on: false}
+];
+const CAPTION = {letters: 'Letter', numbers: 'Digit', symbols: 'Symbol', edit: 'Key', nav: 'Key, with Num',
+  locks: 'Lock key, with Num', fkeys: 'Function key, with Num', caps: 'Capital, with Shift', combos: 'Thumb combo'};
+const KEYCAP = new Set(['edit', 'nav', 'locks', 'fkeys', 'combos']);
+const $ = id => document.getElementById(id);
+
+/* ---------- storage: one browser's conveniences only ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* works without it */ } }
+};
+const SET_KEY = 'chordcheck.settings.v1', HIS_KEY = 'chordcheck.history.v1';
+const settings = Object.assign({cats: {}, show: false, strict: true, gap: 120, view: 'rear'}, store.get(SET_KEY, {}));
+if (!settings.cats || typeof settings.cats !== 'object') settings.cats = {};
+for (const c of CATS) if (typeof settings.cats[c.id] !== 'boolean') settings.cats[c.id] = c.on;
+settings.gap = Math.min(300, Math.max(60, +settings.gap || 120));
+let history = store.get(HIS_KEY, {runs: [], weak: {}});
+if (!history || !Array.isArray(history.runs)) history = {runs: [], weak: {}};
+if (!history.weak || typeof history.weak !== 'object') history.weak = {};
+
+/* ---------- device diagram ---------- */
+const KEYLABEL = {L0: 'Tab', M0: 'Spc', R0: 'Bksp', L1: 'o', M1: 'e', R1: 'i', L2: 'r', M2: 't', R2: 'n', L3: 's', M3: 'h', R3: 'a'};
+const KEYWORD = {L0: 'Tab', M0: 'Space', R0: 'Backspace'};
+const COLOR = {L: 'red', M: 'blue', R: 'green'};
+const THUMB = {N: 'Num', A: 'Alt', C: 'Ctrl', S: 'Shift'};
+function buildDevice() {
+  const rear = settings.view !== 'front';
+  const cols = rear ? ['R', 'M', 'L'] : ['L', 'M', 'R'];
+  const thumbs = rear ? ['N', 'A', 'C', 'S'] : ['S', 'C', 'A', 'N'];
+  const xs = [52, 100, 148], ys = [104, 160, 216, 272];
+  let s = '<svg viewBox="0 0 200 312" role="img" aria-label="Twiddler button diagram"><rect class="dv-body" x="12" y="4" width="176" height="304" rx="30"/>';
+  thumbs.forEach((t, i) => {
+    const x = 37 + i * 42;
+    s += `<g class="dv-th" data-t="${t}"><circle cx="${x}" cy="40" r="18"/><text x="${x}" y="40" font-size="8.5">${THUMB[t]}</text></g>`;
+  });
+  ys.forEach((y, r) => cols.forEach((c, i) => {
+    const k = c + r, x = xs[i], lab = KEYLABEL[k];
+    s += `<g class="dv-key" data-k="${k}"><rect x="${x - 20}" y="${y - 23}" width="40" height="46" rx="15"/>` +
+         `<text class="main" data-y="${y}" x="${x}" y="${r === 0 ? y - 4 : y}" font-size="${lab.length > 1 ? 9.5 : 19}">${lab}</text>` +
+         (r === 0 ? `<circle class="dot ${COLOR[c]}" cx="${x}" cy="${y + 12}" r="4"/>` : `<text class="sub" x="${x}" y="${y + 13}"></text>`) + '</g>';
+  }));
+  $('dev').innerHTML = s + '</svg>';
+}
+/* What each lower button types while one index button is held: the red, blue and green layers of the cheat sheet. */
+const LAYER = {L: {}, M: {}, R: {}};
+for (const c of CARDS) {
+  if (c.id.includes('+')) continue;
+  const lower = [1, 2, 3].filter(r => c.id[r] !== '0');
+  if (c.id[0] !== '0' && lower.length === 1) LAYER[c.id[0]][c.id[lower[0]] + lower[0]] = c.show;
+}
+function parseChord(id) {
+  const parts = id.split('+');
+  return {thumbs: parts.length > 1 ? parts[0].split('') : [], rows: parts[parts.length - 1]};
+}
+function chordWords(id) {
+  const {thumbs, rows} = parseChord(id);
+  const out = thumbs.map(t => THUMB[t]);
+  rows.split('').forEach((c, r) => { if (c !== '0') out.push(KEYWORD[c + r] || KEYLABEL[c + r]); });
+  return out.join('\u00a0+ ');
+}
+function showChord(id) {
+  const {thumbs, rows} = id ? parseChord(id) : {thumbs: [], rows: '0000'};
+  document.querySelectorAll('#dev .dv-th').forEach(g => g.setAttribute('class', 'dv-th' + (thumbs.includes(g.dataset.t) ? ' on' : '')));
+  const layer = id && rows[0] !== '0' ? rows[0] : null;
+  document.querySelectorAll('#dev .dv-key').forEach(g => {
+    const c = g.dataset.k[0], r = +g.dataset.k[1], on = rows[r] === c;
+    g.setAttribute('class', 'dv-key' + (on ? ' on' + (r === 0 ? ' ' + COLOR[c] : '') : ''));
+    if (r === 0) return;
+    const main = g.querySelector('.main'), sub = g.querySelector('.sub'), t = layer ? LAYER[layer][g.dataset.k] || '' : '';
+    sub.textContent = t.length > 2 ? t.slice(0, 3) : t;
+    sub.setAttribute('class', 'sub' + (layer ? ' ' + COLOR[layer] : ''));
+    sub.setAttribute('font-size', t.length > 1 ? 8.5 : 11);
+    main.setAttribute('y', +main.dataset.y - (t ? 6 : 0));
+  });
+  const note = $('dv-note');
+  note.textContent = '';
+  if (id) {
+    note.append('Press together: ');
+    const b = document.createElement('b'); b.textContent = chordWords(id); note.append(b);
+    const lower = [1, 2, 3].filter(r => rows[r] !== '0'), cat = BY[id] ? BY[id].cat : '';
+    if (layer && lower.length > 1 && ['letters', 'numbers', 'symbols', 'caps'].includes(cat)) {
+      note.append(document.createElement('br'), 'On the ' + COLOR[layer] + ' layer: ');
+      const b2 = document.createElement('b'); b2.textContent = lower.map(r => LAYER[layer][rows[r] + r] || '?').join('\u00a0+ '); note.append(b2);
+    }
+  } else {
+    note.textContent = settings.view === 'front' ? 'Seen facing the buttons.' : 'Seen from behind, as you hold it.';
+  }
+}
+
+/* ---------- session ---------- */
+let S = null;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function fullDeck() {
+  const d = CARDS.filter(c => settings.cats[c.cat]).map(c => c.id);
+  return d.length ? d : CARDS.filter(c => c.cat === 'letters').map(c => c.id);
+}
+function weakIds() { return CARDS.map(c => c.id).filter(id => history.weak[id] > 0); }
+function newSession(mode, ids) {
+  const deck = (ids || fullDeck()).filter(id => BY[id]);
+  S = {mode, deck, queue: shuffle(deck.slice()).map(id => ({id})), status: {}, misses: {}, cur: null,
+       missedNow: false, peeked: false, revealed: false, t0: 0, ms: 0, done: false};
+  deck.forEach(id => { S.status[id] = 'pending'; });
+  resetInput(); disarmGuard();
+  $('summary').hidden = true; $('settings').hidden = true;
+  buildTape();
+  S.cur = S.queue.shift();
+  render('Press the chord for the target above. The clock starts on your first press.');
+  focusCard();
+}
+function elapsed() { return S.ms + (S.t0 ? performance.now() - S.t0 : 0); }
+function clock(ms) { const s = Math.floor(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+function pauseClock() { if (S && S.t0) { S.ms += performance.now() - S.t0; S.t0 = 0; } }
+function counts() {
+  let clean = 0, missed = 0, left = 0, skipped = 0;
+  for (const id of S.deck) {
+    const st = S.status[id];
+    if (st === 'clean') clean++; else if (st === 'skipped') skipped++; else if (st === 'pending' || st === 'missed') left++;
+    if (S.misses[id]) missed++;
+  }
+  return {clean, missed, left, skipped};
+}
+
+/* ---------- drawing ---------- */
+function tagText(c) {
+  if (!c.tag) return '';
+  const [layer, extra] = c.tag.split(', ');
+  return layer + ' layer' + (extra ? ', ' + extra : '');
+}
+function label(c) { return [c.show + (c.name ? ' (' + c.name + ')' : ''), tagText(c)].filter(Boolean).join(', '); }
+function buildTape() {
+  const tape = $('tape'); tape.textContent = '';
+  const inDeck = new Set(S.deck);
+  for (const cat of CATS) {
+    const cards = CARDS.filter(c => c.cat === cat.id && inDeck.has(c.id));
+    if (!cards.length) continue;
+    const g = document.createElement('div'); g.className = 'grp';
+    const sm = document.createElement('small'); sm.textContent = cat.label + ' ' + cards.length; g.append(sm);
+    const t = document.createElement('div'); t.className = 'ticks';
+    cards.forEach(c => { const i = document.createElement('i'); i.className = 'tick'; i.dataset.id = c.id; i.title = label(c); t.append(i); });
+    g.append(t); tape.append(g);
+  }
+}
+function paintTape() {
+  document.querySelectorAll('#tape .tick').forEach(i => {
+    const st = S.status[i.dataset.id];
+    i.className = 'tick' + (st && st !== 'pending' ? ' ' + st : '') + (S.cur && !S.cur.filler && S.cur.id === i.dataset.id && !S.done ? ' now' : '');
+  });
+}
+const LABEL = {'btn-new': () => 'New pass', 'mode-full': () => 'Full pass', 'mode-weak': () => 'Weak chords ' + weakIds().length};
+function paintCounts() {
+  const c = counts();
+  $('r-clean').textContent = c.clean; $('r-missed').textContent = c.missed; $('r-left').textContent = c.left;
+  $('r-time').textContent = 'T+' + clock(elapsed());
+  for (const id in LABEL) $(id).textContent = guardBtn === $(id) ? 'Drop this pass? Click again' : LABEL[id]();
+  $('mode-weak').disabled = !weakIds().length && S.mode !== 'weak';
+  $('mode-full').setAttribute('aria-pressed', String(S.mode === 'full'));
+  $('mode-weak').setAttribute('aria-pressed', String(S.mode !== 'full'));
+  $('pace').textContent = (S.deck.length - c.left) + ' of ' + S.deck.length + ' done';
+  $('layout-note').textContent = 'TabSpace-Python rev 2 \u00b7 ' + S.deck.length + (S.mode === 'full' ? ' chords in this pass' : ' chords in this drill');
+}
+function say(text, bad, got) {
+  const el = $('say'); el.className = 'say' + (bad ? ' bad' : ''); el.textContent = '';
+  if (got != null) { el.append('Got '); const k = document.createElement('span'); k.className = 'got'; k.textContent = got; el.append(k, '. '); }
+  el.append(text);
+}
+function fitGlyph() {
+  const g = $('glyph');
+  g.style.fontSize = '';
+  const avail = g.parentElement.clientWidth, w = g.offsetWidth;
+  if (avail > 0 && w > avail) g.style.fontSize = Math.max(18, Math.floor(parseFloat(getComputedStyle(g).fontSize) * avail / w * 0.97)) + 'px';
+}
+function render(message) {
+  $('card').classList.remove('hit', 'miss');
+  $('btn-skip').disabled = S.done; $('btn-peek').disabled = S.done || settings.show;
+  if (message !== undefined) say(message);
+  if (S.done || !S.cur) { showChord(null); paintTape(); paintCounts(); return; }
+  const c = BY[S.cur.id], g = $('glyph');
+  g.textContent = c.show;
+  g.className = 'glyph ' + (c.show.length === 1 ? 'g1' : c.show.length <= 3 ? 'g2' : 'g3') + (KEYCAP.has(c.cat) ? ' keycap' : '');
+  fitGlyph();
+  $('gname').textContent = c.name || '';
+  $('cap-text').textContent = c.cat === 'strings' ? (c.show.length === 2 ? 'Pair, one chord' : 'String, one chord') : CAPTION[c.cat];
+  const tag = $('cap-tag');
+  tag.hidden = !c.tag;
+  if (c.tag) { tag.textContent = tagText(c); tag.className = 'pill ' + c.tag.split(',')[0]; }
+  $('cap-again').hidden = !(S.misses[c.id] && !S.cur.filler);
+  $('cap-fill').hidden = !S.cur.filler;
+  showChord(settings.show || S.revealed ? c.id : null);
+  paintTape(); paintCounts();
+}
+function flash(kind) {
+  const card = $('card'); card.classList.remove('hit', 'miss');
+  void card.offsetWidth; card.classList.add(kind);
+}
+function focusCard() {
+  /* A framed page may not take focus by itself before the first click, so it only asks when it may. */
+  const ua = navigator.userActivation;
+  if (document.hasFocus() || !ua || ua.isActive) { try { $('card').focus({preventScroll: true}); } catch (e) { /* older browsers */ } }
+  syncArm();
+}
+function panelOpen() { return !$('summary').hidden || !$('settings').hidden; }
+function armed() { return !!S && !S.done && !panelOpen() && document.hasFocus(); }
+function syncArm() {
+  const off = document.hasFocus() || panelOpen() || !S || S.done;
+  $('arm').hidden = off; $('card').classList.toggle('asleep', !off);
+}
+
+/* ---------- reading the keyboard ---------- */
+const MODS = new Set(['Shift', 'Control', 'Alt', 'Meta', 'AltGraph', 'OS', 'Fn', 'Hyper', 'Super', 'Unidentified', 'Process']);
+const ALIAS = {Help: 'Insert', Clear: 'NumLock', F14: 'ScrollLock', Del: 'Delete', Esc: 'Escape', Spacebar: ' ',
+  Left: 'ArrowLeft', Right: 'ArrowRight', Up: 'ArrowUp', Down: 'ArrowDown'};
+const DEAD = {Backquote: ['`', '~'], Quote: ["'", '"'], Digit6: ['6', '^']};
+const PRETTY = {' ': 'Space', ArrowLeft: 'Left', ArrowRight: 'Right', ArrowUp: 'Up', ArrowDown: 'Down', Escape: 'Esc',
+  Delete: 'Del', PageUp: 'PgUp', PageDown: 'PgDn', Insert: 'Ins'};
+function token(e) {
+  let k = e.key;
+  if (k === 'Dead') { const d = DEAD[e.code]; if (!d) return null; k = d[e.shiftKey ? 1 : 0]; }
+  if (!k || MODS.has(k)) return null;
+  k = ALIAS[k] || k;
+  const altgr = !!(e.getModifierState && e.getModifierState('AltGraph'));
+  const mods = (e.ctrlKey && !altgr ? 'Ctrl+' : '') + (e.altKey && !altgr ? 'Alt+' : '');
+  if (k.length === 1) {
+    /* Letter case comes from Shift, not from the character, so Caps Lock on the computer changes nothing here. */
+    const letter = k.toLowerCase() !== k.toUpperCase();
+    if (letter) k = e.shiftKey ? k.toUpperCase() : k.toLowerCase();
+    return mods ? mods + (letter && e.shiftKey ? 'Shift+' : '') + k.toLowerCase() : k;
+  }
+  return mods + (e.shiftKey ? 'Shift+' : '') + k;
+}
+function nice(t) {
+  const m = /^((?:Ctrl\+|Alt\+|Shift\+)*)([\s\S]+)$/.exec(t);
+  return m[1] + (PRETTY[m[2]] || m[2]);
+}
+function pretty(tokens) {
+  if (tokens.length > 2 && tokens.every(t => t === tokens[0])) return nice(tokens[0]) + ' \u00d7' + tokens.length;
+  if (tokens.every(t => t.length === 1 && t !== ' ')) return tokens.join('');
+  return tokens.map(nice).join(' ');
+}
+const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+const isPrefix = (a, b) => a.length <= b.length && a.every((x, i) => x === b[i]);
+let burst = null, burstTimer = 0, partial = [], partialLast = 0, partialTimer = 0, capsDownAt = -1e9, capsOn = false;
+function resetInput() { burst = null; partial = []; clearTimeout(burstTimer); clearTimeout(partialTimer); }
+function noteLocks(e) {
+  if (!e.getModifierState) return;
+  const on = !!e.getModifierState('CapsLock');
+  if (on !== capsOn) { capsOn = on; $('r-caps').hidden = !on; }
+}
+function onKeyDown(e) {
+  noteLocks(e);
+  if (panelOpen()) { if (e.key === 'Escape') { closePanels(); e.preventDefault(); } return; }
+  if (!armed() || e.metaKey) return;
+  e.preventDefault();
+  if (e.repeat) return;
+  const now = performance.now();
+  if (e.key === 'CapsLock') capsDownAt = now;
+  const tk = token(e);
+  if (tk) feed(tk, now);
+}
+function onKeyUp(e) {
+  noteLocks(e);
+  if (!armed() || e.metaKey) return;
+  e.preventDefault();
+  /* macOS reports turning Caps Lock off as a key-up with no key-down before it. */
+  const now = performance.now();
+  if (e.key === 'CapsLock' && now - capsDownAt > 700) feed('CapsLock', now);
+}
+function feed(tk, now) {
+  if (!S.t0) S.t0 = now;
+  if (!burst) burst = {tokens: [], t0: now, last: now};
+  burst.tokens.push(tk); burst.last = now;
+  clearTimeout(burstTimer);
+  burstTimer = setTimeout(closeBurst, settings.gap);
+}
+function closeBurst() {
+  const b = burst; burst = null;
+  if (!b || !S || S.done || !S.cur) return;
+  judge(b.tokens, b.t0, b.last);
+}
+
+/* ---------- judging ---------- */
+function judge(tokens, t0, last) {
+  const want = BY[S.cur.id].keys;
+  if (want.length > 1) {
+    const sofar = partial.concat(tokens);
+    if (isPrefix(sofar, want)) {
+      clearTimeout(partialTimer);
+      if (sofar.length === want.length) {
+        const split = partial.length > 0, gap = Math.round(t0 - partialLast);
+        partial = [];
+        if (split && settings.strict) return wrong(sofar, 'split', gap);
+        return right();
+      }
+      partial = sofar; partialLast = last;
+      partialTimer = setTimeout(() => { const p = partial; partial = []; if (p.length && S && !S.done) wrong(p, 'short'); }, 1500);
+      return;
+    }
+    if (partial.length) { tokens = partial.concat(tokens); partial = []; clearTimeout(partialTimer); }
+  }
+  if (same(tokens, want)) return right();
+  wrong(tokens, 'other');
+}
+function right() {
+  const id = S.cur.id;
+  let msg = '';
+  if (!S.cur.filler) {
+    if (S.missedNow || S.peeked) { requeue(id); msg = 'That one goes back in the pile and returns in a few cards.'; }
+    else S.status[id] = S.misses[id] ? 'recovered' : 'clean';
+  }
+  advance(msg, true);
+}
+function markMiss() {
+  const id = S.cur.id;
+  if (S.cur.filler || S.missedNow) return;
+  S.missedNow = true; S.misses[id] = (S.misses[id] || 0) + 1; S.status[id] = 'missed';
+}
+function wrong(tokens, kind, gap) {
+  markMiss();
+  S.revealed = true;
+  showChord(S.cur.id); flash('miss');
+  if (kind === 'split') say('Right letters, but as separate presses ' + gap + ' ms apart. This target is one chord. Press it to move on.' +
+    (gap < settings.gap * 3 ? ' If that was one chord, raise the chord window in Settings.' : ''), true);
+  else if (kind === 'short') say('This target is one chord for the whole string. Press it to move on.', true, pretty(tokens));
+  else say('The chord is lit on the diagram. Press it to move on.', true, pretty(tokens));
+  paintTape(); paintCounts();
+}
+function requeue(id) {
+  const q = S.queue;
+  if (q.length < 3) {
+    const pool = shuffle(S.deck.filter(x => x !== id && (S.status[x] === 'clean' || S.status[x] === 'recovered') && !q.some(e => e.id === x)));
+    while (q.length < 3 && pool.length) q.push({id: pool.pop(), filler: true});
+    q.push({id});
+  } else {
+    q.splice(Math.min(q.length, 3 + Math.floor(Math.random() * 8)), 0, {id});
+  }
+}
+function advance(message, wasRight) {
+  partial = []; clearTimeout(partialTimer);
+  S.missedNow = false; S.peeked = false; S.revealed = false;
+  if (!S.queue.length) return finish();
+  S.cur = S.queue.shift();
+  render(message || '');
+  if (wasRight) flash('hit');
+}
+function peek() {
+  if (!S || S.done || !S.cur) return;
+  if (!S.cur.filler) { markMiss(); S.peeked = true; }
+  S.revealed = true;
+  showChord(S.cur.id);
+  say(S.cur.filler ? 'Shown. Press it to move on.' : 'Shown. Press it to move on. It comes back later in the pass.');
+  paintTape(); paintCounts(); focusCard();
+}
+function skip() {
+  if (!S || S.done || !S.cur) return;
+  const cur = S.cur;
+  if (!cur.filler) { S.status[cur.id] = 'skipped'; S.queue = S.queue.filter(e => e.id !== cur.id); }
+  advance('Skipped.');
+  focusCard();
+}
+
+/* ---------- finish and history ---------- */
+function finish() {
+  pauseClock(); S.done = true; S.cur = null;
+  const c = counts(), ms = S.ms, missed = S.deck.filter(id => S.misses[id]), skipped = S.deck.filter(id => S.status[id] === 'skipped');
+  const prev = S.mode === 'full' ? history.runs.slice().reverse().find(r => r.mode === 'full') : null;
+  for (const id of S.deck) {
+    if (S.misses[id]) history.weak[id] = 2;
+    else if (S.status[id] === 'clean' && history.weak[id]) { if (--history.weak[id] <= 0) delete history.weak[id]; }
+  }
+  history.runs.push({t: Date.now(), mode: S.mode, n: S.deck.length, clean: c.clean, missed, skipped, ms: Math.round(ms)});
+  history.runs = history.runs.slice(-30);
+  store.set(HIS_KEY, history);
+  $('s-clean').textContent = c.clean + ' / ' + S.deck.length;
+  $('s-missed').textContent = missed.length;
+  $('s-time').textContent = clock(ms);
+  $('s-rate').textContent = ms > 0 ? Math.round((S.deck.length - skipped.length) / (ms / 60000)) : 0;
+  $('sum-title').textContent = S.mode === 'full' ? 'Pass complete' : 'Drill complete';
+  const capsCard = CARDS.find(x => x.keys.length === 1 && x.keys[0] === 'CapsLock');
+  $('sum-note').textContent = (missed.length
+    ? 'These came back until you got each one cleanly. Each stays on your weak list until it is clean in two later runs.'
+    : (skipped.length ? 'No misses. The skipped ones are listed below.' : 'No misses. Every chord was clean on the first try.')) +
+    (capsOn && capsCard ? ' Caps Lock is on: ' + chordWords(capsCard.id) + ' turns it off.' : '');
+  const list = $('sum-list'); list.textContent = ''; list.hidden = !(missed.length || skipped.length);
+  const row = (id, cls, n) => {
+    const card = BY[id], li = document.createElement('li'); if (cls) li.className = cls;
+    const b = document.createElement('b'); b.textContent = card.show;
+    const how = document.createElement('span'); how.className = 'how'; how.textContent = chordWords(id);
+    const extra = [card.name, tagText(card)].filter(Boolean).join(', ');
+    if (extra) { const sm = document.createElement('small'); sm.textContent = extra; how.append(sm); }
+    const k = document.createElement('span'); k.className = 'n'; k.textContent = n;
+    li.append(b, how, k); list.append(li);
+  };
+  missed.forEach(id => row(id, '', S.misses[id] > 1 ? 'missed \u00d7' + S.misses[id] : 'missed'));
+  skipped.forEach(id => row(id, 'skip', 'skipped'));
+  const pv = $('sum-prev'); pv.hidden = !prev;
+  if (prev) pv.textContent = 'Previous full pass, ' + new Date(prev.t).toLocaleDateString(undefined, {month: 'short', day: 'numeric'}) + ': ' +
+    prev.clean + ' / ' + prev.n + ' clean in ' + clock(prev.ms) + '.';
+  $('btn-again-missed').hidden = !missed.length;
+  $('btn-again-missed').dataset.ids = JSON.stringify(missed);
+  $('btn-again-full').className = 'btn' + (missed.length ? '' : ' solid');
+  render((S.mode === 'full' ? 'Pass' : 'Drill') + ' finished in ' + clock(ms) + '. Start a new one any time.');
+  const g = $('glyph'); g.textContent = '\u2713'; g.className = 'glyph g1'; g.style.fontSize = ''; $('gname').textContent = '';
+  $('cap-text').textContent = 'Done'; $('cap-tag').hidden = true; $('cap-again').hidden = true; $('cap-fill').hidden = true;
+  $('summary').hidden = false; syncArm();
+  $('sum-panel').focus();
+}
+function closePanels() {
+  $('settings').hidden = true; $('summary').hidden = true;
+  if (S && !S.done) render();
+  focusCard();
+}
+
+/* ---------- a pass in progress is not dropped on one click ---------- */
+let guardBtn = null, guardTimer = 0;
+function inProgress() { if (!S || S.done) return false; const c = counts(); return c.left < S.deck.length || c.missed > 0; }
+function disarmGuard() { clearTimeout(guardTimer); if (guardBtn) { guardBtn = null; if (S) paintCounts(); } }
+function guarded(id, fn) {
+  $(id).addEventListener('click', () => {
+    const btn = $(id);
+    if (!inProgress() || guardBtn === btn) { disarmGuard(); fn(); return; }
+    disarmGuard();
+    guardBtn = btn; paintCounts();
+    guardTimer = setTimeout(disarmGuard, 3500);
+    focusCard();
+  });
+}
+
+/* ---------- settings panel ---------- */
+function drawSettings() {
+  const box = $('set-cats');
+  [...box.querySelectorAll('label')].forEach(n => n.remove());
+  const sync = () => { $('btn-set-apply').disabled = !CATS.some(c => settings.cats[c.id]); };
+  for (const c of CATS) {
+    const n = CARDS.filter(x => x.cat === c.id).length;
+    const l = document.createElement('label'); l.className = 'opt';
+    const i = document.createElement('input'); i.type = 'checkbox'; i.id = 'cat-' + c.id; i.checked = !!settings.cats[c.id];
+    i.addEventListener('change', () => { settings.cats[c.id] = i.checked; store.set(SET_KEY, settings); sync(); });
+    const s = document.createElement('span'); s.textContent = c.label + ' ';
+    const sm = document.createElement('small'); sm.textContent = n; s.append(sm);
+    l.append(i, s); box.append(l);
+  }
+  sync();
+  $('opt-show').checked = settings.show; $('opt-strict').checked = settings.strict;
+  $('opt-gap').value = settings.gap; $('gap-val').textContent = settings.gap;
+  $('view-rear').checked = settings.view !== 'front'; $('view-front').checked = settings.view === 'front';
+}
+function wire() {
+  document.addEventListener('keydown', onKeyDown, true);
+  document.addEventListener('keyup', onKeyUp, true);
+  window.addEventListener('blur', () => { pauseClock(); syncArm(); });
+  window.addEventListener('focus', syncArm);
+  window.addEventListener('resize', () => { if (S && !S.done) fitGlyph(); });
+  document.addEventListener('pointerdown', () => setTimeout(syncArm, 0));
+  $('btn-peek').addEventListener('click', peek);
+  $('btn-skip').addEventListener('click', skip);
+  guarded('btn-new', () => newSession('full'));
+  guarded('mode-full', () => newSession('full'));
+  guarded('mode-weak', () => { const w = weakIds(); if (w.length) newSession('weak', w); });
+  $('btn-settings').addEventListener('click', () => { pauseClock(); resetInput(); drawSettings(); $('settings').hidden = false; syncArm(); $('set-panel').focus(); });
+  $('btn-set-close').addEventListener('click', closePanels);
+  $('btn-set-apply').addEventListener('click', () => newSession('full'));
+  $('btn-sum-close').addEventListener('click', closePanels);
+  $('btn-again-full').addEventListener('click', () => newSession('full'));
+  $('btn-again-missed').addEventListener('click', e => newSession('weak', JSON.parse(e.currentTarget.dataset.ids || '[]')));
+  $('opt-show').addEventListener('change', e => { settings.show = e.target.checked; store.set(SET_KEY, settings); });
+  $('opt-strict').addEventListener('change', e => { settings.strict = e.target.checked; store.set(SET_KEY, settings); });
+  $('opt-gap').addEventListener('input', e => { settings.gap = +e.target.value; $('gap-val').textContent = settings.gap; store.set(SET_KEY, settings); });
+  for (const id of ['view-rear', 'view-front']) $(id).addEventListener('change', e => {
+    if (!e.target.checked) return;
+    settings.view = e.target.value; store.set(SET_KEY, settings); buildDevice();
+    showChord(S && S.cur && !S.done && (settings.show || S.revealed) ? S.cur.id : null);
+  });
+  setInterval(() => { if (S && !S.done) $('r-time').textContent = 'T+' + clock(elapsed()); }, 500);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (S && !S.done) fitGlyph(); });
+}
+
+/* ---------- boot: a republish reloads the page, so an unfinished pass is handed back ---------- */
+function snapshot() {
+  if (!S || S.done || !S.cur) return {};
+  return {S: {mode: S.mode, deck: S.deck, queue: S.queue, status: S.status, misses: S.misses, cur: S.cur, ms: Math.round(elapsed())}};
+}
+function start(d) {
+  buildDevice(); wire();
+  const p = d && d.S;
+  if (p && Array.isArray(p.deck) && p.cur && BY[p.cur.id]) {
+    S = {mode: p.mode === 'weak' ? 'weak' : 'full', deck: p.deck.filter(id => BY[id]), queue: (p.queue || []).filter(e => e && BY[e.id]),
+         status: p.status || {}, misses: p.misses || {}, cur: p.cur, missedNow: false, peeked: false, revealed: false, t0: 0, ms: +p.ms || 0, done: false};
+    buildTape(); render('Picked up where you left off.'); focusCard();
+  } else {
+    newSession('full');
+  }
+  try { if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(snapshot); } catch (e) { /* optional */ }
+}
+if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start);
+else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+</script>
+</body>
+</html>
