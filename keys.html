@@ -7,6 +7,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Twiddler keys</title>
   <style>
+    html {
+      scroll-behavior: smooth;    /* glide to the image instead of jumping */
+    }
     body {
       margin: 0;                  /* no gutter, so images can touch both edges */
       background-color: #038387;
@@ -20,32 +23,152 @@
       padding: 0 12px;
     }
 
+    /* ---- Key buttons (built by the script at the bottom of the page) ---- */
+    #keys {
+      padding: 8px 8px 0;
+    }
+    .block {                      /* one block each: chords, named keys, numbers, symbols */
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+    .key {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      border-radius: 8px;
+      background: #eef3f2;
+      color: #0b2a2b;
+      font: 600 18px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      text-decoration: none;
+      -webkit-tap-highlight-color: rgba(255, 213, 74, 0.6);
+    }
+    .key:active { background: #ffd54a; }
+    @media (hover: hover) {       /* mouse only, so a tapped key doesn't stay lit on a phone */
+      .key:hover { background: #ffd54a; }
+    }
+    .key.len3 { font-size: 15px; }
+    .key.len4 { font-size: 12px; }
+    .key[data-places]::after {    /* small count on keys that are on more than one image */
+      content: attr(data-places);
+      position: absolute;
+      top: 3px;
+      right: 4px;
+      font-size: 10px;
+      font-weight: 400;
+      color: #038387;
+    }
+
     /* Phones and small tablets: stretch every image edge to edge,
        whatever its original pixel width. Delete the @media wrapper
        (keep the img rule) to do this on desktop too. */
     @media (max-width: 900px) {
       img { width: 100%; }
     }
+
+    /* Desktop: the images are short there, so leave room below the page
+       for even the last image to scroll up to the top of the window. */
+    @media (min-width: 901px) {
+      body { padding-bottom: 100vh; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
   </style>
 </head>
 <body>
-  <img src="../images/twiddler 1a.png" alt="Twiddler 1a">
-  <img src="../images/twiddler 1b.png" alt="Twiddler 1b">
-  <img src="../images/twiddler 1c.png" alt="Twiddler 1c">
-  <img src="../images/twiddler 2a.png" alt="Twiddler 2a">
-  <img src="../images/twiddler 2b.png" alt="Twiddler 2b">
-  <img src="../images/twiddler 2c.png" alt="Twiddler 2c">
-  <img src="../images/twiddler 2d.png" alt="Twiddler 2d">
-  <img src="../images/twiddler 3a.png" alt="Twiddler 3a">
-  <img src="../images/twiddler 3b.png" alt="Twiddler 3b">
-  <img src="../images/twiddler 3c.png" alt="Twiddler 3c">
-  <img src="../images/twiddler 3d.png" alt="Twiddler 3d">
-  <img src="../images/twiddler 4a.png" alt="Twiddler 4a">
-  <img src="../images/twiddler 4b.png" alt="Twiddler 4b">
-  <img src="../images/twiddler 4c.png" alt="Twiddler 4c">
-  <img src="../images/twiddler 4d.png" alt="Twiddler 4d">
+  <!-- The buttons go here. They are built from the data-keys lists below. -->
+  <nav id="keys" aria-label="Jump to a key"></nav>
+
+  <!-- data-keys lists everything printed on that image, separated by spaces.
+       Edit a list and the buttons update themselves, already sorted.
+       Four characters have to be written as codes inside the quotes:
+       &quot; for "    &amp; for &    &lt; for <    &gt; for >            -->
+  <img id="t1a" src="../images/twiddler 1a.png" alt="Twiddler 1a"
+       data-keys="BS SP TAB ENT . i e o n t r an hn th ar st rs at ns a h s">
+  <img id="t1b" src="../images/twiddler 1b.png" alt="Twiddler 1b"
+       data-keys="c d u b nd p of qu v ing f l q w z j ch k wh x g m y">
+  <img id="t1c" src="../images/twiddler 1c.png" alt="Twiddler 1c"
+       data-keys="1 2 3 0 . - 4 5 6 &lt; &gt; ai 7 8 9">
+  <img id="t2a" src="../images/twiddler 2a.png" alt="Twiddler 2a"
+       data-keys="- ENT . [ ] ; ( ) , { } oa ' _ &quot;">
+  <img id="t2b" src="../images/twiddler 2b.png" alt="Twiddler 2b"
+       data-keys="^ + - % * /">
+  <img id="t2c" src="../images/twiddler 2c.png" alt="Twiddler 2c"
+       data-keys="! ? ; &amp; @ ~ # $">
+  <img id="t2d" src="../images/twiddler 2d.png" alt="Twiddler 2d"
+       data-keys="| &amp; ^ ~">
+  <img id="t3a" src="../images/twiddler 3a.png" alt="Twiddler 3a"
+       data-keys="in it ri ain = hi is">
+  <img id="t3b" src="../images/twiddler 3b.png" alt="Twiddler 3b"
+       data-keys="nd p and">
+  <img id="t3c" src="../images/twiddler 3c.png" alt="Twiddler 3c"
+       data-keys="of ong qu">
+  <img id="t3d" src="../images/twiddler 3d.png" alt="Twiddler 3d"
+       data-keys="F1 F2 F3 F10 F11 F12 F4 F5 F6 F7 F8 F9">
+  <img id="t4a" src="../images/twiddler 4a.png" alt="Twiddler 4a"
+       data-keys="/ \ % `">
+  <img id="t4b" src="../images/twiddler 4b.png" alt="Twiddler 4b"
+       data-keys="DEL ESC ← ↑ → PGUP ↓ HOM NUML CAPL SCRL PGDN INS END">
+  <img id="t4c" src="../images/twiddler 4c.png" alt="Twiddler 4c"
+       data-keys="on to or : ho so">
+  <img id="t4d" src="../images/twiddler 4d.png" alt="Twiddler 4d"
+       data-keys="en te er the are ea he es">
+
   <footer>
     <p><a href="https://jonathan.fugitt.org">← Back to jonathan.fugitt.org</a></p>
   </footer>
+
+  <script>
+    // Builds one button per key from the data-keys lists on the images.
+    (function () {
+      // key label -> ids of the images it is printed on, in page order
+      const places = new Map();
+      document.querySelectorAll('img[data-keys]').forEach((img, i) => {
+        if (!img.id) img.id = 'sheet' + i;
+        for (const label of img.dataset.keys.split(/\s+/).filter(Boolean)) {
+          if (!places.has(label)) places.set(label, []);
+          if (!places.get(label).includes(img.id)) places.get(label).push(img.id);
+        }
+      });
+
+      // Order: chords (lowercase), named keys (capitals), numbers, symbols.
+      // The first three blocks are alphabetical, symbols are in ASCII order.
+      const block = s => /^[a-z]/.test(s) ? 0 : /^[A-Z]/.test(s) ? 1 : /^[0-9]/.test(s) ? 2 : 3;
+      const abc = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+      const labels = [...places.keys()].sort((a, b) =>
+        block(a) - block(b) ||
+        (block(a) < 3 ? abc.compare(a, b) : 0) ||
+        (a < b ? -1 : a > b ? 1 : 0));
+
+      const nav = document.getElementById('keys');
+      let row, lastBlock = -1, lastKey = null, turn = 0;
+      for (const label of labels) {
+        if (block(label) !== lastBlock) {
+          lastBlock = block(label);
+          row = nav.appendChild(document.createElement('div'));
+          row.className = 'block';
+        }
+        const ids = places.get(label);
+        const key = row.appendChild(document.createElement('a'));
+        key.className = 'key' + (label.length > 2 ? ' len' + Math.min(label.length, 4) : '');
+        key.textContent = label;
+        key.href = '#' + ids[0];
+        if (ids.length > 1) key.dataset.places = ids.length;
+
+        // A key that is on several images steps to the next one
+        // each time the same button is tapped again.
+        key.addEventListener('click', () => {
+          turn = key === lastKey ? (turn + 1) % ids.length : 0;
+          lastKey = key;
+          key.href = '#' + ids[turn];
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
