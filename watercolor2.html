@@ -1,3 +1,1537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watercolor masterclass: sunset through the pines</title>
+<meta name="description" content="A step-by-step watercolor lesson in nine stages. Paint a low sun, banded clouds and rays through pines with five pigments, three brushes and one sheet of cotton paper.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fcfbf7">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Watercolor masterclass: sunset through the pines">
+<meta property="og:description" content="A step-by-step watercolor lesson in nine stages, with a reference picture for every stage.">
+<style>
+/* Every colour on this page is one of the lesson's paint mixes. There is no black, as on the palette. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: #fcfbf7; }
+
+.wm {
+  --paper: #fcfbf7;        /* bare paper */
+  --ink: #23252c;          /* Pine dark, thinned a little */
+  --soft: #5b5e68;         /* Cloud gray, thick */
+  --rule: #d8dae2;         /* Cloud gray at tea */
+  --wash: #f5f1e4;         /* Cream at tea */
+  --ultra: #2a46a0;        /* ultramarine */
+  --ember: #a6521c;        /* Ember, thick enough to read */
+  --ember-line: #c47736;   /* Ember */
+  --tape: #e8dcba;         /* masking tape */
+  --measure: 38rem;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", P052, "TeX Gyre Pagella", Georgia, "Noto Serif", serif;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.62;
+  font-variant-numeric: lining-nums;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 5rem;
+  overflow-wrap: break-word;
+}
+.wm *, .wm *::before, .wm *::after { box-sizing: border-box; }
+.wm img { max-width: 100%; height: auto; display: block; }
+.wm a { color: var(--ultra); text-decoration-thickness: 0.06em; text-underline-offset: 0.16em; }
+.wm a:hover { text-decoration-thickness: 0.13em; }
+.wm a:focus-visible, .wm input:focus-visible { outline: 2px solid var(--ultra); outline-offset: 3px; }
+.wm .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wm-skip { position: absolute; left: -999rem; top: 0; background: #fcfbf7; padding: 0.5rem 0.9rem; font: 1rem/1.4 Georgia, serif; color: #2a46a0; }
+.wm-skip:focus { left: 0.5rem; top: 0.5rem; z-index: 20; }
+
+/* ---------- opening ---------- */
+.wm .hero { padding: 2.2rem 0 1.4rem; display: grid; gap: 1.6rem; }
+.wm h1 { font-size: clamp(2.7rem, 11.5vw, 4.9rem); line-height: 0.98; font-weight: 400; letter-spacing: -0.018em; margin: 0 0 1.1rem; text-wrap: balance; }
+.wm .standfirst { font-size: 1.22em; line-height: 1.45; margin: 0 0 1.3rem; max-width: 27em; }
+.wm .pigments { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.95rem; font-size: 0.9em; color: var(--soft); }
+.wm .pigments li { margin: 0; white-space: nowrap; }
+.wm .diptych { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; align-items: start; }
+.wm .diptych figure { margin: 0; }
+.wm .diptych img { width: 100%; }
+.wm .diptych .photo img { border: 0.4rem solid transparent; }
+.wm .diptych .study img { border: 0.4rem solid #fff; outline: 1px solid var(--rule); }
+.wm figcaption { font-size: 0.88em; line-height: 1.4; font-style: italic; color: var(--soft); margin-top: 0.5rem; }
+@media (min-width: 60rem) {
+  .wm .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 33rem); gap: 3.5rem; align-items: end; padding: 4rem 0 2.2rem; }
+  .wm .diptych { gap: 1rem; }
+}
+
+/* ---------- contents ---------- */
+.wm .contents { border-top: 1px solid var(--rule); padding: 0.9rem 0 0; margin: 0.8rem 0 0; }
+.wm .contents p { margin: 0 0 0.35rem; font-weight: 700; }
+.wm .contents ul { list-style: none; margin: 0; padding: 0; columns: 16rem 3; column-gap: 2.5rem; }
+.wm .contents li { break-inside: avoid; padding: 0.14rem 0; }
+.wm .contents a { text-decoration: none; color: var(--ink); display: inline-block; padding: 0.12rem 0; }
+.wm .contents a:hover { text-decoration: underline; }
+.wm .num { color: var(--ultra); font-weight: 700; display: inline-block; min-width: 1.3em; }
+
+/* ---------- running text ---------- */
+.wm .part { padding-top: 3.4rem; }
+.wm .part > *, .wm .stage > * { max-width: var(--measure); }
+.wm h2 { font-size: 1.85em; line-height: 1.12; font-weight: 700; letter-spacing: -0.008em; margin: 0 0 1rem; padding-top: 0.9rem; border-top: 2px solid var(--ink); text-wrap: balance; scroll-margin-top: 1rem; }
+.wm .part > h2, .wm .part > .stages { max-width: none; }
+.wm h2 .num { min-width: 1.15em; }
+.wm h3 { font-size: 1.28em; line-height: 1.2; font-weight: 700; margin: 2.3rem 0 0.6rem; text-wrap: balance; scroll-margin-top: 4.2rem; }
+.wm p { margin: 0 0 1rem; }
+.wm ul, .wm ol { margin: 0 0 1.1rem; padding-left: 1.3rem; }
+.wm li { margin: 0.3rem 0; }
+.wm strong { font-weight: 700; }
+.wm .nb { white-space: nowrap; }
+
+/* numbered steps: the numerals are referred to in the text, so they are large */
+.wm ol.steps { list-style: none; padding: 0; counter-reset: step; }
+.wm ol.steps > li { counter-increment: step; position: relative; padding-left: 2.35rem; margin: 0.75rem 0; }
+.wm ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: -0.14em; width: 1.6rem; font-size: 1.42em; font-weight: 700; color: var(--ultra); }
+
+/* labelled facts: Goal, Where, Protect ... */
+.wm dl.spec { margin: 1rem 0 1.2rem; }
+.wm dl.spec dt { font-weight: 700; }
+.wm dl.spec dd { margin: 0 0 0.75rem; }
+.wm dl.spec dd > :last-child { margin-bottom: 0; }
+.wm ul.fixes { margin: 0; padding-left: 1.1rem; }
+.wm ul.fixes li { margin: 0 0 0.35rem; }
+@media (min-width: 36rem) {
+  .wm dl.spec { display: grid; grid-template-columns: 9.9rem minmax(0, 1fr); column-gap: 1rem; row-gap: 0.6rem; }
+  .wm dl.spec dd { margin: 0; }
+}
+
+/* the warning that comes before the step it concerns */
+.wm .watch { border-left: 0.3rem solid var(--ember-line); padding: 0.1rem 0 0.1rem 1rem; margin: 1.3rem 0; }
+.wm .watch p { margin: 0; }
+.wm .watch strong:first-child { color: var(--ember); }
+
+/* a dab of the mix beside its name */
+.wm .mix { white-space: nowrap; }
+.wm .mix::before, .wm .pigments li::before { content: ""; display: inline-block; width: 0.74em; height: 0.74em; margin-right: 0.3em; background: var(--c); border-radius: 46% 54% 52% 48% / 56% 44% 56% 44%; box-shadow: 0 0 0 1px rgb(35 37 44 / 0.26); vertical-align: -0.03em; }
+
+/* ---------- tables ---------- */
+.wm .table { margin: 1.2rem 0 1.7rem; overflow-x: auto; }
+.wm .table.wide { max-width: 58rem; }
+.wm table { border-collapse: collapse; width: 100%; font-size: 0.93em; line-height: 1.45; font-variant-numeric: lining-nums tabular-nums; }
+.wm th { text-align: left; font-weight: 700; border-bottom: 2px solid var(--ink); padding: 0.4rem 1rem 0.4rem 0; vertical-align: bottom; }
+.wm td { border-bottom: 1px solid var(--rule); padding: 0.55rem 1rem 0.55rem 0; vertical-align: top; }
+.wm th:last-child, .wm td:last-child { padding-right: 0; }
+.wm .to-stage td:last-child { white-space: nowrap; }
+.wm .tagno { display: inline-flex; align-items: center; justify-content: center; width: 1.55em; height: 1.55em; margin-right: 0.45em; border: 1.5px solid var(--ultra); border-radius: 50%; color: var(--ultra); font-size: 0.84em; line-height: 1; }
+.wm td:first-child { font-weight: 700; }
+@media (max-width: 43.99rem) {
+  /* on a phone each row of a wide table becomes a short block: the first cell is its title */
+  .wm .stack table, .wm .stack tbody, .wm .stack tr, .wm .stack td { display: block; }
+  .wm .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .wm .stack tr { padding: 0.7rem 0 0.75rem; border-bottom: 1px solid var(--rule); }
+  .wm .stack tr:first-child { border-top: 2px solid var(--ink); }
+  .wm .stack td { border: 0; padding: 0.08rem 0; }
+  .wm .stack td:first-child { font-size: 1.1em; padding-bottom: 0.2rem; }
+  .wm .stack td:not(:first-child)::before { content: attr(data-label) ": "; font-style: italic; color: var(--soft); }
+}
+
+/* ---------- pictures ---------- */
+.wm .plate { margin: 1.7rem 0 2rem; max-width: 30rem; }
+.wm .plate.wide { max-width: 34rem; }
+.wm .plate.taped img { border: 0.62rem solid var(--tape); }                               /* painted inside the taped window */
+.wm .plate.peeled img { border: 0.62rem solid #fff; outline: 1px solid var(--rule); }     /* stage 9: the tape is off */
+.wm .plate.photo img { outline: 1px solid var(--rule); }
+.wm .plate a { display: block; }
+.wm .values { list-style: none; display: flex; gap: 0.4rem; padding: 0; margin: 0.7rem 0 0; font-size: 0.84em; line-height: 1.3; font-style: normal; color: var(--ink); }
+.wm .values li { flex: 1; margin: 0; }
+.wm .values i { display: block; height: 1.5rem; background: var(--v); border: 1px solid var(--rule); margin-bottom: 0.25rem; }
+
+.wm .glance { list-style: none; padding: 0; margin: 1.4rem 0 0.6rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 0.75rem; }
+.wm .glance li { margin: 0; }
+.wm .glance a { display: block; text-decoration: none; color: var(--ink); }
+.wm .glance img { width: 100%; border: 0.28rem solid var(--tape); }
+.wm .glance li:last-child img { border-color: #fff; outline: 1px solid var(--rule); }
+.wm .glance span { display: block; font-size: 0.84em; line-height: 1.25; margin-top: 0.35rem; }
+.wm .glance a:hover span { text-decoration: underline; }
+
+/* ---------- the nine stages ---------- */
+.wm .rail { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--rule); display: flex; align-items: center; margin: 1.6rem -1.25rem 0; padding: 0 1.25rem; max-width: none; }
+.wm .rail-label { font-style: italic; color: var(--soft); margin-right: 0.4rem; font-size: 0.95em; }
+@media (max-width: 27.99rem) { .wm .rail { padding: 0 0.6rem; } .wm .rail-label { display: none; } .wm .rail a { max-width: none; } }
+.wm .rail a { flex: 1 1 0; max-width: 3.2rem; text-align: center; padding: 0.62rem 0 0.5rem; font-size: 1.16em; line-height: 1.2; font-weight: 700; color: var(--ink); text-decoration: none; border-bottom: 3px solid transparent; }
+.wm .rail a:hover { color: var(--ultra); }
+.wm .rail a[aria-current] { color: var(--ultra); border-bottom-color: var(--ultra); }
+.wm .stage { padding-top: 2.6rem; }
+.wm .stage h3 { display: flex; align-items: baseline; gap: 0.8rem; font-size: 1.55em; margin: 0 0 1rem; padding-top: 0.8rem; border-top: 1px solid var(--ink); max-width: none; }
+.wm .stage h3 .n { font-size: 2.1em; line-height: 0.8; font-weight: 400; color: var(--ultra); }
+@media (min-width: 66rem) {
+  /* the reference picture stays beside the steps while you read them */
+  .wm .stage { display: grid; grid-template-columns: minmax(0, 38rem) minmax(0, 25rem); column-gap: 4rem; align-items: start; }
+  .wm .stage > * { grid-column: 1; }
+  .wm .stage > h3 { grid-column: 1 / -1; }
+  .wm .stage > .plate { grid-column: 2; grid-row: 2 / span 30; position: sticky; top: 4.6rem; margin: 0.3rem 0 0; max-width: none; }
+  .wm .rail { margin-left: 0; margin-right: 0; padding: 0; }
+}
+
+/* ---------- the closing checklist ---------- */
+.wm .check { list-style: none; padding: 0; }
+.wm .check li { margin: 0; border-bottom: 1px solid var(--rule); }
+.wm .check label { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.6rem 0; cursor: pointer; }
+.wm .check input { flex: none; width: 1.3rem; height: 1.3rem; margin: 0.18rem 0 0; accent-color: var(--ultra); }
+.wm .foot { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.92em; color: var(--soft); }
+
+@media (min-width: 44rem) { .wm { font-size: 1.1875rem; padding-left: 2rem; padding-right: 2rem; } .wm .rail { margin-left: -2rem; margin-right: -2rem; padding: 0 2rem; } }
+@media (min-width: 66rem) { .wm .rail { margin-left: 0; margin-right: 0; padding: 0; } }
+
+@media print {
+  .wm { font-size: 10.5pt; max-width: none; padding: 0; }
+  .wm .rail, .wm .contents, .wm-skip, .wm .foot { display: none; }
+  .wm .stage { display: block; }
+  .wm .plate, .wm .glance { max-width: 62%; break-inside: avoid; }
+  .wm h2, .wm h3 { break-after: avoid; }
+  .wm tr, .wm li, .wm .watch, .wm dl.spec dd { break-inside: avoid; }
+  .wm a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<!-- Pictures: this page loads 14 files from an images/ folder that sits beside it.
+     images/watercolor-reference-photo.jpg, -crop-guide.jpg, -five-value-study.png, -mixing-chart.jpg,
+     -pencil-drawing.png, and -stage-1.jpg to -stage-9.jpg. Names are case-sensitive. -->
+<a class="wm-skip" href="#start-here">Skip to the lesson</a>
+<main class="wm" id="top">
+<header class="hero">
+<div>
+<h1>Sunset through the pines</h1>
+<p class="standfirst">A watercolor masterclass in nine stages, built around one photograph. Five pigments, three brushes, and sunlight saved from the first wash.</p>
+<ul class="pigments" aria-label="The five pigments">
+<li style="--c:#f8d04f">Warm yellow</li><li style="--c:#e36891">Rose</li><li style="--c:#4d6db6">Ultramarine</li><li style="--c:#ba764a">Burnt sienna</li><li style="--c:#e0b56e">Raw sienna</li>
+</ul>
+</div>
+<div class="diptych">
+<figure class="photo"><img alt="The reference photograph: a low sun half hidden behind a pine crown, banded clouds, a dark pine mass on each side, and rays slanting to the lower left across open ground" decoding="async" fetchpriority="high" height="1200" src="images/watercolor-reference-photo.jpg" width="960"/><figcaption>The photograph</figcaption></figure>
+<figure class="study"><img alt="Finished reference: the photo rebuilt in the lesson's five pigments, with soft cloud bands, two pine masses and rays fanning to the lower left" decoding="async" fetchpriority="high" height="1200" src="images/watercolor-stage-9.jpg" width="960"/><figcaption>The finished study</figcaption></figure>
+</div>
+</header>
+<nav class="contents" aria-label="Contents">
+<p>In this lesson</p>
+<ul>
+<li><a href="#start-here"><span class="num"></span> Start here</a></li>
+<li><a href="#reading-the-photo"><span class="num">1</span> Reading the photo</a></li>
+<li><a href="#value-plan"><span class="num">2</span> Value and lighting plan</a></li>
+<li><a href="#materials-and-mixing"><span class="num">3</span> Materials and color mixing</a></li>
+<li><a href="#warm-ups"><span class="num">4</span> Three warm-ups on scrap paper</a></li>
+<li><a href="#pencil-drawing"><span class="num">5</span> Pencil drawing</a></li>
+<li><a href="#nine-stages"><span class="num">6</span> Painting in nine stages</a></li>
+<li><a href="#hard-parts"><span class="num">7</span> The hard parts</a></li>
+<li><a href="#troubleshooting"><span class="num">8</span> Troubleshooting and finishing</a></li>
+</ul>
+</nav>
+<section class="part"><h2 id="start-here">Start here</h2>
+<p>This lesson paints the sunset-through-the-pines photo in nine stages on 9 × 12 in. cold-press paper, with three brushes and five pigments. It is built for a beginner aiming at painterly realism: believable light and depth, loose brushwork, no needle-by-needle detail.</p>
+<ol class="steps">
+<li>Read sections 1 to 3 once, away from the paints.</li>
+
+<li>Do the three warm-ups in <a href="#warm-ups">section 4</a> on scrap paper. They rehearse the three hardest moves.</li>
+
+<li>Draw (<a href="#pencil-drawing">section 5</a>), then prop your phone by the board and paint <a href="#nine-stages">section 6</a> one stage at a time. Each stage ends with a picture of what the paper should look like.</li>
+
+</ol>
+<p>Plan on about 90 minutes of brush time plus drying. The natural places to stop for the day are after stage 2 and after stage 5.</p>
+<p>The reference pictures are computer-rendered guides built from the photo with this lesson’s pigments and stage order. They show placement, value and color targets. Real paint will be looser and more varied, which is what you want.</p>
+<h3 id="paint-thickness">Paint thickness</h3>
+<p>Every mix in this lesson is named by how much water is in it.</p>
+<div class="table stack"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>In the palette</th>
+<th>Used for</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Tea</td>
+<td data-label="In the palette">Mostly water; a faint tint that runs freely</td>
+<td data-label="Used for">First glow wash, far distance</td>
+</tr>
+
+<tr>
+<td>Coffee</td>
+<td data-label="In the palette">Clearly tinted, still very runny</td>
+<td data-label="Used for">Clouds, haze, sunlit ground</td>
+</tr>
+
+<tr>
+<td>Milk</td>
+<td data-label="In the palette">Solid color that flows slowly and coats the palette</td>
+<td data-label="Used for">Middle trees, ground shadow</td>
+</tr>
+
+<tr>
+<td>Cream</td>
+<td data-label="In the palette">Thick; holds a brush mark</td>
+<td data-label="Used for">Dark pines</td>
+</tr>
+
+<tr>
+<td>Butter</td>
+<td data-label="In the palette">Almost straight from the tube</td>
+<td data-label="Used for">Last accents, drybrush</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+<h3 id="paper-wetness">Paper wetness</h3>
+<p>Tilt the paper toward a lamp or window and read the shine.</p>
+<div class="table stack"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>What you see</th>
+<th>What paint does on it</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Glossy wet</td>
+<td data-label="What you see">Mirror shine</td>
+<td data-label="What paint does on it">Spreads far and fast; no shape holds</td>
+</tr>
+
+<tr>
+<td>Satin sheen</td>
+<td data-label="What you see">Shine dulled to a soft glow</td>
+<td data-label="What paint does on it">Spreads a little and keeps a soft edge. The sweet spot for clouds</td>
+</tr>
+
+<tr>
+<td>Damp</td>
+<td data-label="What you see">No shine, cool to the touch, a shade darker than dry paper</td>
+<td data-label="What paint does on it">Danger zone: new wet paint pushes pigment aside and leaves blooms</td>
+</tr>
+
+<tr>
+<td>Dry</td>
+<td data-label="What you see">Flat, room temperature against the back of a finger</td>
+<td data-label="What paint does on it">Keeps a crisp edge</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+<p>One rule links the two keys: paint going onto wet paper must be thicker than what is already there. Thinner paint floods back into the drying wash and leaves a bloom, a pale cauliflower-shaped blot with a dark frilly edge.</p>
+</section>
+<section class="part"><h2 id="reading-the-photo"><span class="num">1</span> Reading the photo</h2>
+<p>The painting is a keyhole of gold light framed by two dark pine masses. Everything else supports that.</p>
+<h3 id="what-makes-the-photo-work">What makes the photo work</h3>
+<dl class="spec"><dt>Focal point</dt>
+<dd>The sun, half hidden behind a pine crown, 58% across and 42% down. The brightest light and the warmest dark silhouettes meet there.</dd>
+<dt>Big shapes</dt>
+<dd>Only five. Banded sky, a tall left pine mass, a shorter right pine mass, a pale wedge of hazy middle trees between them, and the ground.</dd>
+<dt>Balance</dt>
+<dd>The left mass is taller and heavier. The sun sits right of center and the rays point back to the left, so the picture balances without being symmetrical.</dd>
+<dt>Light</dt>
+<dd>You are looking into the sun, which painters call backlit or contre-jour. Every tree face you see is in shadow. Light shows only as glow in the sky, soft rims on edges, rays in the haze and one warm strip on the ground.</dd>
+<dt>Color</dt>
+<dd>One pair of opposites does the work, yellow-orange light against blue-violet-gray cloud. The greens are dull olive and should stay that way.</dd>
+<dt>Depth</dt>
+<dd>Four layers get lighter, softer and warmer as they near the sun: dark frame pines, hazy middle trees, a pale far tree line, sky. That lightening with distance is called atmospheric perspective.</dd>
+</dl>
+<h3 id="keep-simplify-push-drop">Keep, simplify, push, drop</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>What</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Keep</td>
+<td data-label="What">The V of light. The sun half hidden by the pine crown. Diagonal rays to the lower left. Banded clouds. The warm strip on the ground. The tall bare trunk at the left edge. The rust-red leaves low in the left mass.</td>
+</tr>
+
+<tr>
+<td>Simplify</td>
+<td data-label="What">Clouds to five to seven soft bands. Each pine mass to one shape with a broken edge and a few sky holes. Ground to one light strip and two or three soft shadows. Grass to a few flicks.</td>
+</tr>
+
+<tr>
+<td>Push further than the photo</td>
+<td data-label="What">Warmth and softness around the sun. How pale the trees go inside the haze. How dark the outer pines are. Four to six clear rays instead of a dozen faint ones.</td>
+</tr>
+
+<tr>
+<td>Drop</td>
+<td data-label="What">The blurred ledge along the bottom; in paint it reads as a mistake. The lens-flare spot on the ground and its green ghost. Sticks and litter. Individual needles.</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+<h3 id="crop-and-proportions">Crop and proportions</h3>
+<p>Paint it as a 4:5 portrait. Cut the bottom 8% of the photo, which removes the ledge and its dark shadow, and a 3% sliver off the right edge. Nothing else moves.</p>
+<p>On 9 × 12 in. paper that is a taped window of 8 × 10 in., which also fits a standard mat. After the crop the sky fills the top 40%, the sun sits just above the middle, and the ground takes the bottom 35%. All percentages in this lesson refer to that cropped window.</p>
+<figure class="plate photo"><a href="images/watercolor-crop-guide.jpg"><img alt="Crop guide on the photo: keep the 4:5 window, crop the blurred ledge and the right-hand sliver, drop the lens flare and sticks" decoding="async" height="1269" loading="lazy" src="images/watercolor-crop-guide.jpg" width="960"/></a><figcaption>Crop guide. The framed area is the 4:5 window this lesson paints.</figcaption></figure>
+<h3 id="from-photo-detail-to-brush-marks">From photo detail to brush marks</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>In the photo</th>
+<th>In paint</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Thousands of needles</td>
+<td data-label="In paint">A broken, ragged edge. Drag the side of a nearly dry brush so the paint skips over the bumps in the paper. This is drybrush.</td>
+</tr>
+
+<tr>
+<td>Fine cloud texture</td>
+<td data-label="In paint">Soft bands dropped onto damp paper. The water makes the edges.</td>
+</tr>
+
+<tr>
+<td>Haze</td>
+<td data-label="In paint">A wash faded out with clean water. Nothing is drawn.</td>
+</tr>
+
+<tr>
+<td>Rays</td>
+<td data-label="In paint">Straight pale bands lifted out of dry dark paint with a damp brush.</td>
+</tr>
+
+<tr>
+<td>Ground litter</td>
+<td data-label="In paint">One varied wash, a few dry horizontal drags, a dozen flicks.</td>
+</tr>
+
+<tr>
+<td>Bark and branches</td>
+<td data-label="In paint">Three or four thin lines, broken where foliage crosses them.</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+</section>
+<section class="part"><h2 id="value-plan"><span class="num">2</span> Value and lighting plan</h2>
+<p>Five values carry the picture, and the lightest is bare paper at the sun. Value means how light or dark something is, ignoring its color.</p>
+<div class="table stack"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Paint</th>
+<th>Where it goes in this picture</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>1. White</td>
+<td data-label="Paint">Bare paper</td>
+<td data-label="Where it goes in this picture">The sun and a thumb-wide sliver of sky beside it. Nothing else.</td>
+</tr>
+
+<tr>
+<td>2. Light</td>
+<td data-label="Paint">Tea</td>
+<td data-label="Where it goes in this picture">Yellow glow around the sun and along the horizon. Cream gaps between clouds. The start of each ray. The far field in the gap.</td>
+</tr>
+
+<tr>
+<td>3. Middle</td>
+<td data-label="Paint">Coffee</td>
+<td data-label="Where it goes in this picture">Cloud bands. The sunlit strip on the ground. Haze where the rays land. The far tree line. Dry grass.</td>
+</tr>
+
+<tr>
+<td>4. Mid-dark</td>
+<td data-label="Paint">Milk</td>
+<td data-label="Where it goes in this picture">Hazy middle trees. Shadowed ground. Sun-facing edges and lower inner corners of the pine masses.</td>
+</tr>
+
+<tr>
+<td>5. Dark</td>
+<td data-label="Paint">Cream to butter</td>
+<td data-label="Where it goes in this picture">Cores, outer sides and bases of both pine masses. The left trunk. The two bottom corners of the ground after stage 8.</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+<figure class="plate"><a href="images/watercolor-five-value-study.png"><img alt="Five-value study of the finished painting, with each region numbered 1 (white) to 5 (dark)" decoding="async" height="1200" loading="lazy" src="images/watercolor-five-value-study.png" width="960"/></a><ul aria-label="The five values" class="values"><li><i style="--v: rgb(250 250 250)"></i>1 white</li>
+<li><i style="--v: rgb(206 206 206)"></i>2 light</li>
+<li><i style="--v: rgb(152 152 152)"></i>3 middle</li>
+<li><i style="--v: rgb(98 98 98)"></i>4 mid-dark</li>
+<li><i style="--v: rgb(40 40 40)"></i>5 dark</li>
+</ul>
+<figcaption>Five-value study of the finished painting. Each number sits on a region of that value.</figcaption></figure>
+<h3 id="what-must-stay-light">What must stay light</h3>
+<dl class="spec"><dt>Pure white</dt>
+<dd>The sun and its sliver. Once paint dries there, the white is gone.</dd>
+<dt>Transparent and luminous</dt>
+<dd>The glow zone, an egg shape about 3 in. wide around the sun; the cloud gaps; the sunlit strip. Each gets one thin layer and is never reworked.</dd>
+</dl>
+<h3 id="strongest-contrast">Strongest contrast</h3>
+<p>The darkest darks meet the lightest light where the pine crown and the inner edges of both masses touch the glow. Keep contrast lower everywhere else so the eye goes to the sun.</p>
+<h3 id="edges">Edges</h3>
+<div class="table stack"><table>
+<thead>
+<tr>
+<th>Edge</th>
+<th>How it is made</th>
+<th>Where</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Hard</td>
+<td data-label="How it is made">Paint on dry paper</td>
+<td data-label="Where">Tops and outer sides of the pine masses against the sky, broken rather than outlined. The left trunk.</td>
+</tr>
+
+<tr>
+<td>Soft</td>
+<td data-label="How it is made">Paint on damp paper, or a wet edge stroked with a clean damp brush</td>
+<td data-label="Where">All clouds. Sides of the rays. Ground shadows. Inner edges of the pines facing the sun.</td>
+</tr>
+
+<tr>
+<td>Lost</td>
+<td data-label="How it is made">The edge fades until two shapes merge</td>
+<td data-label="Where">The sun’s rim. The crown crossing the sun. Trees sinking into haze where the rays land. The far edge of the ground under the haze.</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+<h3 id="protecting-the-sunlight-from-the-first-wash-on">Protecting the sunlight from the first wash on</h3>
+<ol class="steps">
+<li>The sun is paper. It is never painted, and nothing stronger than tea comes within a finger-width of it.</li>
+
+<li>Stage 1 lays warm light over the whole sheet. Every later layer is darker and covers less: clouds about a third of the sheet, trees a third, the deepest darks a tenth.</li>
+
+<li>No gray or blue enters the glow zone. Clouds near it switch to a warm mauve.</li>
+
+<li>Each area gets at most two layers, each fully dry before the next. Extra layers dull the white of the paper, which is the only light source a watercolor has.</li>
+
+<li>The glow is made by its neighbors. Yellow paint alone looks flat. The same yellow beside a dark, warm, soft-edged silhouette looks like light, which is why the sky seems to switch on at stage 6.</li>
+
+</ol>
+</section>
+<section class="part"><h2 id="materials-and-mixing"><span class="num">3</span> Materials and color mixing</h2>
+<p>Five pigments, three brushes and one pad of cotton paper cover the whole painting. Spend on the paper first; it decides how the washes behave.</p>
+<h3 id="materials">Materials</h3>
+<div class="table stack"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What to get</th>
+<th>Why</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Paper</td>
+<td data-label="What to get">9 × 12 in. pad or block, 140 lb (300 gsm), cold-press, 100% cotton. Arches and Fabriano Artistico are the standards; <a href="https://parkablogs.com/index.php/content/review-baohong-watercolour-paper-artist-grade" rel="noopener">Baohong Academy</a> is a cheaper cotton option.</td>
+<td data-label="Why">Cotton stays wet long enough to soften the sky and survives the lifting in stage 7. Cold-press has a light bumpy texture, which makes drybrush work. Allow one extra sheet for the warm-ups.</td>
+</tr>
+
+<tr>
+<td>Flat brush, 3/4 in.</td>
+<td data-label="What to get">Soft synthetic</td>
+<td data-label="Why">Wets the paper, lays big washes, lifts the rays.</td>
+</tr>
+
+<tr>
+<td>Round brush, size 10 or 12</td>
+<td data-label="What to get">Synthetic that springs back to a point</td>
+<td data-label="Why">Clouds, tree masses, ground.</td>
+</tr>
+
+<tr>
+<td>Round brush, size 6</td>
+<td data-label="What to get">Same kind</td>
+<td data-label="Why">Tree tops, edges, trunks, grass. A size 1 rigger, a long thin brush for lines, is optional.</td>
+</tr>
+
+<tr>
+<td>Everything else</td>
+<td data-label="What to get">Board and masking tape, two water jars, a white plate as palette, tissues, an old towel, HB pencil, kneaded eraser, two strips of printer paper, a hair dryer if you have one</td>
+<td data-label="Why">One jar stays clean for wetting paper. The towel is where you blot the brush to control how much water it carries.</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+<h3 id="the-five-pigments">The five pigments</h3>
+<p>All five are transparent or close to it, so the paper shines through them. Student-grade tubes such as <a href="https://uk.winsornewton.com/pages/cotman-watercolour" rel="noopener">Winsor &amp; Newton Cotman</a> are fine.</p>
+<div class="table stack"><table>
+<thead>
+<tr>
+<th>Paint</th>
+<th>Tube names to look for</th>
+<th>Job in this painting</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Warm yellow</td>
+<td data-label="Tube names to look for">New Gamboge, Gamboge Hue, Hansa Yellow Deep or Indian Yellow</td>
+<td data-label="Job in this painting">The glow, gold light, olive greens. As a first wash it sinks into the paper and mostly stays put when darker paint is lifted off it.</td>
+</tr>
+
+<tr>
+<td>Rose</td>
+<td data-label="Tube names to look for">Quinacridone Rose or Permanent Rose</td>
+<td data-label="Job in this painting">Turns yellow to peach. The bridge between gold and gray.</td>
+</tr>
+
+<tr>
+<td>Ultramarine blue</td>
+<td data-label="Tube names to look for">French Ultramarine or Ultramarine</td>
+<td data-label="Job in this painting">Cloud grays and darks. Lifts off dry paper easily.</td>
+</tr>
+
+<tr>
+<td>Burnt sienna</td>
+<td data-label="Tube names to look for">Burnt Sienna</td>
+<td data-label="Job in this painting">Grays and darks with ultramarine. Rust leaves, bark, ground. Lifts easily.</td>
+</tr>
+
+<tr>
+<td>Raw sienna</td>
+<td data-label="Tube names to look for">Raw Sienna, or the slightly more opaque Yellow Ochre</td>
+<td data-label="Job in this painting">Cream sky wash, sunlit ground, dry grass.</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+<h3 id="mixing-chart">Mixing chart</h3>
+<p>Parts are equal brush-tip pickups of paint. Mix the color first, then add water to reach the thickness.</p>
+<div class="table stack wide"><table>
+<thead>
+<tr>
+<th>Mix</th>
+<th>Recipe</th>
+<th>Thickness</th>
+<th>Used for</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><span class="mix" style="--c:#faeaa4">Halo</span></td>
+<td data-label="Recipe">Warm yellow alone</td>
+<td data-label="Thickness">Tea</td>
+<td data-label="Used for">Ring of light around the sun</td>
+</tr>
+
+<tr>
+<td><span class="mix" style="--c:#f8d588">Gold</span></td>
+<td data-label="Recipe">3 yellow : 1 rose</td>
+<td data-label="Thickness">Tea to coffee</td>
+<td data-label="Used for">Horizon glow, final glaze over the rays</td>
+</tr>
+
+<tr>
+<td><span class="mix" style="--c:#f3dec4">Cream</span></td>
+<td data-label="Recipe">3 raw sienna : 1 rose</td>
+<td data-label="Thickness">Tea</td>
+<td data-label="Used for">Upper sky, first wash over the ground</td>
+</tr>
+
+<tr>
+<td><span class="mix" style="--c:#c6a3bd">Mauve bridge</span></td>
+<td data-label="Recipe">2 rose : 1 ultramarine, touch of burnt sienna</td>
+<td data-label="Thickness">Tea to coffee</td>
+<td data-label="Used for">Any cloud near the glow, far tree line</td>
+</tr>
+
+<tr>
+<td><span class="mix" style="--c:#6c7388">Cloud gray</span></td>
+<td data-label="Recipe">3 ultramarine : 1 burnt sienna</td>
+<td data-label="Thickness">Coffee; milk for cores</td>
+<td data-label="Used for">Cloud bands</td>
+</tr>
+
+<tr>
+<td><span class="mix" style="--c:#6a5c41">Haze olive</span></td>
+<td data-label="Recipe">2 ultramarine : 2 burnt sienna : 1 yellow</td>
+<td data-label="Thickness">Coffee to milk</td>
+<td data-label="Used for">Middle trees</td>
+</tr>
+
+<tr>
+<td><span class="mix" style="--c:#c47736">Ember</span></td>
+<td data-label="Recipe">2 burnt sienna : 1 yellow, touch of rose</td>
+<td data-label="Thickness">Coffee to milk</td>
+<td data-label="Used for">Crown by the sun, sun-facing edges, rust leaves</td>
+</tr>
+
+<tr>
+<td><span class="mix" style="--c:#4e5234">Pine green</span></td>
+<td data-label="Recipe">2 ultramarine : 2 yellow : 1 burnt sienna</td>
+<td data-label="Thickness">Milk</td>
+<td data-label="Used for">First layer of the big pines</td>
+</tr>
+
+<tr>
+<td><span class="mix" style="--c:#151516">Pine dark</span></td>
+<td data-label="Recipe">3 ultramarine : 2 burnt sienna, touch of yellow</td>
+<td data-label="Thickness">Cream; butter for accents</td>
+<td data-label="Used for">Cores, bases, trunks</td>
+</tr>
+
+<tr>
+<td><span class="mix" style="--c:#d8a768">Ground light</span></td>
+<td data-label="Recipe">3 raw sienna : 1 burnt sienna</td>
+<td data-label="Thickness">Coffee</td>
+<td data-label="Used for">Sunlit strip</td>
+</tr>
+
+<tr>
+<td><span class="mix" style="--c:#654540">Ground shadow</span></td>
+<td data-label="Recipe">2 burnt sienna : 1 ultramarine : 1 rose</td>
+<td data-label="Thickness">Milk</td>
+<td data-label="Used for">Shadowed ground, cast shadows</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+<figure class="plate wide"><a href="images/watercolor-mixing-chart.jpg"><img alt="Swatch chart: the five pigments and the eleven mixes, each running from full strength to thinned with water" decoding="async" height="2258" loading="lazy" src="images/watercolor-mixing-chart.jpg" width="760"/></a><figcaption>The five pigments and the eleven mixes. Each swatch runs from full strength to thinned with water.</figcaption></figure>
+<h3 id="gold-to-gray-without-green-or-mud">Gold to gray without green or mud</h3>
+<p>Blue and yellow make green, so the two never meet while wet. Three safeguards do the work:</p>
+<ol class="steps">
+<li>The gold dries completely before any gray goes on.</li>
+
+<li><span class="mix" style="--c:#6c7388">Cloud gray</span> is already neutralized with burnt sienna, an orange, so it has little free blue left to turn green.</li>
+
+<li>Within about 2 in. of the glow, clouds are painted with <span class="mix" style="--c:#c6a3bd">Mauve bridge</span>. Rose is the opposite of green and cancels any that forms.</li>
+
+</ol>
+<p>Read outward from the sun, the order on the paper is white, yellow, gold, mauve, gray, blue-gray.</p>
+<p>Mud is dull, chalky color with no paper glow. It comes from mixing more than three pigments, stirring paint on the paper, or going back into a half-dry layer. No mix here has more than three pigments. Lay it and leave it.</p>
+<h3 id="rich-darks">Rich darks</h3>
+<p>Ultramarine and burnt sienna are near-opposites, so together they make a deep neutral that still reads as color. More blue leans toward cool shadow, more sienna toward warm bark. Mix it thick, at cream, so one pass is dark enough. A dark built from many thin layers goes dull, and tube black dries flat and gray.</p>
+<h3 id="depth-from-color-temperature">Depth from color temperature</h3>
+<p>Distance normally means cooler, paler and grayer. Looking into a low sun adds a second rule: anything near the sun turns warmer, lighter and softer. The far tree line is pale cool mauve. The middle trees are warm gray-olive. The outer pines are dark and neutral. Every edge that faces the sun gets <span class="mix" style="--c:#c47736">Ember</span>.</p>
+<h3 id="drying-lighter">Drying lighter</h3>
+<p>Watercolor dries lighter than it looks wet, about one step on the five-value scale for darks and less for pale washes. Mix darks a step darker than looks right, test each mix on a scrap of the same paper, and judge only dry paint.</p>
+</section>
+<section class="part"><h2 id="warm-ups"><span class="num">4</span> Three <span class="nb">warm-ups</span> on scrap paper</h2>
+<p>Three short exercises rehearse the moves that decide this painting: water timing in the sky, lifting the rays, and pine edges. Cut one sheet of the same paper into four pieces and keep the fourth as a test strip for mixes. Each exercise is about five minutes of brush time; drying adds more unless you use the hair dryer.</p>
+<h3 id="warm-up-1-glow-and-clouds"><span class="nb">Warm-up</span> 1: glow and clouds</h3>
+<p>This teaches what satin sheen looks like on your paper and proves that gray can sit beside gold without turning green.</p>
+<ol class="steps">
+<li>Pencil a pea-sized sun. Wet the whole piece with the flat brush until it is evenly glossy.</li>
+
+<li>Touch <span class="mix" style="--c:#faeaa4">Halo</span> in a ring about an inch from the sun and let the water carry it inward. Add <span class="mix" style="--c:#f8d588">Gold</span> further out. Never touch the sun. Dry completely.</li>
+
+<li>Re-wet the top two-thirds with clean water. Paint three bands of <span class="mix" style="--c:#6c7388">Cloud gray</span>: one while the paper is glossy, one at satin sheen, one after the shine has gone. Near the yellow, switch to <span class="mix" style="--c:#c6a3bd">Mauve bridge</span>.</li>
+
+</ol>
+<p>Success looks like this: the sun is clean white with a soft edge. The satin band has soft edges and stayed where you put it, while the glossy band spread everywhere and the damp one made blooms or hard streaks. There is no green anywhere.</p>
+<h3 id="warm-up-2-lifting-rays"><span class="nb">Warm-up</span> 2: lifting rays</h3>
+<p>This tests whether your paper and paints lift, before the real painting depends on it.</p>
+<ol class="steps">
+<li>Paint a patch about 4 × 5 in. with <span class="mix" style="--c:#faeaa4">Halo</span> at tea. Dry it. Paint <span class="mix" style="--c:#151516">Pine dark</span> at cream over the top. Dry until bone dry, then let it cool.</li>
+
+<li>Lay two strips of printer paper on the patch so a narrow wedge of dark shows between them, closed to a point at one end and 1/4 in. wide at the other.</li>
+
+<li>Wet the flat brush and squeeze it out between finger and thumb. Stroke once along the wedge from the point outward. Press a tissue on it and lift the strips.</li>
+
+<li>Make a second wedge with three strokes and a third with gentle scrubbing.</li>
+
+</ol>
+<p>Success looks like this: straight-sided bands of pale gold that widen from the point, on paper that is still smooth. Note how many strokes gave the best ray.</p>
+<p>If nothing lifts, a damp corner of melamine sponge (a “magic eraser” from the cleaning aisle) through the same slit will move stubborn paint. If the paint lifts to white at the first touch, use one stroke and a nearly dry brush in the painting.</p>
+<h3 id="warm-up-3-pines-in-three-values-and-three-edges"><span class="nb">Warm-up</span> 3: pines in three values and three edges</h3>
+<p>This builds the pine shape and the three kinds of edge.</p>
+<ol class="steps">
+<li>With <span class="mix" style="--c:#6a5c41">Haze olive</span> at coffee, paint a small pale pine. Use the tip of the size 6 for the top, then short sideways dabs that widen downward. Leave gaps.</li>
+
+<li>Beside it, paint a larger pine in <span class="mix" style="--c:#4e5234">Pine green</span> at milk with the size 10. For its outer edge, blot the brush on the towel and drag its side quickly so the paint skips.</li>
+
+<li>Drop <span class="mix" style="--c:#151516">Pine dark</span> at cream into the wet middle of the large tree and watch it spread without reaching the edge.</li>
+
+<li>On the side facing an imaginary sun, touch in <span class="mix" style="--c:#c47736">Ember</span>. Then run a clean damp brush along that edge so it melts outward.</li>
+
+</ol>
+<p>Success looks like this: from arm’s length both read as pines with no needle drawn. There are three clearly different values. One edge is crisp and broken, one is soft, and the dark stayed inside the shape.</p>
+</section>
+<section class="part"><h2 id="pencil-drawing"><span class="num">5</span> Pencil drawing</h2>
+<p>Draw seven things, lightly, with an HB pencil, and nothing else. Heavy lines show through pale washes, so press only hard enough to see the line.</p>
+<p>First tape the sheet to a board so that 1/2 in. of tape covers each long side and 1 in. covers each short side. The window left is 8 × 10 in. Inside it, 10% across is 0.8 in. and 10% down is 1 in.</p>
+<div class="table stack"><table>
+<thead>
+<tr>
+<th>Draw</th>
+<th>Where (% across, % down)</th>
+<th>How</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><span class="tagno">1</span>Sun</td>
+<td data-label="Where (% across, % down)">58, 42</td>
+<td data-label="How">A circle the size of a pea, 4 5/8 in. from the left tape and 4 1/4 in. from the top. Keep it faint.</td>
+</tr>
+
+<tr>
+<td><span class="tagno">2</span>Ground line</td>
+<td data-label="Where (% across, % down)">0, 68 → 35, 64 → 100, 63</td>
+<td data-label="How">Leave it open between 35 and 50 across. Haze hides it there.</td>
+</tr>
+
+<tr>
+<td><span class="tagno">3</span>Left pine mass, sky-side edge</td>
+<td data-label="Where (% across, % down)">9, 0 → 20, 12 → 28, 23 → 39, 37 → 37, 43 → 41, 50</td>
+<td data-label="How">A loose zigzag through those points, not a contour. Stop at 50 down; below that the mass fades into haze.</td>
+</tr>
+
+<tr>
+<td><span class="tagno">4</span>Left trunk</td>
+<td data-label="Where (% across, % down)">2, 18 → 3, 66</td>
+<td data-label="How">One line.</td>
+</tr>
+
+<tr>
+<td><span class="tagno">5</span>Far tree line</td>
+<td data-label="Where (% across, % down)">42, 50 → 47, 50</td>
+<td data-label="How">A short dash in the gap.</td>
+</tr>
+
+<tr>
+<td><span class="tagno">6</span>Middle-tree slope</td>
+<td data-label="Where (% across, % down)">47, 50 → 59, 43 → 61, 39</td>
+<td data-label="How">A bumpy diagonal ending in a small pine crown that wraps the top and right of the sun.</td>
+</tr>
+
+<tr>
+<td><span class="tagno">7</span>Right pine mass, sky-side edge</td>
+<td data-label="Where (% across, % down)">65, 44 → 70, 35 → 77, 33 → 82, 29 → 92, 25 → 100, 28</td>
+<td data-label="How">Stepped tree tops climbing to the right.</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+<p>Add two tiny ticks at 34, 64 and 47, 63 to mark where the fan of rays lands.</p>
+<figure class="plate wide"><a href="images/watercolor-pencil-drawing.png"><img alt="Pencil drawing: the seven numbered lines to draw, with a percentage ruler along the top and left edges" decoding="async" height="1608" loading="lazy" src="images/watercolor-pencil-drawing.png" width="1364"/></a><figcaption>Everything to draw, and nothing more. The numbers match the rows of the table above, and the two ticks mark where the rays land. The rulers read in percent across and percent down.</figcaption></figure>
+<p>Leave these undrawn: clouds, needles, branches, rays, shadows and grass. Pencil there either shows through the pale washes or tempts you to fill in outlines.</p>
+<p>Before painting, roll the kneaded eraser over the drawing until you can only just see it. Lighten the sun circle most of all.</p>
+<h3 id="masking-fluid-lifting-or-painting-around">Masking fluid, lifting or painting around</h3>
+<p>Skip masking fluid, the liquid latex that is painted on to keep paper white and rubbed off later. It leaves a hard-edged white, and everything bright in this picture has a soft edge.</p>
+<div class="table stack"><table>
+<thead>
+<tr>
+<th>Highlight</th>
+<th>Method</th>
+<th>Why</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Sun</td>
+<td data-label="Method">Paint around it on wet paper; blot once with a tissue if color drifts in</td>
+<td data-label="Why">Wet paper gives the soft rim for free</td>
+</tr>
+
+<tr>
+<td>Rays</td>
+<td data-label="Method">Lift from dry paint in stage 7</td>
+<td data-label="Why">Straight, soft, and adjustable after the fact</td>
+</tr>
+
+<tr>
+<td>Sky holes, grass, sunlit strip</td>
+<td data-label="Method">Leave as gaps while painting</td>
+<td data-label="Why">Faster and livelier than any correction</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+</section>
+<section class="part"><h2 id="nine-stages"><span class="num">6</span> Painting in nine stages</h2>
+<p>The painting goes light to dark and back to front in nine stages. Six washes do the real work; the last three stages lift, texture and check.</p>
+<div class="table stack wide"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Where</th>
+<th>Paper</th>
+<th>Mixes</th>
+<th>Then</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><a href="#stage-1">1. Glow wash</a></td>
+<td data-label="Where">Whole window</td>
+<td data-label="Paper">Glossy wet</td>
+<td data-label="Mixes"><span class="mix" style="--c:#faeaa4">Halo</span>, <span class="mix" style="--c:#f8d588">Gold</span>, <span class="mix" style="--c:#f3dec4">Cream</span> at tea</td>
+<td data-label="Then">Dry fully</td>
+</tr>
+
+<tr>
+<td><a href="#stage-2">2. Clouds</a></td>
+<td data-label="Where">Sky</td>
+<td data-label="Paper">Re-wet, satin sheen</td>
+<td data-label="Mixes"><span class="mix" style="--c:#6c7388">Cloud gray</span>, <span class="mix" style="--c:#c6a3bd">Mauve bridge</span> at coffee</td>
+<td data-label="Then">Dry fully</td>
+</tr>
+
+<tr>
+<td><a href="#stage-3">3. Far and middle trees</a></td>
+<td data-label="Where">Center</td>
+<td data-label="Paper">Dry, two zones pre-wet</td>
+<td data-label="Mixes"><span class="mix" style="--c:#c6a3bd">Mauve bridge</span>, <span class="mix" style="--c:#6a5c41">Haze olive</span>, <span class="mix" style="--c:#c47736">Ember</span></td>
+<td data-label="Then">Dry</td>
+</tr>
+
+<tr>
+<td><a href="#stage-4">4. Ground</a></td>
+<td data-label="Where">Bottom third</td>
+<td data-label="Paper">Dry</td>
+<td data-label="Mixes"><span class="mix" style="--c:#d8a768">Ground light</span>, <span class="mix" style="--c:#654540">Ground shadow</span></td>
+<td data-label="Then">Dry fully</td>
+</tr>
+
+<tr>
+<td><a href="#stage-5">5. Big pines, first layer</a></td>
+<td data-label="Where">Left and right masses</td>
+<td data-label="Paper">Dry</td>
+<td data-label="Mixes"><span class="mix" style="--c:#4e5234">Pine green</span>, <span class="mix" style="--c:#c47736">Ember</span> at milk</td>
+<td data-label="Then">Dry fully</td>
+</tr>
+
+<tr>
+<td><a href="#stage-6">6. Darks and trunks</a></td>
+<td data-label="Where">Inside the masses</td>
+<td data-label="Paper">Dry</td>
+<td data-label="Mixes"><span class="mix" style="--c:#151516">Pine dark</span> at cream</td>
+<td data-label="Then">Bone dry</td>
+</tr>
+
+<tr>
+<td><a href="#stage-7">7. Rays and haze</a></td>
+<td data-label="Where">Center</td>
+<td data-label="Paper">Dry; lifted with a damp brush</td>
+<td data-label="Mixes">Clean water, then <span class="mix" style="--c:#f8d588">Gold</span> at tea</td>
+<td data-label="Then">Dry</td>
+</tr>
+
+<tr>
+<td><a href="#stage-8">8. Foreground and accents</a></td>
+<td data-label="Where">Ground, tree bases</td>
+<td data-label="Paper">Dry</td>
+<td data-label="Mixes"><span class="mix" style="--c:#654540">Ground shadow</span>, raw sienna</td>
+<td data-label="Then">Dry</td>
+</tr>
+
+<tr>
+<td><a href="#stage-9">9. Review</a></td>
+<td data-label="Where">Whole window</td>
+<td data-label="Paper">Dry</td>
+<td data-label="Mixes">At most three small fixes</td>
+<td data-label="Then">Peel the tape</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+<p>Three terms used below. Wet into wet means painting onto paper or paint that is still wet, so the edges blur. To charge is to touch a second color into a wash that is still wet so the two blend on the paper. To glaze is to lay a thin transparent wash over paint that is completely dry.</p>
+<ol class="glance"><li><a href="#stage-1"><img alt="" decoding="async" height="1200" loading="lazy" src="images/watercolor-stage-1.jpg" width="960"/><span><b class="num">1</b>Glow wash</span></a></li>
+<li><a href="#stage-2"><img alt="" decoding="async" height="1200" loading="lazy" src="images/watercolor-stage-2.jpg" width="960"/><span><b class="num">2</b>Clouds</span></a></li>
+<li><a href="#stage-3"><img alt="" decoding="async" height="1200" loading="lazy" src="images/watercolor-stage-3.jpg" width="960"/><span><b class="num">3</b>Far and middle trees</span></a></li>
+<li><a href="#stage-4"><img alt="" decoding="async" height="1200" loading="lazy" src="images/watercolor-stage-4.jpg" width="960"/><span><b class="num">4</b>Ground</span></a></li>
+<li><a href="#stage-5"><img alt="" decoding="async" height="1200" loading="lazy" src="images/watercolor-stage-5.jpg" width="960"/><span><b class="num">5</b>Big pines</span></a></li>
+<li><a href="#stage-6"><img alt="" decoding="async" height="1200" loading="lazy" src="images/watercolor-stage-6.jpg" width="960"/><span><b class="num">6</b>Darks and trunks</span></a></li>
+<li><a href="#stage-7"><img alt="" decoding="async" height="1200" loading="lazy" src="images/watercolor-stage-7.jpg" width="960"/><span><b class="num">7</b>Rays and haze</span></a></li>
+<li><a href="#stage-8"><img alt="" decoding="async" height="1200" loading="lazy" src="images/watercolor-stage-8.jpg" width="960"/><span><b class="num">8</b>Foreground</span></a></li>
+<li><a href="#stage-9"><img alt="" decoding="async" height="1200" loading="lazy" src="images/watercolor-stage-9.jpg" width="960"/><span><b class="num">9</b>Finished</span></a></li>
+</ol>
+<div class="stages"><nav aria-label="Jump to a stage" class="rail"><span aria-hidden="true" class="rail-label">Stage</span><a href="#stage-1"><span class="vh">Stage </span>1</a><a href="#stage-2"><span class="vh">Stage </span>2</a><a href="#stage-3"><span class="vh">Stage </span>3</a><a href="#stage-4"><span class="vh">Stage </span>4</a><a href="#stage-5"><span class="vh">Stage </span>5</a><a href="#stage-6"><span class="vh">Stage </span>6</a><a href="#stage-7"><span class="vh">Stage </span>7</a><a href="#stage-8"><span class="vh">Stage </span>8</a><a href="#stage-9"><span class="vh">Stage </span>9</a></nav>
+<section class="stage" id="stage-1"><h3><span class="vh">Stage </span><span class="n">1</span><span>Glow wash</span></h3>
+<dl class="spec"><dt>Goal</dt>
+<dd>Put the sunlight on the paper before anything else. This pale warm layer shines through every later wash.</dd>
+<dt>Where</dt>
+<dd>The whole window except the sun.</dd>
+<dt>Brush and paint</dt>
+<dd>3/4 in. flat to wet the paper, size 10 round to place color. <span class="mix" style="--c:#faeaa4">Halo</span>, <span class="mix" style="--c:#f8d588">Gold</span> and <span class="mix" style="--c:#f3dec4">Cream</span>, all at tea. Mix a generous puddle of each before you wet the paper; there is no time once it is wet.</dd>
+<dt>Paper</dt>
+<dd>Glossy wet all over, board almost flat.</dd>
+</dl>
+<aside class="watch"><p><strong>Watch out first:</strong> paint on the sun cannot be undone. Yellow that dries there has taken the white for good. Keep a tissue twisted to a point in your free hand.</p>
+</aside>
+<p>All five steps happen while the paper is wet, in about four minutes.</p>
+<ol class="steps">
+<li>Wet the whole window with the flat brush, wait a minute, and wet it again. It should shine evenly with no puddles. Two coats soak the paper so it stays workable longer.</li>
+
+<li>Load the round with <span class="mix" style="--c:#faeaa4">Halo</span>. Touch it down in a ring about an inch outside the sun circle and let the water carry it inward. Stop while the yellow is still short of the circle.</li>
+
+<li>Rinse and load <span class="mix" style="--c:#f8d588">Gold</span>. Sweep horizontal strokes along the horizon on both sides of the sun, between 35% and 50% down, strongest near the sun. Pull a little diagonally down-left to where the rays will land, and across the top of the ground.</li>
+
+<li>Rinse and load <span class="mix" style="--c:#f3dec4">Cream</span>. Above 30% down, lay loose bands that tilt slightly up to the right, with gaps of barely tinted paper between them. Brush what is left over the ground.</li>
+
+<li>Tilt the board gently each way so the colors meet, lay it flat, and leave it.</li>
+
+</ol>
+<dl class="spec"><dt>Protect</dt>
+<dd>The sun and a thumb-wide sliver beside it. No blue yet. No brush on the paper once the shine starts to dull.</dd>
+<dt>Time and cue</dt>
+<dd>20 to 30 minutes in air, or about 5 with a hair dryer held a foot away. Wait until the shine has gone before using the dryer, or the air pushes puddles around. Move on when the paper is flat, shows no sheen, and no longer feels cool on the back of your finger.</dd>
+<dt>If it goes wrong</dt>
+<dd><ul class="fixes"><li><strong>Yellow on the sun:</strong> press the tissue point on it at once and lift straight up; do not rub.</li>
+<li><strong>Too strong or too orange:</strong> it will dry about a fifth lighter; if it is still too much, stroke with a clean squeezed-out flat brush to soak some up.</li>
+<li><strong>A bloom:</strong> leave it; clouds and trees will cover most of the sheet.</li>
+</ul>
+</dd>
+<dt>It should look like</dt>
+<dd>Almost nothing. A sheet of warm light with a white sun in a soft yellow halo, gold along the horizon, and cream fading toward top and bottom. If it looks finished, it is too strong.</dd>
+</dl>
+<figure class="plate taped"><a href="images/watercolor-stage-1.jpg"><img alt="Stage 1 reference: a pale warm wash with a white sun and soft yellow halo" decoding="async" height="1200" loading="lazy" src="images/watercolor-stage-1.jpg" width="960"/></a><figcaption>After stage 1: a pale warm wash with a white sun and soft yellow halo.</figcaption></figure>
+</section>
+<section class="stage" id="stage-2"><h3><span class="vh">Stage </span><span class="n">2</span><span>Clouds</span></h3>
+<dl class="spec"><dt>Goal</dt>
+<dd>Soft blue-gray bands over the dry glow, with warm gaps left between them.</dd>
+<dt>Where</dt>
+<dd>A broad band across the top 13% of the window. A second band between 24% and 33% down, from 30% across to the right edge. A few thin streaks between and just below them. Nothing inside the glow zone, the egg 3 in. wide and 1 1/2 in. tall around the sun.</dd>
+<dt>Brush and paint</dt>
+<dd>Flat to re-wet, size 10 round to paint. <span class="mix" style="--c:#6c7388">Cloud gray</span> at coffee with a little at milk. <span class="mix" style="--c:#c6a3bd">Mauve bridge</span> at coffee.</dd>
+<dt>Paper</dt>
+<dd>Re-wet, then left until it shows a satin sheen.</dd>
+</dl>
+<aside class="watch"><p><strong>Watch out first:</strong> gray inside the glow zone reads as dirt and will not lift cleanly off the yellow. Decide where the lowest gray stops before you start, and use <span class="mix" style="--c:#c6a3bd">Mauve bridge</span> for anything below the second band.</p>
+</aside>
+<p>Steps 2 to 5 happen while the paper holds a satin sheen, about five minutes.</p>
+<ol class="steps">
+<li>Re-wet the sky with one light pass of clean water, from the top to 38% down, steering around the glow zone. One pass only, so the gold underneath is not disturbed. Wait a minute or two until the mirror shine dulls to satin.</li>
+
+<li>Top band: use the side of the fully loaded round, with strokes tilted slightly up to the right. The largest, darkest and bluest shapes belong here.</li>
+
+<li>Second band: the same, a little narrower. Leave its lower edge ragged so cream shows through as lit streaks.</li>
+
+<li>Lower streaks: two or three thin strokes of <span class="mix" style="--c:#c6a3bd">Mauve bridge</span>, paler and flatter as they near the horizon. Clouds shrink and flatten toward the horizon, and that alone gives the sky depth.</li>
+
+<li>While the big bands still glisten, charge <span class="mix" style="--c:#6c7388">Cloud gray</span> at milk into their upper halves. These clouds are lit from below, so they are darkest on top. Thicker paint on wetter paper stays where it is put.</li>
+
+</ol>
+<p>Then stop. About a third of the sky should still be warm.</p>
+<dl class="spec"><dt>Protect</dt>
+<dd>The glow zone and the warm gaps. Do not go back into a band after its shine has gone.</dd>
+<dt>Time and cue</dt>
+<dd>Dry fully, 20 minutes in air or 5 with the dryer. Use the same three checks: flat, no sheen, not cool.</dd>
+<dt>If it goes wrong</dt>
+<dd><ul class="fixes"><li><strong>A hard edge where you wanted soft:</strong> run a clean damp brush along it straight away.</li>
+<li><strong>A green tinge near the yellow:</strong> stop, blot, let it dry, then glaze rose at tea over it.</li>
+<li><strong>Too pale once dry:</strong> re-wet and repeat the stage once, no more.</li>
+<li><strong>A bloom:</strong> it usually reads as cloud; keep it.</li>
+</ul>
+</dd>
+<dt>It should look like</dt>
+<dd>Soft gray-blue bands with cream and gold between them, and a clean bright window around the sun.</dd>
+</dl>
+<figure class="plate taped"><a href="images/watercolor-stage-2.jpg"><img alt="Stage 2 reference: soft blue-gray cloud bands over the warm wash, glow zone left clear" decoding="async" height="1200" loading="lazy" src="images/watercolor-stage-2.jpg" width="960"/></a><figcaption>After stage 2: soft blue-gray cloud bands over the warm wash, glow zone left clear.</figcaption></figure>
+</section>
+<section class="stage" id="stage-3"><h3><span class="vh">Stage </span><span class="n">3</span><span>Far and middle trees</span></h3>
+<dl class="spec"><dt>Goal</dt>
+<dd>The palest, softest trees first, so distance and the melt-into-light effect are built in from the start.</dd>
+<dt>Where</dt>
+<dd>The short far tree line in the gap, and the wedge of middle trees that climbs from the gap to the crown at the sun and runs on behind where the right pines will stand. The wedge reaches down to the ground line, fading as it goes.</dd>
+<dt>Brush and paint</dt>
+<dd>Size 6 for tops, size 10 for the mass. <span class="mix" style="--c:#c6a3bd">Mauve bridge</span> at tea to coffee for the far line. <span class="mix" style="--c:#6a5c41">Haze olive</span> at coffee to milk. <span class="mix" style="--c:#c47736">Ember</span> at coffee.</dd>
+<dt>Paper</dt>
+<dd>Dry, with two zones pre-wet.</dd>
+</dl>
+<aside class="watch"><p><strong>Watch out first:</strong> the crown beside the sun is the focal point. If it goes on dark and hard-edged the glow dies, and a dark that close to the white is risky to lift. Paint it last in this stage, with the brush nearly empty.</p>
+</aside>
+<ol class="steps">
+<li>With clean water, dampen a ring about 1 in. wide around the sun, not the sun itself, and the lower left of the wedge. Paint that reaches these zones will blur by itself.</li>
+
+<li>Far line: one short stroke of <span class="mix" style="--c:#c6a3bd">Mauve bridge</span> with a slightly bumpy top. Soften its lower edge with a damp brush.</li>
+
+<li>Start the wedge at its right end, away from the sun, with <span class="mix" style="--c:#6a5c41">Haze olive</span> at milk. Shape the top edge with the tip of the size 6, in small uneven points for distant pine tops.</li>
+
+<li>Work left and downward with the size 10, adding water as you go so the wedge fades to tea at the ground line and at its lower left.</li>
+
+<li>Near the sun, switch to <span class="mix" style="--c:#c47736">Ember</span> and stop reloading. Paint the crown as three or four dabs above and to the right of the sun and let the damp ring eat their edges. Leave the ring open; do not close it around the sun.</li>
+
+</ol>
+<p>Steps 3 to 5 are one continuous wet passage. Do not stop between them.</p>
+<dl class="spec"><dt>Protect</dt>
+<dd>The sun, and the pale lower left where the rays will land.</dd>
+<dt>Why it works</dt>
+<dd>Strong light spills over edges and eats into dark shapes. Painting the nearest shapes lighter, warmer and softer is what makes the paper beside them glow.</dd>
+<dt>Time and cue</dt>
+<dd>About 10 minutes to dry. The pre-wet zones dry last.</dd>
+<dt>If it goes wrong</dt>
+<dd><ul class="fixes"><li><strong>Crown too dark or too sharp:</strong> touch it with a clean damp brush and blot while it is wet.</li>
+<li><strong>Hard edge at the lower left:</strong> soften it with a damp brush.</li>
+<li><strong>Whole wedge too dark:</strong> press a flat tissue on it once. If it has dried, leave it; the rays are lifted out of this area later.</li>
+</ul>
+</dd>
+<dt>It should look like</dt>
+<dd>A ghostly warm-gray wedge climbing to the right, its top half dissolved in the glow, clearly paler than you expect trees to be.</dd>
+</dl>
+<figure class="plate taped"><a href="images/watercolor-stage-3.jpg"><img alt="Stage 3 reference: the pale wedge of middle trees with its crown melting into the glow" decoding="async" height="1200" loading="lazy" src="images/watercolor-stage-3.jpg" width="960"/></a><figcaption>After stage 3: the pale wedge of middle trees with its crown melting into the glow.</figcaption></figure>
+</section>
+<section class="stage" id="stage-4"><h3><span class="vh">Stage </span><span class="n">4</span><span>Ground</span></h3>
+<dl class="spec"><dt>Goal</dt>
+<dd>One varied wash, a glowing strip at the far edge deepening to quiet brown at your feet.</dd>
+<dt>Where</dt>
+<dd>From the ground line to the bottom tape.</dd>
+<dt>Brush and paint</dt>
+<dd>Size 10 round or the flat. <span class="mix" style="--c:#d8a768">Ground light</span> at coffee. <span class="mix" style="--c:#654540">Ground shadow</span> at milk.</dd>
+<dt>Paper</dt>
+<dd>Dry, with the top of the board raised about an inch so the wash flows downward.</dd>
+</dl>
+<aside class="watch"><p><strong>Watch out first:</strong> the brightest sunlight on the ground is the stage 1 wash left showing. Once that strip is painted over, the glow cannot be put back. Find it with your eye before you load the brush: 65% to 70% down, from 20% to 78% across.</p>
+</aside>
+<p>Steps 1 to 4 are one pass, wet into wet, about five minutes.</p>
+<ol class="steps">
+<li>Start at the ground line with <span class="mix" style="--c:#d8a768">Ground light</span> in horizontal strokes and work down about an inch. Inside the strip, leave slivers of the first wash showing. Leave the ground line itself unpainted between 35% and 50% across.</li>
+
+<li>Without rinsing, pick up <span class="mix" style="--c:#654540">Ground shadow</span> and continue downward, overlapping the wet edge so the two blend. Make the strokes broader and darker toward the bottom and the two bottom corners.</li>
+
+<li>While the wash still shines, lay three or four thicker horizontal strokes of <span class="mix" style="--c:#654540">Ground shadow</span> across the middle distance for soft cast shadows.</li>
+
+<li>A bead of paint collects along the bottom tape. Touch it with a squeezed-out brush to soak it up, or it creeps back upward as a bloom.</li>
+
+</ol>
+<dl class="spec"><dt>Protect</dt>
+<dd>The sunlit strip, and the pale patch where the rays will land.</dd>
+<dt>Time and cue</dt>
+<dd>Dry fully, about 15 minutes in air.</dd>
+<dt>If it goes wrong</dt>
+<dd><ul class="fixes"><li><strong>Stripes:</strong> leave them; real ground has streaks, and stage 8 covers the rest.</li>
+<li><strong>Light strip lost:</strong> press a tissue along it while it is wet.</li>
+<li><strong>Too flat:</strong> that is fine; shadows and texture come in stage 8.</li>
+</ul>
+</dd>
+<dt>It should look like</dt>
+<dd>A warm floor with no detail, lightest just under the trees.</dd>
+</dl>
+<figure class="plate taped"><a href="images/watercolor-stage-4.jpg"><img alt="Stage 4 reference: the ground wash, lightest just under the trees" decoding="async" height="1200" loading="lazy" src="images/watercolor-stage-4.jpg" width="960"/></a><figcaption>After stage 4: the ground wash, lightest just under the trees.</figcaption></figure>
+</section>
+<section class="stage" id="stage-5"><h3><span class="vh">Stage </span><span class="n">5</span><span>Big pines, first layer</span></h3>
+<dl class="spec"><dt>Goal</dt>
+<dd>The two framing masses as varied mid-dark shapes with broken edges. They are not dark yet.</dd>
+<dt>Where</dt>
+<dd>The left mass from the left tape to your zigzag line, and the right mass from its zigzag to the right tape. Both overlap the top of the ground wash.</dd>
+<dt>Brush and paint</dt>
+<dd>Size 10 for the bodies, size 6 for the tops. <span class="mix" style="--c:#4e5234">Pine green</span> at milk. <span class="mix" style="--c:#151516">Pine dark</span> at milk to cream. <span class="mix" style="--c:#c47736">Ember</span> at milk.</dd>
+<dt>Paper</dt>
+<dd>Dry.</dd>
+</dl>
+<aside class="watch"><p><strong>Watch out first:</strong> each mass has a sun-facing side, the right side of the left mass and the left side of the right mass. Those edges stay lighter and warmer in this stage and the next. Painting them dark is the commonest way to kill the glow, and dark paint does not come back out.</p>
+</aside>
+<p>Work one mass at a time, top to bottom, without letting the leading edge dry.</p>
+<ol class="steps">
+<li>Tops: with the tip of the size 6, make short sideways dabs and upward flicks. A pine is lumpy clouds of needles on a pole, so build uneven tufts with gaps between them.</li>
+
+<li>Bodies: switch to the side of the size 10. Change color every few strokes: <span class="mix" style="--c:#4e5234">Pine green</span>, then a touch of <span class="mix" style="--c:#151516">Pine dark</span>, then <span class="mix" style="--c:#c47736">Ember</span> along the sun-facing edge. Let them blend on the paper instead of stirring.</li>
+
+<li>Sky holes: leave five or six small gaps in each mass, most of them in the top third.</li>
+
+<li>Outer edges: blot the brush on the towel and drag its side quickly so the paint skips over the paper’s bumps. That broken edge reads as needles.</li>
+
+<li>Rust leaves: low in the left mass, around 25% to 40% across and 45% to 58% down, touch in <span class="mix" style="--c:#c47736">Ember</span> with extra rose.</li>
+
+<li>Haze corners: where each mass nears the rays, at its inner bottom corner, thin the paint with water and let it fade. Keep the outer sides and bases at full strength. Leave a few gaps at the left base for grass.</li>
+
+<li>While the mass is still wet, charge <span class="mix" style="--c:#151516">Pine dark</span> at cream into its core, on the side away from the sun.</li>
+
+</ol>
+<dl class="spec"><dt>Protect</dt>
+<dd>The sun window, sky holes, sun-facing edges and haze corners.</dd>
+<dt>Time and cue</dt>
+<dd>10 to 15 minutes of painting, then dry fully.</dd>
+<dt>If it goes wrong</dt>
+<dd><ul class="fixes"><li><strong>Outline looks like a cutout:</strong> break it with a few drybrush flicks beyond the edge.</li>
+<li><strong>Mass all one color:</strong> charge a different mix in while it is wet; if it has dried, stage 6 will vary it.</li>
+<li><strong>Sky hole filled:</strong> blot it at once, or let it go.</li>
+</ul>
+</dd>
+<dt>It should look like</dt>
+<dd>Two soft, varied olive masses framing a V of light. They will look too pale. That is correct.</dd>
+</dl>
+<figure class="plate taped"><a href="images/watercolor-stage-5.jpg"><img alt="Stage 5 reference: both pine masses in a varied mid-value first layer" decoding="async" height="1200" loading="lazy" src="images/watercolor-stage-5.jpg" width="960"/></a><figcaption>After stage 5: both pine masses in a varied mid-value first layer.</figcaption></figure>
+</section>
+<section class="stage" id="stage-6"><h3><span class="vh">Stage </span><span class="n">6</span><span>Darks and trunks</span></h3>
+<dl class="spec"><dt>Goal</dt>
+<dd>The darkest shapes, placed inside the masses so that lighter first-layer foliage is left as tufts and rims. This is the stage that makes the sun appear to switch on.</dd>
+<dt>Where</dt>
+<dd>The cores, outer halves and bases of both masses; the left trunk; a few branches.</dd>
+<dt>Brush and paint</dt>
+<dd>Size 10 and size 6. <span class="mix" style="--c:#151516">Pine dark</span> at cream, with a little at butter for the last accents. Mix twice what you think you need, because running out in the middle of a shape leaves a seam.</dd>
+<dt>Paper</dt>
+<dd>Completely dry.</dd>
+</dl>
+<aside class="watch"><p><strong>Watch out first:</strong> this is where paintings get overworked, and darks cannot be lifted back to clean light. Cover no more than two-thirds of each mass. After each mass, put the brush down and step back six feet.</p>
+</aside>
+<ol class="steps">
+<li>Squint at the photo. The darks sit in the middle and outer side of each mass. Lighter foliage stays on the sun side and on the tips of the tufts.</li>
+
+<li>Paint dark shapes between and behind the tufts you want to keep. This is negative painting: you paint the space around a thing instead of the thing. Keep the shapes irregular, and larger toward the outside and the base.</li>
+
+<li>Leave untouched a ragged band along each sun-facing edge, the rust leaves and the upper tips.</li>
+
+<li>In the haze corners, thin the dark to half strength or leave it out.</li>
+
+<li>Trunk: with the size 6 or a rigger, pull the left trunk from its base upward, easing the pressure as you rise and letting the line break where foliage crosses. Add two or three thin branches in the top-left crown and one or two broken trunk lines in the right mass.</li>
+
+<li>Finish with three or four accents at butter, at the bases and under the heaviest tufts.</li>
+
+</ol>
+<dl class="spec"><dt>Protect</dt>
+<dd>Sun-facing rims, haze corners and sky holes.</dd>
+<dt>Time and cue</dt>
+<dd>Dry until bone dry, at least 30 minutes in air, or the dryer followed by 5 minutes to cool. Stage 7 fails on paper that is even slightly damp.</dd>
+<dt>If it goes wrong</dt>
+<dd><ul class="fixes"><li><strong>Covered everything:</strong> blot at once with a tissue to bring back some first layer.</li>
+<li><strong>Darks dried pale:</strong> add one more layer on the cores only.</li>
+<li><strong>A flat black shape:</strong> when dry, lift a few tuft shapes with a damp size 6 and a tissue.</li>
+</ul>
+</dd>
+<dt>It should look like</dt>
+<dd>A strong pattern of dark and light, pines with depth, and a sky that suddenly looks brighter.</dd>
+</dl>
+<figure class="plate taped"><a href="images/watercolor-stage-6.jpg"><img alt="Stage 6 reference: darks, trunk and branches added inside the pine masses" decoding="async" height="1200" loading="lazy" src="images/watercolor-stage-6.jpg" width="960"/></a><figcaption>After stage 6: darks, trunk and branches added inside the pine masses.</figcaption></figure>
+</section>
+<section class="stage" id="stage-7"><h3><span class="vh">Stage </span><span class="n">7</span><span>Rays and haze</span></h3>
+<dl class="spec"><dt>Goal</dt>
+<dd>Four to six straight pale bands fanning from the sun to the lower left, and a soft glow where they land.</dd>
+<dt>Where</dt>
+<dd>From just below the crown, across the middle trees and the inner corner of the left mass, ending at the ground between 34% and 47% across.</dd>
+<dt>Brush and paint</dt>
+<dd>The flat brush, clean water, tissue and two strips of printer paper. Then <span class="mix" style="--c:#f8d588">Gold</span> at tea and the size 10.</dd>
+<dt>Paper</dt>
+<dd>Bone dry.</dd>
+</dl>
+<aside class="watch"><p><strong>Watch out first:</strong> every ray must point back at the sun. Parallel or crossing rays look like scratches, and redoing them roughens the paper. Before you lift anything, lay a brush handle from the sun to each place you plan to end a ray and look at the fan.</p>
+</aside>
+<ol class="steps">
+<li>Lay the two strips so a narrow wedge of painting shows between them. Its point sits half an inch down-left of the sun, and it opens to about 1/4 in. at the ground. Pin the strips flat with spread fingers.</li>
+
+<li>Wet the flat brush and squeeze it between finger and thumb so it is damp, not wet. Stroke once along the wedge from the sun end outward. Press a tissue on it at once, then lift the strips straight up.</li>
+
+<li>Repeat for four to six rays, between about 10° and 40° left of straight down. Vary the width from 1/8 to 3/8 in., and vary the spacing. Make two rays strong and the rest fainter by using fewer strokes. One faint ray to the lower right is optional.</li>
+
+<li>With a damp size 10, soften one side of each ray near its far end. Then lift a soft oval of haze where the rays meet the ground, and blot.</li>
+
+<li>When everything is dry, glaze <span class="mix" style="--c:#f8d588">Gold</span> at tea over the whole fan with a soft, loaded brush in a single pass. Do not scrub.</li>
+
+</ol>
+<dl class="spec"><dt>Protect</dt>
+<dd>The sun itself; rays start below the crown, not at the disc. Do not lift across the dark outer pines.</dd>
+<dt>Why it works</dt>
+<dd>Ultramarine and burnt sienna sit near the paper’s surface and come away easily. The yellow from stage 1 has sunk into the fibers and mostly stays. So the lifted bands come back gold instead of chalky white, and the straight edges from the paper strips make them read as beams.</dd>
+<dt>Time and cue</dt>
+<dd>About 10 minutes of lifting, then dry before the glaze.</dd>
+<dt>If it goes wrong</dt>
+<dd><ul class="fixes"><li><strong>Too white or stripey:</strong> glaze <span class="mix" style="--c:#6a5c41">Haze olive</span> at tea over the fan to knock it back.</li>
+<li><strong>Nothing lifts:</strong> add two more strokes, or use a damp corner of melamine sponge through the same slit.</li>
+<li><strong>Paper surface roughening:</strong> stop on that ray, let it dry and leave it alone.</li>
+<li><strong>Edges too hard:</strong> soften one side with a damp brush.</li>
+</ul>
+</dd>
+<dt>It should look like</dt>
+<dd>Light streaming down-left through the trees into a warm haze.</dd>
+</dl>
+<figure class="plate taped"><a href="images/watercolor-stage-7.jpg"><img alt="Stage 7 reference: rays lifted in a fan from the sun to the lower left, with haze where they land" decoding="async" height="1200" loading="lazy" src="images/watercolor-stage-7.jpg" width="960"/></a><figcaption>After stage 7: rays lifted in a fan from the sun to the lower left, with haze where they land.</figcaption></figure>
+</section>
+<section class="stage" id="stage-8"><h3><span class="vh">Stage </span><span class="n">8</span><span>Foreground and accents</span></h3>
+<dl class="spec"><dt>Goal</dt>
+<dd>Seat the trees on the ground and give the foreground just enough to feel like earth.</dd>
+<dt>Where</dt>
+<dd>The ground, the bases of both masses, and the grass at the left.</dd>
+<dt>Brush and paint</dt>
+<dd>Size 10 and size 6. <span class="mix" style="--c:#654540">Ground shadow</span> at coffee and at milk. Raw sienna with a little yellow at cream for grass.</dd>
+<dt>Paper</dt>
+<dd>Dry.</dd>
+</dl>
+<aside class="watch"><p><strong>Watch out first:</strong> the foreground must stay quieter than the sky. Detail down here pulls the eye away from the sun, and texture cannot be taken off again. Count your marks: about 20 grass flicks and 5 drags is plenty.</p>
+</aside>
+<ol class="steps">
+<li>Cast shadows: glaze <span class="mix" style="--c:#654540">Ground shadow</span> at coffee in long soft shapes that run from the tree bases toward you. Like the rays, they fan away from the point on the ground below the sun, so shadows from the left mass lean down-left and those from the right mass lean down-right. Lay each shadow in single strokes, because scrubbing lifts the wash underneath. Soften the edges with a damp brush, and leave the sunlit strip and the ray patch alone.</li>
+
+<li>Corners: darken the two bottom corners with a second glaze. This quiet frame keeps the eye from sliding out of the picture.</li>
+
+<li>Texture: once the glaze is dry, blot the size 10 almost dry, pick up <span class="mix" style="--c:#654540">Ground shadow</span> at milk, and drag its side horizontally across the foreground four or five times.</li>
+
+<li>Grass: with the size 6, flick upward in the raw sienna mix over the lighter ground at the lower left, then add a few darker flicks of <span class="mix" style="--c:#654540">Ground shadow</span> between them.</li>
+
+<li>Pale blades that cross the dark tree base cannot be painted in transparent color. Lift them: draw each blade in clean water with the brush tip, count to five, and blot.</li>
+
+<li>Optional: three or four short broken lines for fallen twigs.</li>
+
+</ol>
+<dl class="spec"><dt>Protect</dt>
+<dd>The sunlit strip. Put nothing sharp or bright below 80% down.</dd>
+<dt>Time and cue</dt>
+<dd>About 10 minutes of brush time.</dd>
+<dt>If it goes wrong</dt>
+<dd><ul class="fixes"><li><strong>Foreground busier than the sky:</strong> glaze <span class="mix" style="--c:#654540">Ground shadow</span> at coffee over the lower part to push it back.</li>
+<li><strong>Shadows hard-edged:</strong> soften them with a damp brush.</li>
+<li><strong>Grass stiff and even:</strong> add three or four longer flicks that cross the others.</li>
+</ul>
+</dd>
+<dt>It should look like</dt>
+<dd>A calm, shadowed floor leading the eye up to the lit strip and the rays.</dd>
+</dl>
+<figure class="plate taped"><a href="images/watercolor-stage-8.jpg"><img alt="Stage 8 reference: foreground shadows, drybrush texture and grass added" decoding="async" height="1200" loading="lazy" src="images/watercolor-stage-8.jpg" width="960"/></a><figcaption>After stage 8: foreground shadows, drybrush texture and grass added.</figcaption></figure>
+</section>
+<section class="stage" id="stage-9"><h3><span class="vh">Stage </span><span class="n">9</span><span>Review and final fixes</span></h3>
+<dl class="spec"><dt>Goal</dt>
+<dd>Decide the painting is finished, with at most three small changes.</dd>
+<dt>Where</dt>
+<dd>The whole window, on dry paper.</dd>
+</dl>
+<ol class="steps">
+<li>Prop the painting beside the photo, step back six feet and squint. Or photograph it and look at it in black and white on your phone.</li>
+
+<li>Is the sun the lightest thing, with the darkest warm darks right beside it? If not, deepen one or two darks next to the glow with <span class="mix" style="--c:#151516">Pine dark</span>.</li>
+
+<li>Does any hard edge touch the glow? Soften it with a damp brush and blot.</li>
+
+<li>Do the rays show from across the room? If not, deepen the trees between them. Do not lift more.</li>
+
+<li>Is the foreground quieter than the sky? If not, lay one unifying glaze of <span class="mix" style="--c:#654540">Ground shadow</span> at coffee over it.</li>
+
+<li>Peel the tape slowly, pulling low and away from the picture. Sign small in a bottom corner with the size 6.</li>
+
+</ol>
+<dl class="spec"><dt>It should look like</dt>
+<dd>The finished reference, in your own handwriting. <a href="#troubleshooting">Section 8</a> has the checklist for deciding it is done.</dd>
+</dl>
+<figure class="plate peeled"><a href="images/watercolor-stage-9.jpg"><img alt="Stage 9 reference: the finished painting" decoding="async" height="1200" loading="lazy" src="images/watercolor-stage-9.jpg" width="960"/></a><figcaption>After stage 9: the finished painting, with the tape off.</figcaption></figure>
+</section>
+</div>
+</section>
+<section class="part"><h2 id="hard-parts"><span class="num">7</span> The hard parts</h2>
+<p>Ten effects decide whether this painting reads as sunlight. Each has one dependable beginner method, and each is already built into the stage shown.</p>
+<div class="table stack wide to-stage"><table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>Most reliable method</th>
+<th>Why it works</th>
+<th>Stage</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Golden sunset</td>
+<td data-label="Most reliable method">One warm wash on wet paper, strongest along the horizon, never repainted</td>
+<td data-label="Why it works">A single thin layer lets the white paper shine through. Every extra layer dulls it.</td>
+<td data-label="Stage"><a href="#stage-1">1</a></td>
+</tr>
+
+<tr>
+<td>Layered blue-gray clouds</td>
+<td data-label="Most reliable method">Bands dropped onto re-wet paper at satin sheen, over the dry gold. Bigger and bluer high up, thinner and mauve low down</td>
+<td data-label="Why it works">Dry gold cannot mix into green, and damp paper makes the soft edges for you.</td>
+<td data-label="Stage"><a href="#stage-2">2</a></td>
+</tr>
+
+<tr>
+<td>Brilliant light around the sun</td>
+<td data-label="Most reliable method">A core of bare paper, a soft yellow halo, and neighboring shapes painted lighter, warmer and softer</td>
+<td data-label="Why it works">White paper is the brightest thing you have. Soft warm transitions around it imitate glare.</td>
+<td data-label="Stage"><a href="#stage-1">1</a>, <a href="#stage-3">3</a></td>
+</tr>
+
+<tr>
+<td>Diagonal sunbeams</td>
+<td data-label="Most reliable method">Lift through a paper-strip slit from bone-dry paint, every ray aimed at the sun, then one gold glaze</td>
+<td data-label="Why it works">The dark pigments lift and the yellow underneath stays. Straight edges read as beams.</td>
+<td data-label="Stage"><a href="#stage-7">7</a></td>
+</tr>
+
+<tr>
+<td>Warm haze between the trees</td>
+<td data-label="Most reliable method">Fade the tree washes out with water where the rays land, then lift a soft oval</td>
+<td data-label="Why it works">Haze is paper saved, not paint added. Fewer layers mean more glow.</td>
+<td data-label="Stage"><a href="#stage-3">3</a>, <a href="#stage-5">5</a>, <a href="#stage-7">7</a></td>
+</tr>
+
+<tr>
+<td>Overlapping pine silhouettes</td>
+<td data-label="Most reliable method">Three passes in three values: pale middle trees, mid-value masses, dark cores</td>
+<td data-label="Why it works">Each nearer layer is darker and crisper, which is how the eye reads distance.</td>
+<td data-label="Stage"><a href="#stage-3">3</a>, <a href="#stage-5">5</a>, <a href="#stage-6">6</a></td>
+</tr>
+
+<tr>
+<td>Pines without needles</td>
+<td data-label="Most reliable method">Tufted shapes with gaps, a drybrushed outer edge, a few sky holes</td>
+<td data-label="Why it works">The eye fills in needles from a broken silhouette. A smooth outline reads as a cutout.</td>
+<td data-label="Stage"><a href="#stage-5">5</a></td>
+</tr>
+
+<tr>
+<td>Backlit edges of branches and foliage</td>
+<td data-label="Most reliable method">Leave first-layer foliage showing on the sun-facing side, charge <span class="mix" style="--c:#c47736">Ember</span> into it, and paint the darks behind it</td>
+<td data-label="Why it works">A light warm rim against a dark interior reads as light coming through.</td>
+<td data-label="Stage"><a href="#stage-5">5</a>, <a href="#stage-6">6</a></td>
+</tr>
+
+<tr>
+<td>Sunlit patches on the ground</td>
+<td data-label="Most reliable method">Leave slivers of the first wash unpainted, then glaze shadows around them</td>
+<td data-label="Why it works">The light is paper showing through. The glazed shadow beside it supplies the contrast.</td>
+<td data-label="Stage"><a href="#stage-4">4</a>, <a href="#stage-8">8</a></td>
+</tr>
+
+<tr>
+<td>Quiet foreground texture</td>
+<td data-label="Most reliable method">A few drybrush drags and flicks over a dry wash, darker corners, nothing sharp near the bottom edge</td>
+<td data-label="Why it works">Texture taken from the paper’s own bumps looks natural and stays in the background.</td>
+<td data-label="Stage"><a href="#stage-8">8</a></td>
+</tr>
+
+</tbody>
+</table>
+</div>
+</section>
+<section class="part"><h2 id="troubleshooting"><span class="num">8</span> Troubleshooting and finishing</h2>
+<p>Most problems here come from touching paint at the wrong wetness or from timid darks. Each has a recognizable look and a fix.</p>
+<div class="table stack wide"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>How to recognize it</th>
+<th>Fix</th>
+<th>Prevent it</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Muddy color</td>
+<td data-label="How to recognize it">A dull, grayish, chalky patch with no paper glow</td>
+<td data-label="Fix">A small patch: leave it. In the sky: let it dry, lift gently with a damp flat brush and tissue, then lay one clean glaze.</td>
+<td data-label="Prevent it">Three pigments at most in a mix. Lay it and leave it. Let layers dry.</td>
+</tr>
+
+<tr>
+<td>Blooms and backruns</td>
+<td data-label="How to recognize it">A pale cauliflower shape with a dark frilly rim</td>
+<td data-label="Fix">In the sky, keep it as cloud. Elsewhere, soften the rim with a damp brush once dry and blot, or let the next layer cover it.</td>
+<td data-label="Prevent it">Never add wetter paint to damp paper. Soak up beads at the tape.</td>
+</tr>
+
+<tr>
+<td>Edges too hard</td>
+<td data-label="How to recognize it">A shape looks cut out and pasted on</td>
+<td data-label="Fix">Stroke the edge with a clean damp brush and blot. On dry paint, make two or three gentle passes.</td>
+<td data-label="Prevent it">Soften within half a minute, while the edge is still wet.</td>
+</tr>
+
+<tr>
+<td>Flat, lifeless shadows</td>
+<td data-label="How to recognize it">A dark area is one even color and value</td>
+<td data-label="Fix">Glaze a second dark of a different temperature over part of it, or lift a few lighter tufts.</td>
+<td data-label="Prevent it">Change the mix every few strokes and let colors blend on the paper.</td>
+</tr>
+
+<tr>
+<td>Lost highlights</td>
+<td data-label="How to recognize it">The sun is tinted, sky holes are filled, the light strip is gone</td>
+<td data-label="Fix">Lift with a damp brush and tissue, or with damp melamine sponge through a hole cut in scrap paper. Last resort: a touch of white gouache, an opaque white paint, accepting that the spot is no longer transparent watercolor.</td>
+<td data-label="Prevent it">Tissue in the free hand during stage 1. Decide what stays light before each stage.</td>
+</tr>
+
+<tr>
+<td>Unconvincing sunlight</td>
+<td data-label="How to recognize it">The sun looks like a pale dot on a yellow sheet</td>
+<td data-label="Fix">Add no yellow. Deepen the darks beside the glow, soften every edge that touches it, and warm those edges with <span class="mix" style="--c:#c47736">Ember</span>.</td>
+<td data-label="Prevent it">Light comes from contrast and soft edges, not from yellow paint.</td>
+</tr>
+
+<tr>
+<td>Overworked area</td>
+<td data-label="How to recognize it">The paper looks scrubbed or fuzzy and the colors have blended to gray</td>
+<td data-label="Fix">Stop touching it and dry it completely. If it must change, lay one confident glaze and leave it.</td>
+<td data-label="Prevent it">One pass per shape. Take the brush off the paper when the shine goes.</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+<p>Three of these ruin backlit scenes more often than the rest: a tinted sun, pines left mid-green because the darks were timid, and hard dark edges against the glow. Check for those first.</p>
+<h3 id="final-checklist">Final checklist</h3>
+<ul class="check">
+<li><label><input type="checkbox"/><span>The sun is clean paper and the lightest thing on the sheet</span></label></li>
+
+<li><label><input type="checkbox"/><span>The darkest darks are in the pine masses, and one sits right beside the glow</span></label></li>
+
+<li><label><input type="checkbox"/><span>No hard edge touches the glow</span></label></li>
+
+<li><label><input type="checkbox"/><span>All five values show when you squint</span></label></li>
+
+<li><label><input type="checkbox"/><span>The rays point back to the sun and can be seen from six feet</span></label></li>
+
+<li><label><input type="checkbox"/><span>Trees get paler, warmer and softer toward the sun</span></label></li>
+
+<li><label><input type="checkbox"/><span>At least a third of the sky is still warm</span></label></li>
+
+<li><label><input type="checkbox"/><span>The foreground is quieter than the sky</span></label></li>
+
+</ul>
+<h3 id="when-to-stop">When to stop</h3>
+<p>The painting is finished when the next change would add detail but not light. Three signs: you are reaching for the small brush to fix things nobody else would notice, you have corrected the same spot twice, and every box above is ticked.</p>
+<p>Stop a little early. Watercolor dries lighter and calmer than it looks wet, and what bothers you today is usually invisible tomorrow.</p>
+</section>
+
+<footer class="foot"><p><a href="#top">Back to the top</a></p></footer>
+</main>
+<script>
+(function () {
+  // Remember ticks on the final checklist between visits.
+  var boxes = document.querySelectorAll('.wm .check input');
+  var KEY = 'watercolor-masterclass-checklist';
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+    boxes.forEach(function (b, i) { b.checked = !!saved[i]; });
+  } catch (e) {}
+  boxes.forEach(function (b) {
+    b.addEventListener('change', function () {
+      try { localStorage.setItem(KEY, JSON.stringify([].map.call(boxes, function (x) { return x.checked; }))); } catch (e) {}
+    });
+  });
+  // Mark the stage being read on the stage bar.
+  if ('IntersectionObserver' in window) {
+    var links = {};
+    document.querySelectorAll('.wm .rail a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        for (var k in links) links[k].removeAttribute('aria-current');
+        if (links[e.target.id]) links[e.target.id].setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-15% 0px -75% 0px' });
+    document.querySelectorAll('.wm .stage').forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
 <footer>
   <p>
     <a href="watercolor.html">← Back to Watrrcolor</a>
