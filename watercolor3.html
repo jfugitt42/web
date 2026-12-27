@@ -1,3 +1,1911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backlit Pine Forest Sunset: Beginner Watercolor Masterclass</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & STUDIO EDITORIAL PALETTE
+       ========================================================================== */
+    :root {
+      --bg-paper: #FAF8F4;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3EFE6;
+      --ink-heading: #1E2D24;
+      --ink-body: #2F3632;
+      --ink-muted: #5C6660;
+      --accent-ochre: #C6862A;
+      --accent-ochre-light: #FDF6E9;
+      --accent-ochre-border: #E8C98E;
+      --accent-slate: #5B7083;
+      --accent-slate-light: #F0F4F7;
+      --border-warm: #E6DFD3;
+      --shadow-soft: 0 4px 20px rgba(30, 45, 36, 0.05);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --font-serif: Georgia, 'Playfair Display', 'Times New Roman', serif;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Inter', Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink-body);
+      font-family: var(--font-sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       TYPOGRAPHY & LAYOUT CONTAINERS
+       ========================================================================== */
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      color: var(--ink-heading);
+      line-height: 1.25;
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      letter-spacing: -0.015em;
+      margin-bottom: 0.65rem;
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--border-warm);
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .section-num {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent-ochre);
+      background: var(--accent-ochre-light);
+      border: 1px solid var(--accent-ochre-border);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+
+    h3 {
+      font-size: 1.22rem;
+      margin: 1.5rem 0 0.6rem;
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    ul, ol {
+      margin: 0 0 1.1rem;
+      padding-left: 1.35rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    strong {
+      color: var(--ink-heading);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ==========================================================================
+       HERO HEADER
+       ========================================================================== */
+    .hero {
+      background: linear-gradient(160deg, #1E2D24 0%, #2C3E34 55%, #4A554A 100%);
+      color: #FAF8F4;
+      padding: 3.25rem 0 2.75rem;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 4px solid var(--accent-ochre);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 78% 30%, rgba(198, 134, 42, 0.28) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #F0C475;
+    }
+
+    .hero h1 {
+      color: #FFFFFF;
+      max-width: 820px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+      color: #E7E3DA;
+      max-width: 720px;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--accent-ochre);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 1.25rem;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background-color: #B0741F;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FAF8F4;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius-sm);
+      padding: 0.68rem 1.1rem;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    /* ==========================================================================
+       STICKY JUMP NAVIGATION
+       ========================================================================== */
+    .jump-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 244, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 0.65rem 0;
+    }
+
+    .jump-nav-list {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding-bottom: 0.15rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .jump-nav-list a {
+      flex: 0 0 auto;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-heading);
+      text-decoration: none;
+      padding: 0.42rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .jump-nav-list a:hover,
+    .jump-nav-list a:focus {
+      background-color: var(--accent-ochre-light);
+      border-color: var(--accent-ochre-border);
+      color: #8A5812;
+    }
+
+    /* ==========================================================================
+       MAIN CONTENT CARDS & SECTIONS
+       ========================================================================== */
+    main {
+      padding: 2.25rem 0 4rem;
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.35rem, 3vw, 2.35rem);
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-soft);
+      scroll-margin-top: 4.5rem;
+    }
+
+    /* ==========================================================================
+       UPLOAD NOTE TIP BOX (DISMISSIBLE)
+       ========================================================================== */
+    .upload-note {
+      background: var(--accent-slate-light);
+      border: 1px solid #CFDCE6;
+      border-left: 4px solid var(--accent-slate);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      font-size: 0.92rem;
+    }
+
+    .upload-note.is-hidden {
+      display: none;
+    }
+
+    .upload-note code {
+      background: #FFFFFF;
+      border: 1px solid #D8E2EA;
+      padding: 0.1rem 0.38rem;
+      border-radius: 4px;
+      font-size: 0.86em;
+      color: var(--ink-heading);
+    }
+
+    .dismiss-btn {
+      background: transparent;
+      border: 1px solid #BDCBD6;
+      color: var(--accent-slate);
+      border-radius: var(--radius-sm);
+      padding: 0.25rem 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .dismiss-btn:hover {
+      background: #E2EBF1;
+    }
+
+    /* ==========================================================================
+       VISUAL REFERENCE GALLERY & GRACEFUL PLACEHOLDER FALLBACK
+       ========================================================================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .gallery-figure {
+      margin: 0;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gallery-figure:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(30, 45, 36, 0.08);
+    }
+
+    .img-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #F4EFE6;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .img-placeholder {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 1.15rem;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          #FAF8F4,
+          #FAF8F4 12px,
+          #F4EFE6 12px,
+          #F4EFE6 24px
+        );
+      border: 2px dashed #D6CBB8;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.5rem;
+      color: var(--ink-muted);
+    }
+
+    .img-frame.is-missing img {
+      display: none;
+    }
+
+    .img-frame.is-missing .img-placeholder {
+      display: flex;
+    }
+
+    .placeholder-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-ochre);
+      background: var(--accent-ochre-light);
+      border: 1px solid var(--accent-ochre-border);
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .placeholder-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      color: var(--ink-heading);
+      background: #FFFFFF;
+      border: 1px solid var(--border-warm);
+      padding: 0.35rem 0.55rem;
+      border-radius: 5px;
+      word-break: break-all;
+      max-width: 100%;
+    }
+
+    .placeholder-note {
+      font-size: 0.8rem;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .gallery-figure figcaption {
+      padding: 0.8rem 0.9rem;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--ink-body);
+      border-top: 1px solid var(--border-warm);
+      background: #FFFFFF;
+      flex-grow: 1;
+    }
+
+    .gallery-figure figcaption strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.2rem;
+      color: var(--ink-heading);
+    }
+
+    /* ==========================================================================
+       TABLES & SWATCHES
+       ========================================================================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1rem 0 1.25rem;
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+      min-width: 600px;
+    }
+
+    thead th {
+      background: var(--bg-subtle);
+      color: var(--ink-heading);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      text-align: left;
+      padding: 0.8rem 0.95rem;
+      border-bottom: 2px solid var(--border-warm);
+    }
+
+    tbody td {
+      padding: 0.8rem 0.95rem;
+      border-bottom: 1px solid var(--border-warm);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #FCFBF8;
+    }
+
+    .swatch-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      color: var(--ink-heading);
+      white-space: nowrap;
+    }
+
+    .swatch-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(30, 45, 36, 0.22);
+      flex-shrink: 0;
+      display: inline-block;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .swatch-pill {
+      width: 30px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1px solid rgba(30, 45, 36, 0.22);
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    /* ==========================================================================
+       CALLOUT BOXES, CONSISTENCY PILLS & DRILL CARDS
+       ========================================================================== */
+    .callout {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-warm);
+      border-left: 4px solid var(--accent-ochre);
+      border-radius: var(--radius-md);
+      padding: 1.05rem 1.2rem;
+      margin: 1.15rem 0;
+    }
+
+    .callout-slate {
+      background: var(--accent-slate-light);
+      border-color: #CFDCE6;
+      border-left-color: var(--accent-slate);
+    }
+
+    .callout-warning {
+      background: #FFF8EB;
+      border: 1px solid #F0D29C;
+      border-left: 4px solid #C6862A;
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin: 0.85rem 0;
+      font-size: 0.93rem;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      color: var(--ink-heading);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .consistency-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 1.4rem;
+    }
+
+    .consistency-pill {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .consistency-pill strong {
+      color: var(--accent-ochre);
+      font-size: 0.98rem;
+    }
+
+    .consistency-pill span {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.42;
+    }
+
+    .drill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.15rem;
+      margin-top: 1rem;
+    }
+
+    .drill-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-warm);
+      border-top: 4px solid var(--accent-slate);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .drill-card h3 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .drill-success {
+      margin-top: auto;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--border-warm);
+      font-size: 0.9rem;
+      color: var(--ink-heading);
+    }
+
+    /* ==========================================================================
+       INTERACTIVE CHECKLISTS (MATERIALS & FINAL EVALUATION)
+       ========================================================================== */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0.85rem 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .checklist-item:hover {
+      border-color: var(--accent-ochre-border);
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 0.15rem;
+      accent-color: var(--accent-ochre);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checklist-item.is-checked {
+      background: #F4F1EA;
+      opacity: 0.78;
+    }
+
+    .checklist-item.is-checked .checklist-text {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .pigment-inline-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.55rem;
+    }
+
+    .pigment-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #FFFFFF;
+      border: 1px solid var(--border-warm);
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================================================
+       STAGE CARDS (SECTION 6)
+       ========================================================================== */
+    .moisture-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .moisture-item {
+      background: #FFFFFF;
+      border: 1px solid #D8E2EA;
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.9rem;
+      font-size: 0.9rem;
+    }
+
+    .stage-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      margin-bottom: 1.5rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .stage-card.is-complete {
+      border-color: #9BB6A1;
+      background: #F6F9F6;
+    }
+
+    .stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-warm);
+    }
+
+    .stage-header h3 {
+      margin: 0;
+      font-size: 1.28rem;
+    }
+
+    .stage-done-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-heading);
+      background: #FFFFFF;
+      border: 1px solid var(--border-warm);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .stage-done-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: #2E6F40;
+      cursor: pointer;
+    }
+
+    .stage-layout {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .stage-thumb {
+      margin: 0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-warm);
+      background: #FFFFFF;
+    }
+
+    .stage-thumb .img-frame {
+      aspect-ratio: 3 / 4;
+    }
+
+    .stage-thumb figcaption {
+      padding: 0.45rem 0.6rem;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      text-align: center;
+      border-top: 1px solid var(--border-warm);
+    }
+
+    .spec-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .spec-badge {
+      font-size: 0.8rem;
+      background: #FFFFFF;
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-sm);
+      padding: 0.25rem 0.6rem;
+      color: var(--ink-body);
+    }
+
+    .spec-badge strong {
+      color: var(--accent-slate);
+    }
+
+    .drying-banner {
+      background: var(--accent-slate-light);
+      border: 1px solid #CFDCE6;
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.95rem;
+      margin: 0.85rem 0;
+      font-size: 0.92rem;
+    }
+
+    .checkpoint-box {
+      background: #EEF6F0;
+      border: 1px solid #C6DEC9;
+      border-left: 4px solid #3B7A57;
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      margin-top: 0.85rem;
+      font-size: 0.93rem;
+    }
+
+    /* ==========================================================================
+       TROUBLESHOOTING GRID
+       ========================================================================== */
+    .rescue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .rescue-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+    }
+
+    .rescue-card h4 {
+      margin: 0 0 0.4rem;
+      font-size: 1.04rem;
+      color: var(--ink-heading);
+    }
+
+    .rescue-card p {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border-warm);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 760px) {
+      .stage-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .stage-thumb {
+        max-width: 240px;
+      }
+
+      .hero {
+        padding: 2.35rem 0 2rem;
+      }
+    }
+
+    /* ==========================================================================
+       PRINT FOR EASEL STYLES
+       ========================================================================== */
+    @media print {
+      body {
+        background: #FFFFFF;
+        color: #000000;
+        font-size: 10.5pt;
+        line-height: 1.45;
+      }
+
+      .jump-nav,
+      .hero-actions,
+      .upload-note,
+      .dismiss-btn {
+        display: none !important;
+      }
+
+      .hero {
+        background: none !important;
+        color: #000000 !important;
+        padding: 0 0 1rem !important;
+        border-bottom: 2px solid #000000 !important;
+      }
+
+      .hero h1, .hero-subtitle, .hero-eyebrow {
+        color: #000000 !important;
+      }
+
+      .section-card,
+      .stage-card,
+      .drill-card,
+      .rescue-card {
+        box-shadow: none !important;
+        border: 1px solid #CCCCCC !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        padding: 1rem !important;
+        margin-bottom: 1rem !important;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+      }
+
+      .stage-layout {
+        grid-template-columns: 140px 1fr !important;
+      }
+
+      table {
+        min-width: 0 !important;
+        font-size: 9.5pt;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="container hero-inner">
+      <span class="hero-eyebrow">Transparent Watercolor Landscape Masterclass</span>
+      <h1>Backlit Pine Forest Sunset: Beginner Watercolor Masterclass</h1>
+      <p class="hero-subtitle">A step-by-step transparent watercolor guide to capturing sunset luminosity, layered clouds, and diagonal sunbeams</p>
+      <div class="hero-actions">
+        <button type="button" class="btn-primary" onclick="window.print()">
+          <span aria-hidden="true">&#128424;</span> Print for Easel
+        </button>
+        <a href="#stages" class="btn-secondary">Jump to 8 Painting Stages &darr;</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY JUMP NAVIGATION -->
+  <nav class="jump-nav" aria-label="Masterclass sections">
+    <div class="container">
+      <div class="jump-nav-list">
+        <a href="#gallery">Visual Gallery</a>
+        <a href="#section-1">1. Composition</a>
+        <a href="#section-2">2. Value Map</a>
+        <a href="#section-3">3. Palette &amp; Mixing</a>
+        <a href="#section-4">4. Warm-Ups</a>
+        <a href="#section-5">5. Pencil Sketch</a>
+        <a href="#stages">6. 8 Painting Stages</a>
+        <a href="#section-7">7. Hard Parts</a>
+        <a href="#section-8">8. Rescue &amp; Finish</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- VISUAL REFERENCE GALLERY -->
+    <section id="gallery" class="section-card">
+      <h2><span class="section-num">Reference Plates</span> Visual Reference Gallery</h2>
+
+      <div class="upload-note" id="uploadNote">
+        <div>
+          <strong>Website Upload Note:</strong> Save your 10 reference images into an <code>images/</code> folder placed right next to this HTML file using the exact filenames shown on each frame (for example, <code>images/01-finished-watercolor-painting.jpg</code>). Until those files are uploaded, each card neatly displays its target filename and caption.
+        </div>
+        <button type="button" class="dismiss-btn" id="dismissUploadNote" aria-label="Dismiss upload note">Dismiss</button>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-figure">
+          <div class="img-frame">
+            <img src="images/01-finished-watercolor-painting.jpg" alt="Finished Painting (Stage 8 Complete): Target luminous painterly-realistic result.">
+            <div class="img-placeholder">
+              <span class="placeholder-badge">Plate 1</span>
+              <span class="placeholder-path">images/01-finished-watercolor-painting.jpg</span>
+              <p class="placeholder-note">Finished Painting (Stage 8 Complete)</p>
+            </div>
+          </div>
+          <figcaption><strong>1. Finished Painting (Stage 8 Complete)</strong>Target luminous painterly-realistic result.</figcaption>
+        </figure>
+
+        <figure class="gallery-figure">
+          <div class="img-frame">
+            <img src="images/02-pencil-drawing.jpg" alt="Stage 1: Minimal Pencil Drawing: Contour map only; no shading.">
+            <div class="img-placeholder">
+              <span class="placeholder-badge">Plate 2</span>
+              <span class="placeholder-path">images/02-pencil-drawing.jpg</span>
+              <p class="placeholder-note">Stage 1: Minimal Pencil Drawing</p>
+            </div>
+          </div>
+          <figcaption><strong>2. Stage 1: Minimal Pencil Drawing</strong>Contour map only; no shading.</figcaption>
+        </figure>
+
+        <figure class="gallery-figure">
+          <div class="img-frame">
+            <img src="images/03-five-value-grayscale-study.jpg" alt="Five-Value Grayscale Study: Tonal blueprint from white paper to deepest darks.">
+            <div class="img-placeholder">
+              <span class="placeholder-badge">Plate 3</span>
+              <span class="placeholder-path">images/03-five-value-grayscale-study.jpg</span>
+              <p class="placeholder-note">Five-Value Grayscale Study</p>
+            </div>
+          </div>
+          <figcaption><strong>3. Five-Value Grayscale Study</strong>Tonal blueprint from white paper to deepest darks.</figcaption>
+        </figure>
+
+        <figure class="gallery-figure">
+          <div class="img-frame">
+            <img src="images/04-color-mixing-swatch-chart.jpg" alt="5-Pigment Palette &amp; Swatch Chart: Core pigments and the six key scene mixtures.">
+            <div class="img-placeholder">
+              <span class="placeholder-badge">Plate 4</span>
+              <span class="placeholder-path">images/04-color-mixing-swatch-chart.jpg</span>
+              <p class="placeholder-note">5-Pigment Palette &amp; Swatch Chart</p>
+            </div>
+          </div>
+          <figcaption><strong>4. 5-Pigment Palette &amp; Swatch Chart</strong>Core pigments and the six key scene mixtures.</figcaption>
+        </figure>
+
+        <figure class="gallery-figure">
+          <div class="img-frame">
+            <img src="images/05-stage-2-warm-underwash.jpg" alt="Stage 2: Warm Golden Underwash: Preserved white sun and glowing light base.">
+            <div class="img-placeholder">
+              <span class="placeholder-badge">Plate 5</span>
+              <span class="placeholder-path">images/05-stage-2-warm-underwash.jpg</span>
+              <p class="placeholder-note">Stage 2: Warm Golden Underwash</p>
+            </div>
+          </div>
+          <figcaption><strong>5. Stage 2: Warm Golden Underwash</strong>Preserved white sun and glowing light base.</figcaption>
+        </figure>
+
+        <figure class="gallery-figure">
+          <div class="img-frame">
+            <img src="images/06-stage-3-clouds-distant-haze.jpg" alt="Stage 3: Layered Clouds &amp; Distant Haze: Cool blue-gray clouds and pale background trees.">
+            <div class="img-placeholder">
+              <span class="placeholder-badge">Plate 6</span>
+              <span class="placeholder-path">images/06-stage-3-clouds-distant-haze.jpg</span>
+              <p class="placeholder-note">Stage 3: Layered Clouds &amp; Distant Haze</p>
+            </div>
+          </div>
+          <figcaption><strong>6. Stage 3: Layered Clouds &amp; Distant Haze</strong>Cool blue-gray clouds and pale background trees.</figcaption>
+        </figure>
+
+        <figure class="gallery-figure">
+          <div class="img-frame">
+            <img src="images/07-stage-4-shadowed-clearing.jpg" alt="Stage 4: Shadowed Clearing Floor: Earthy ground washes framing the sunlit diagonal path.">
+            <div class="img-placeholder">
+              <span class="placeholder-badge">Plate 7</span>
+              <span class="placeholder-path">images/07-stage-4-shadowed-clearing.jpg</span>
+              <p class="placeholder-note">Stage 4: Shadowed Clearing Floor</p>
+            </div>
+          </div>
+          <figcaption><strong>7. Stage 4: Shadowed Clearing Floor</strong>Earthy ground washes framing the sunlit diagonal path.</figcaption>
+        </figure>
+
+        <figure class="gallery-figure">
+          <div class="img-frame">
+            <img src="images/08-stage-5-mid-value-pines.jpg" alt="Stage 5: Mid-Value Pine Silhouettes: First translucent foliage layer with sky holes.">
+            <div class="img-placeholder">
+              <span class="placeholder-badge">Plate 8</span>
+              <span class="placeholder-path">images/08-stage-5-mid-value-pines.jpg</span>
+              <p class="placeholder-note">Stage 5: Mid-Value Pine Silhouettes</p>
+            </div>
+          </div>
+          <figcaption><strong>8. Stage 5: Mid-Value Pine Silhouettes</strong>First translucent foliage layer with sky holes.</figcaption>
+        </figure>
+
+        <figure class="gallery-figure">
+          <div class="img-frame">
+            <img src="images/09-stage-6-deep-pine-darks.jpg" alt="Stage 6: Deep Pine Darks &amp; Trunks: Velvety shadow cores and dark vertical anchors.">
+            <div class="img-placeholder">
+              <span class="placeholder-badge">Plate 9</span>
+              <span class="placeholder-path">images/09-stage-6-deep-pine-darks.jpg</span>
+              <p class="placeholder-note">Stage 6: Deep Pine Darks &amp; Trunks</p>
+            </div>
+          </div>
+          <figcaption><strong>9. Stage 6: Deep Pine Darks &amp; Trunks</strong>Velvety shadow cores and dark vertical anchors.</figcaption>
+        </figure>
+
+        <figure class="gallery-figure">
+          <div class="img-frame">
+            <img src="images/10-stage-7-lifted-sunbeams.jpg" alt="Stage 7: Lifted Diagonal Sunbeams: Soft shafts of light and ground mist (ready for Stage 8 finishing touches).">
+            <div class="img-placeholder">
+              <span class="placeholder-badge">Plate 10</span>
+              <span class="placeholder-path">images/10-stage-7-lifted-sunbeams.jpg</span>
+              <p class="placeholder-note">Stage 7: Lifted Diagonal Sunbeams</p>
+            </div>
+          </div>
+          <figcaption><strong>10. Stage 7: Lifted Diagonal Sunbeams</strong>Soft shafts of light and ground mist (ready for Stage 8 finishing touches).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION 1 -->
+    <section id="section-1" class="section-card">
+      <h2><span class="section-num">Section 1</span> Artistic Analysis, Simplification &amp; Composition</h2>
+
+      <h3>What Makes This Scene Compelling</h3>
+      <p>This photograph works because of a single dramatic visual engine: <strong>backlit contrast</strong>. Two towering, dark vertical curtains of pines squeeze your eye toward a glowing V-shaped funnel in the center, where a blazing low sun breaks through a solitary pine crown and shoots diagonal shafts of golden light across deep woodland shadow. The warm-against-cool clash—molten gold at the horizon against moody slate-blue clouds above—creates instant emotional warmth and calm.</p>
+
+      <h3>Composition, Shapes &amp; Balance</h3>
+      <ul>
+        <li><strong>Focal Point:</strong> The low sun peeking through the central pine silhouette, just right of center and slightly above the vertical midpoint—a natural "Rule of Thirds" sweet spot.</li>
+        <li><strong>Major Shapes (Think in 4 Big Masses):</strong> (1) The glowing V-shaped sky and layered clouds; (2) the tall, heavy left pine curtain; (3) the stepped right treeline sloping down toward the sun; and (4) the broad, shadowed clearing floor bisected by a diagonal sunlit ribbon.</li>
+        <li><strong>Atmospheric Perspective (Depth):</strong> Distant trees near the horizon gap appear pale, soft-edged, and hazy because sunlit air sits between you and them. As trees step closer toward the left and right edges, they grow darker, warmer in color, and sharper in detail.</li>
+      </ul>
+
+      <h3>What to Retain, Simplify, Exaggerate, or Eliminate</h3>
+      <ul>
+        <li><strong>Eliminate:</strong> Crop off the blurred brown wooden railing along the bottom (~8% of the photo). Completely omit the distracting green-white lens flare orb near the stick in the lower center, and drop the scattered pale white twigs across the foreground—they pull the viewer's eye straight down and out of the painting.</li>
+        <li><strong>Simplify:</strong> Merge thousands of individual pine needles into clustered, lacy cloud-like shapes with little "sky holes" peeking through. Keep the shadowed foreground field as a quiet, gently graded earthy wash with only minimal dry-brush grass texture.</li>
+        <li><strong>Retain &amp; Slightly Exaggerate:</strong> Keep the asymmetric V-gap of the treeline, the warm russet autumn leaves tucked into the lower-left understory, and the golden rim-lit weeds at the bottom left. Gently strengthen the diagonal sunbeams and warm sunlit patch on the grass—they act as a luminous pathway guiding the eye right up to the sun.</li>
+      </ul>
+
+      <h3>Ideal Crop &amp; Proportions</h3>
+      <p>Keep a vertical <strong>3:4 portrait format</strong> (such as <strong>9" &times; 12"</strong> or <strong>11" &times; 14"</strong>). Cropping off the blurred railing at the bottom naturally restores clean, graceful proportions and moves the sunlit clearing into a stronger lower-third position.</p>
+
+      <h3>Translating Photo Detail into Watercolor Brushwork</h3>
+      <p>Never try to "draw" a photograph with a tiny brush. In painterly realism, you suggest texture through <strong>edge variety and brush shape</strong>: let a loaded round brush belly dance lightly across textured paper for pine boughs, let wet pigment bleed softly into damp paper for cloud layers, and save crisp, sharp strokes exclusively for a few foreground pine trunks and sunlit grass flicks.</p>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="section-2" class="section-card">
+      <h2><span class="section-num">Section 2</span> Five-Value Map &amp; Lighting Plan</h2>
+      <p>Value (how light or dark a color is, regardless of hue) carries 90% of the realism in a backlit landscape. Reference the <strong>Five-Value Grayscale Study</strong> as you plan these five tonal levels:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Value</th>
+              <th>Tone</th>
+              <th>Where It Appears in This Scene</th>
+              <th>Role &amp; Edge Type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="swatch-cell"><span class="swatch-dot" style="background:#FFFFFF;"></span> Value 1</span></td>
+              <td>Pure White Paper</td>
+              <td>The sun orb and its immediate tight halo</td>
+              <td><strong>Never paint over.</strong> Creates real light; keep a soft, blended outer edge.</td>
+            </tr>
+            <tr>
+              <td><span class="swatch-cell"><span class="swatch-dot" style="background:#E0DDD5;"></span> Value 2</span></td>
+              <td>Very Light / Luminous</td>
+              <td>Golden horizon sky, glowing cloud undersides, diagonal sunbeams, sunlit clearing ribbon, backlit tips of lower-left grasses</td>
+              <td>Must remain <strong>transparent and glowing</strong> (1–2 thin washes max). Soft, diffused edges.</td>
+            </tr>
+            <tr>
+              <td><span class="swatch-cell"><span class="swatch-dot" style="background:#A8A6A1;"></span> Value 3</span></td>
+              <td>Light-Mid Tone</td>
+              <td>Upper blue-gray cloud bellies, pale distant central treeline, misty atmospheric haze between trees</td>
+              <td>Builds atmospheric depth. <strong>Soft and lost edges</strong> (where shapes gently melt together).</td>
+            </tr>
+            <tr>
+              <td><span class="swatch-cell"><span class="swatch-dot" style="background:#5D5B57;"></span> Value 4</span></td>
+              <td>Medium-Dark Tone</td>
+              <td>Shadowed foreground and right clearing floor, sunlit olive outer pine foliage, warm russet understory</td>
+              <td>Anchors the ground plane and tree volume. Mix of soft interior blends and broken textured edges.</td>
+            </tr>
+            <tr>
+              <td><span class="swatch-cell"><span class="swatch-dot" style="background:#222322;"></span> Value 5</span></td>
+              <td>Deepest Shadow</td>
+              <td>Towering left pine trunks, dense lower-left understory, shadowed interior cores of right pines, darkest bottom-right foreground accents</td>
+              <td>Provides the dramatic "pop" that makes the sun glow. <strong>Crisp/hard edges</strong> selectively at key silhouettes and trunks.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="callout-title">Strongest Contrast Zone</span>
+        <p style="margin-bottom:0;">Right at the sun—where <strong>Value 1</strong> (pure white paper) touches <strong>Value 5</strong> (the dark silhouette of the lone pine crown directly in front of the sun). Keep contrast gentler everywhere else so nothing competes with the sun.</p>
+      </div>
+
+      <div class="callout callout-slate">
+        <span class="callout-title">How to Preserve Sunlight from Wash #1</span>
+        <p style="margin-bottom:0;">Watercolor has no white paint that glows like bare white paper. Protect Value 1 by leaving the sun unpainted from the very first brushstroke, and protect Value 2 by painting light-to-dark in the fewest possible transparent layers so the white paper shines right back through the yellow wash.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="section-3" class="section-card">
+      <h2><span class="section-num">Section 3</span> Materials, Limited Palette &amp; Color Mixing</h2>
+
+      <h3>Economical Beginner Materials List</h3>
+      <ul class="checklist">
+        <li class="checklist-item">
+          <input type="checkbox" id="mat-paper" data-persist="mat-paper">
+          <label for="mat-paper" class="checklist-text">
+            <strong>Paper:</strong> 9" &times; 12", 140 lb (300 gsm), 100% cotton, Cold-Press watercolor paper (e.g., Arches, Baohong, or Fabriano Artistico). <em>Why cotton?</em> It stays wet longer for smooth sunset skies and tolerates gentle sunbeam lifting without pilling or tearing.
+          </label>
+        </li>
+        <li class="checklist-item">
+          <input type="checkbox" id="mat-brushes" data-persist="mat-brushes">
+          <label for="mat-brushes" class="checklist-text">
+            <strong>Brushes (3 essentials):</strong> (1) <strong>Large Wash Brush:</strong> 1" flat wash or #12–14 soft round/mop (for wetting paper and laying big sky/ground washes); (2) <strong>Workhorse Round:</strong> #8 synthetic or sable-blend round with a fine snap point (paints 80% of the trees, clouds, and clearing); (3) <strong>Detail &amp; Lifting Brush:</strong> #3–4 firm synthetic round OR a 1/4" flat synthetic brush (firm springy bristles lift clean sunbeams and paint crisp pine trunks/grasses).
+          </label>
+        </li>
+        <li class="checklist-item">
+          <input type="checkbox" id="mat-palette" data-persist="mat-palette">
+          <label for="mat-palette" class="checklist-text">
+            <strong>5-Pigment Limited Palette (Artist-grade tubes or pans):</strong>
+            <div class="pigment-inline-list">
+              <span class="pigment-chip"><span class="swatch-dot" style="width:14px;height:14px;background:#F3B729;"></span> <strong>New Gamboge</strong> (warm transparent yellow — golden sun &amp; glows)</span>
+              <span class="pigment-chip"><span class="swatch-dot" style="width:14px;height:14px;background:#C73E67;"></span> <strong>Quinacridone Rose</strong> (cool transparent pink-red — the anti-green sky bridge)</span>
+              <span class="pigment-chip"><span class="swatch-dot" style="width:14px;height:14px;background:#2C5AA0;"></span> <strong>French Ultramarine</strong> (warm granulating blue — clouds, haze, and rich darks)</span>
+              <span class="pigment-chip"><span class="swatch-dot" style="width:14px;height:14px;background:#A6562E;"></span> <strong>Burnt Sienna</strong> (transparent earthy orange-brown — forest floor, russet leaves, neutral grays)</span>
+              <span class="pigment-chip"><span class="swatch-dot" style="width:14px;height:14px;background:#5D7B3A;"></span> <strong>Sap Green</strong> (natural warm forest green — believable pines without neon green)</span>
+            </div>
+          </label>
+        </li>
+        <li class="checklist-item">
+          <input type="checkbox" id="mat-extras" data-persist="mat-extras">
+          <label for="mat-extras" class="checklist-text">
+            <strong>Everyday Studio Extras:</strong> Rigid backing board (propped at a slight 15–20&deg; tilt), painter's tape, HB pencil, kneaded eraser, ceramic mixing plate (white dinner plate works great), two jars of water (one for dirty rinsing, one kept clean for wet washes), and clean paper towels or a cotton rag.
+          </label>
+        </li>
+      </ul>
+
+      <h3>Plain-English Paint Consistency Guide</h3>
+      <div class="consistency-grid">
+        <div class="consistency-pill">
+          <strong>Tea</strong>
+          <span>Mostly water, tinted color (lightest glowing washes).</span>
+        </div>
+        <div class="consistency-pill">
+          <strong>Coffee</strong>
+          <span>Slightly richer water mix (pale distant trees, misty clouds).</span>
+        </div>
+        <div class="consistency-pill">
+          <strong>Milk</strong>
+          <span>Translucent, noticeable pigment body (mid-value foliage, shadowed clearing).</span>
+        </div>
+        <div class="consistency-pill">
+          <strong>Cream</strong>
+          <span>Rich, velvety, spreads slowly (dark pine silhouettes, deep trunks).</span>
+        </div>
+        <div class="consistency-pill">
+          <strong>Butter</strong>
+          <span>Thick pigment straight from wet tube/pan with minimal water (tiny crisp final accents only).</span>
+        </div>
+      </div>
+
+      <h3>Color-Mixing Chart</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Scene Element</th>
+              <th>Pigment Mix &amp; Ratio</th>
+              <th>Consistency</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="swatch-cell"><span class="swatch-pill" style="background:linear-gradient(90deg,#F5C242,#EE9B68);"></span> Sun Glow &amp; Horizon</span></td>
+              <td>Pure New Gamboge &rarr; add tiny touch of Quinacridone Rose (9:1) for peach</td>
+              <td>Tea</td>
+              <td>Keep ultra-clean; rinse brush well.</td>
+            </tr>
+            <tr>
+              <td><span class="swatch-cell"><span class="swatch-pill" style="background:#E8A598;"></span> Anti-Green Sky Bridge</span></td>
+              <td>Very dilute Quinacridone Rose + touch of New Gamboge (1:1)</td>
+              <td>Tea</td>
+              <td>Sits between yellow sky and blue clouds so they never mix into green.</td>
+            </tr>
+            <tr>
+              <td><span class="swatch-cell"><span class="swatch-pill" style="background:#6E7D8C;"></span> Blue-Gray Clouds</span></td>
+              <td>French Ultramarine + Burnt Sienna (3:1) + whisper of Quinacridone Rose</td>
+              <td>Coffee to Milk</td>
+              <td>Shift slightly bluer at top, slightly warmer near sun.</td>
+            </tr>
+            <tr>
+              <td><span class="swatch-cell"><span class="swatch-pill" style="background:#9EA6A8;"></span> Distant Misty Trees</span></td>
+              <td>French Ultramarine + Sap Green + touch of Quinacridone Rose (2:1:1)</td>
+              <td>Tea to Coffee</td>
+              <td>Cool and low-contrast so trees recede into distance.</td>
+            </tr>
+            <tr>
+              <td><span class="swatch-cell"><span class="swatch-pill" style="background:#C98B3E;"></span> Warm Sunlit Ground &amp; Backlit Grass</span></td>
+              <td>New Gamboge + Burnt Sienna (2:1)</td>
+              <td>Tea to Milk</td>
+              <td>Warm earthy amber for the sunlit clearing ribbon and left weeds.</td>
+            </tr>
+            <tr>
+              <td><span class="swatch-cell"><span class="swatch-pill" style="background:#6C5B4B;"></span> Shadowed Forest Floor</span></td>
+              <td>Burnt Sienna + French Ultramarine + touch of Sap Green (3:2:1)</td>
+              <td>Milk</td>
+              <td>Vary ratio on the paper so earth feels organic, not flat brown.</td>
+            </tr>
+            <tr>
+              <td><span class="swatch-cell"><span class="swatch-pill" style="background:#6C7A36;"></span> Backlit Olive Pines</span></td>
+              <td>Sap Green + New Gamboge (3:1) + tiny Burnt Sienna</td>
+              <td>Milk</td>
+              <td>For outer sunlit pine edges and warm olive boughs.</td>
+            </tr>
+            <tr>
+              <td><span class="swatch-cell"><span class="swatch-pill" style="background:#A8542C;"></span> Russet Understory Leaves</span></td>
+              <td>Burnt Sienna + New Gamboge + touch of Quinacridone Rose (3:2:1)</td>
+              <td>Milk to Cream</td>
+              <td>Warm autumn glow tucked on the lower-left treeline.</td>
+            </tr>
+            <tr>
+              <td><span class="swatch-cell"><span class="swatch-pill" style="background:#2E312E;"></span> Deep Shadow Dark</span></td>
+              <td>French Ultramarine + Burnt Sienna + Sap Green (2:2:1)</td>
+              <td>Cream</td>
+              <td>Velvety near-black that stays luminous and never looks dead like tube black.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Three Essential Color Rules for This Painting</h3>
+      <ol>
+        <li><strong>Preventing Green or Muddy Sunset Skies:</strong> Yellow + Blue = Green. To move cleanly from golden New Gamboge at the horizon to cool French Ultramarine clouds above, <strong>always bridge them with a thin zone of transparent Quinacridone Rose (peach/pink)</strong>. Yellow melts into peach, peach melts into lavender-gray, and lavender-gray melts into blue—zero unwanted green!</li>
+        <li><strong>Mixing Luminous Darks (Skip Tube Black):</strong> Tube black sits flat and chalky on paper. Mixing <strong>French Ultramarine + Burnt Sienna + Sap Green</strong> creates a deep, rich dark where the heavy blue pigment subtly separates into the paper grain (<strong>granulation</strong>), letting light breathe inside your shadows.</li>
+        <li><strong>Accounting for the Drying Shift:</strong> Transparent watercolor dries <strong>15% to 30% lighter and softer</strong> than it looks when wet. If your dark pines look "just dark enough" while shiny wet, they will dry pale and timid—mix your Stage 6 shadow darks a full step richer (thick cream consistency) so they hold dramatic contrast once dry.</li>
+      </ol>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="section-4" class="section-card">
+      <h2><span class="section-num">Section 4</span> Three 5-Minute Scrap-Paper Warm-Ups</h2>
+      <p>Complete these on scrap strips of the same 100% cotton paper before touching your final sheet:</p>
+
+      <div class="drill-grid">
+        <article class="drill-card">
+          <h3>Drill 1: The No-Green Sunset Sky Transition</h3>
+          <p>Wet a 4" &times; 4" square with clean water until it has a uniform glossy shine. Paint pale <strong>New Gamboge (tea)</strong> at the bottom, leave a 1/2" bare white circle for a sun, brush a whisper of <strong>Quinacridone Rose (tea)</strong> just above the gold, and sweep <strong>Blue-Gray Cloud mix (coffee)</strong> horizontally across the top. Tilt the board gently to let colors mingle.</p>
+          <div class="drill-success"><strong>Success looks like:</strong> Soft, feathery cloud edges transitioning smoothly from gold &rarr; peach &rarr; lavender-gray &rarr; blue with <strong>zero green band</strong> and no hard outlines.</div>
+        </article>
+
+        <article class="drill-card">
+          <h3>Drill 2: Suggesting Pine Silhouettes Without Painting Needles</h3>
+          <p>On dry scrap paper, load your #8 round brush with <strong>Milk-to-Cream Olive/Dark Pine mix</strong>. Hold the brush slightly sideways and dab irregular, horizontal clusters stepping downward from a narrow top point, deliberately leaving tiny jagged gaps of bare paper (<strong>sky holes</strong>) inside the silhouette. Touch clean damp water to one outer edge while wet to soften a backlit halo.</p>
+          <div class="drill-success"><strong>Success looks like:</strong> A lacy, airy silhouette that unmistakably reads as a pine tree using 10–15 gestural brush dabs rather than tiny painted needles.</div>
+        </article>
+
+        <article class="drill-card">
+          <h3>Drill 3: Lifting Soft Diagonal Sunbeams</h3>
+          <p>Paint a 3" &times; 4" swatch of <strong>Deep Shadow Dark (milk-cream)</strong> and let it dry <strong>100% bone dry</strong>. Dampen your clean 1/4" flat synthetic brush (or #4 synthetic round), blot excess water on a paper towel so it is damp—not dripping—and gently stroke a single diagonal line straight across the dark patch 2–3 times, immediately pressing a clean folded tissue onto the stroke to lift the loosened pigment. Rinse, blot, and repeat once for a softer second pass.</p>
+          <div class="drill-success"><strong>Success looks like:</strong> A straight, softly feathered shaft of lighter value where the dark background still whispers faintly through—never scrubbed raw or chalky white.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="section-5" class="section-card">
+      <h2><span class="section-num">Section 5</span> Preliminary Pencil Drawing &amp; Highlight Strategy</h2>
+
+      <h3>Minimal Pencil Sketch Plan</h3>
+      <p>Use a light <strong>HB pencil</strong> with barely-there pressure—graphite trapped under watercolor cannot be erased, and heavy outlines kill atmospheric softness.</p>
+
+      <h3>What to Draw (Position by % from Top-Left Corner)</h3>
+      <ul>
+        <li><strong>Horizon gap line:</strong> Faint horizontal tick at <strong>47% down from top</strong>, spanning <strong>35%–52% across</strong>.</li>
+        <li><strong>Low sun orb:</strong> Small light circle centered at <strong>55% across from left, 38% down from top</strong>.</li>
+        <li><strong>Left pine mass:</strong> Loose, jagged outer edge sweeping from <strong>14% across at top</strong> down to <strong>38% across at 50% height</strong>, plus two faint vertical trunk lines near <strong>3% and 15% across</strong>.</li>
+        <li><strong>Right pine mass &amp; central hill:</strong> Stepped silhouette rising from the central pine crown around the sun (<strong>55% across, 38% down</strong>) up to <strong>95% across at 20% height</strong>, sloping down smoothly beneath the sun toward the left clearing.</li>
+        <li><strong>Sunbeam guide lines:</strong> Two <em>whisper-faint</em> straight diagonal lines radiating from the sun (<strong>55% X, 38% Y</strong>) down toward the sunlit clearing (<strong>15%–42% X, 65%–80% Y</strong>).</li>
+        <li><strong>Clearing &amp; left grass contour:</strong> Gentle curved horizon base of the field around <strong>60% down</strong>, plus a loose boundary for the lower-left backlit grass clumps (<strong>0%–22% X, 60%–95% Y</strong>).</li>
+      </ul>
+
+      <p><strong>What to Leave Undrawn:</strong> Individual clouds, individual pine needles, foreground twigs, and shadow details. Let your brush invent those naturally.</p>
+
+      <div class="callout">
+        <span class="callout-title">Masking Fluid vs. Painting Around vs. Lifting</span>
+        <ul style="margin-bottom:0;">
+          <li><strong>Skip Masking Fluid.</strong> Liquid frisket/masking fluid leaves razor-sharp, plastic-looking sticker edges. In a misty, backlit sunset, hard cutout edges around the sun or pine branches look artificial and ruin the glowing atmosphere.</li>
+          <li><strong>Use Painting Around + Lifting Instead:</strong> Simply <strong>paint around</strong> the small white sun circle in Stage 2 (its wet surrounding halo will naturally soften the rim!), and use <strong>gentle damp-brush lifting</strong> in Stage 7 for the diagonal sunbeams—lifting automatically creates the soft, translucent, light-through-mist edges that make sunbeams believable.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 6: 8 STAGES -->
+    <section id="stages" class="section-card">
+      <h2><span class="section-num">Section 6</span> Step-by-Step Painting Instructions (8 Stages, Light to Dark)</h2>
+
+      <div class="callout callout-slate">
+        <span class="callout-title">Moisture Lexicon (Check by tilting your paper toward a lamp)</span>
+        <div class="moisture-grid">
+          <div class="moisture-item"><strong>Glossy Wet:</strong> Mirror-like shine; pigment spreads rapidly and feathers softly (<strong>wet-on-wet</strong>).</div>
+          <div class="moisture-item"><strong>Satin Sheen:</strong> Cool, damp velvet glow without standing puddles; pigment moves slowly with soft controlled edges—ideal for layered clouds.</div>
+          <div class="moisture-item"><strong>Damp / Losing Sheen:</strong> Danger zone! Adding watery paint now causes cauliflower-like watermarks (<strong>blooms/backruns</strong>). Hands off until completely dry.</div>
+          <div class="moisture-item"><strong>Bone Dry:</strong> Room temperature to the back of your hand, completely matte. Safe for crisp layers (<strong>wet-on-dry</strong>) and transparent overlays (<strong>glazing</strong>).</div>
+        </div>
+      </div>
+
+      <!-- STAGE 1 -->
+      <article class="stage-card" data-stage-card="stage-1">
+        <div class="stage-header">
+          <h3>Stage 1: Minimal Pencil Sketch &amp; Board Setup</h3>
+          <label class="stage-done-label">
+            <input type="checkbox" data-persist="stage-1" data-stage-toggle="stage-1"> Stage Complete
+          </label>
+        </div>
+        <div class="stage-layout">
+          <figure class="stage-thumb">
+            <div class="img-frame">
+              <img src="images/02-pencil-drawing.jpg" alt="Stage 1: Minimal Pencil Drawing">
+              <div class="img-placeholder">
+                <span class="placeholder-badge">Stage 1</span>
+                <span class="placeholder-path">images/02-pencil-drawing.jpg</span>
+              </div>
+            </div>
+            <figcaption>Reference: Minimal Pencil Drawing</figcaption>
+          </figure>
+          <div>
+            <div class="spec-badges">
+              <span class="spec-badge"><strong>Tools:</strong> HB pencil, kneaded eraser, painter's tape</span>
+              <span class="spec-badge"><strong>Paper State:</strong> Dry</span>
+            </div>
+            <p><strong>Objective:</strong> Map proportions cleanly while keeping the paper surface pristine.</p>
+            <p><strong>Tools:</strong> HB pencil, kneaded eraser, painter's tape on all four edges (creates a clean border and prevents paper buckling).</p>
+            <div class="callout-warning"><strong>Pre-Step Warning:</strong> Never press hard with your pencil or scrub heavily with a hard rubber eraser—scuffed cotton paper absorbs pigment unevenly and creates dark blotches in your sky wash.</div>
+            <p><strong>Action:</strong> Lightly sketch the minimal landmarks from Section 5. Roll a kneaded eraser gently over the sun circle and sky lines so they are barely visible.</p>
+            <div class="checkpoint-box"><strong>Checkpoint:</strong> Only light, spare contour lines exist; no shading or clutter.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STAGE 2 -->
+      <article class="stage-card" data-stage-card="stage-2">
+        <div class="stage-header">
+          <h3>Stage 2: First Wash — Luminous Warm Golden Underwash</h3>
+          <label class="stage-done-label">
+            <input type="checkbox" data-persist="stage-2" data-stage-toggle="stage-2"> Stage Complete
+          </label>
+        </div>
+        <div class="stage-layout">
+          <figure class="stage-thumb">
+            <div class="img-frame">
+              <img src="images/05-stage-2-warm-underwash.jpg" alt="Stage 2: Warm Golden Underwash">
+              <div class="img-placeholder">
+                <span class="placeholder-badge">Stage 2</span>
+                <span class="placeholder-path">images/05-stage-2-warm-underwash.jpg</span>
+              </div>
+            </div>
+            <figcaption>Reference: Warm Golden Underwash</figcaption>
+          </figure>
+          <div>
+            <div class="spec-badges">
+              <span class="spec-badge"><strong>Brush:</strong> 1" flat wash or #12 mop</span>
+              <span class="spec-badge"><strong>Consistency:</strong> Tea</span>
+              <span class="spec-badge"><strong>Paper:</strong> Glossy wet (wet-on-wet)</span>
+            </div>
+            <p><strong>Objective:</strong> Establish the glowing light source across the entire painting in one fresh, unified wash.</p>
+            <p><strong>Areas:</strong> Entire sky (leaving the sun pure white) AND the sunlit clearing path + lower-left grasses.</p>
+            <p><strong>Mix:</strong> Pure New Gamboge (tea); Sun Glow Peach (New Gamboge 9 : Quinacridone Rose 1, tea); touch of Warm Sunlit Earth (New Gamboge 2 : Burnt Sienna 1, tea) for the ground; whisper of French Ultramarine (tea) for the very top sky edge.</p>
+            <p><strong>Paper Moisture &amp; Technique:</strong> Glossy wet (wet the entire sky and upper clearing cleanly with plain water first, painting <em>around</em> the dry white sun circle so paint cannot flood into it) — wet-on-wet.</p>
+            <p><strong>Brush Loading &amp; Strokes:</strong> Load generously; sweep smooth horizontal strokes across the sky: pale gold ringing the dry white sun &rarr; delicate peach-pink band above it (your anti-green bridge!) &rarr; faintest whisper of cool blue at the very top 10%. Carry warm golden-amber diagonally down the sunlit clearing path and over the lower-left grass zone.</p>
+            <p><strong>Preserve:</strong> Keep the central sun orb (about the size of a fingertip) <strong>100% unpainted white paper</strong>.</p>
+            <div class="callout-warning"><strong>Pre-Step Warning:</strong> Do NOT drop blue anywhere near wet yellow! Make sure the rose-peach bridge separates them, and do not over-brush back and forth—let gravity and water blend the glow.</div>
+            <div class="drying-banner"><strong>Timing &amp; Dry Cue:</strong> Work smoothly in 3–4 minutes while glossy wet. Let the sheen settle to <strong>satin sheen</strong> (about 2–3 minutes) if moving immediately into Stage 3's softest clouds, OR let dry <strong>100% bone dry</strong> (15–20 min) if you prefer calmer, slower beginner control (you can lightly re-wet just the upper sky in Stage 3).</div>
+            <p><strong>Common Mistake &amp; Fix:</strong> If yellow creeps into the white sun, immediately twist a clean dry corner of paper towel into a point and dab it straight off while glossy wet.</p>
+            <div class="checkpoint-box"><strong>Checkpoint:</strong> A bright, airy sheet glowing with pale gold, soft peach, and a crisp pure-white sun; faint pencil outlines of the pines remain clearly visible underneath.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STAGE 3 -->
+      <article class="stage-card" data-stage-card="stage-3">
+        <div class="stage-header">
+          <h3>Stage 3: Layered Blue-Gray Clouds &amp; Pale Distant Haze</h3>
+          <label class="stage-done-label">
+            <input type="checkbox" data-persist="stage-3" data-stage-toggle="stage-3"> Stage Complete
+          </label>
+        </div>
+        <div class="stage-layout">
+          <figure class="stage-thumb">
+            <div class="img-frame">
+              <img src="images/06-stage-3-clouds-distant-haze.jpg" alt="Stage 3: Layered Clouds &amp; Distant Haze">
+              <div class="img-placeholder">
+                <span class="placeholder-badge">Stage 3</span>
+                <span class="placeholder-path">images/06-stage-3-clouds-distant-haze.jpg</span>
+              </div>
+            </div>
+            <figcaption>Reference: Clouds &amp; Distant Haze</figcaption>
+          </figure>
+          <div>
+            <div class="spec-badges">
+              <span class="spec-badge"><strong>Brush:</strong> #8 round brush</span>
+              <span class="spec-badge"><strong>Consistency:</strong> Coffee-to-milk / Tea-to-coffee</span>
+              <span class="spec-badge"><strong>Paper:</strong> Satin sheen (wet-on-wet)</span>
+            </div>
+            <p><strong>Objective:</strong> Build dramatic, softly illuminated evening clouds and push the central horizon far into the background.</p>
+            <p><strong>Areas:</strong> Upper 45% sky clouds + the tiny strip of distant background trees in the horizon gap behind the sunbeams.</p>
+            <p><strong>Mix:</strong> Blue-Gray Clouds (French Ultramarine 3 : Burnt Sienna 1 + touch of Quinacridone Rose, coffee-to-milk); Distant Mist (Ultramarine 2 : Sap Green 1 : Quinacridone Rose 1, tea-to-coffee).</p>
+            <p><strong>Paper Moisture &amp; Technique:</strong> Satin sheen on upper sky (re-wet gently with clean water if you dried Stage 2 completely, waiting until glossy shine softens to satin) — wet-on-wet for soft clouds; damp-to-dry for distant treeline.</p>
+            <p><strong>Brush Loading &amp; Strokes:</strong> Tap excess water off your brush on a paper towel (your brush must be <em>less wet</em> than the paper so it won't cause blooms!). Sweep loose, slightly undulating horizontal cloud bands across the top sky, pressing slightly harder on the thicker upper bellies and skipping narrow glowing strips so the golden underwash peeks through as lit cloud undersides. Near the horizon gap behind the sun, lay one pale, soft stroke of Distant Mist for the farthest trees.</p>
+            <p><strong>Preserve:</strong> Leave generous glowing golden-peach horizontal openings between cloud bands and protect the pure white sun halo.</p>
+            <div class="callout-warning"><strong>Pre-Step Warning:</strong> Resist the urge to "fix" a cloud once the paper loses its sheen! Touching drying sky washes creates harsh blooms.</div>
+            <div class="drying-banner"><strong>Drying Cue:</strong> Let the painting dry <strong>100% bone dry</strong> (back of hand feels warm/room-temp, zero cool spots—15–20 min or gentle hair dryer on low).</div>
+            <div class="checkpoint-box"><strong>Checkpoint:</strong> The entire sky looks finished, atmospheric, and moody, with cool slate-lavender clouds floating cleanly above warm golden light and a faint hazy treeline at center.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STAGE 4 -->
+      <article class="stage-card" data-stage-card="stage-4">
+        <div class="stage-header">
+          <h3>Stage 4: Shadowed Forest Floor &amp; Midground Clearing</h3>
+          <label class="stage-done-label">
+            <input type="checkbox" data-persist="stage-4" data-stage-toggle="stage-4"> Stage Complete
+          </label>
+        </div>
+        <div class="stage-layout">
+          <figure class="stage-thumb">
+            <div class="img-frame">
+              <img src="images/07-stage-4-shadowed-clearing.jpg" alt="Stage 4: Shadowed Clearing Floor">
+              <div class="img-placeholder">
+                <span class="placeholder-badge">Stage 4</span>
+                <span class="placeholder-path">images/07-stage-4-shadowed-clearing.jpg</span>
+              </div>
+            </div>
+            <figcaption>Reference: Shadowed Clearing Floor</figcaption>
+          </figure>
+          <div>
+            <div class="spec-badges">
+              <span class="spec-badge"><strong>Brush:</strong> 1" flat wash + #8 round</span>
+              <span class="spec-badge"><strong>Consistency:</strong> Milk</span>
+              <span class="spec-badge"><strong>Paper:</strong> Bone dry (wet-on-dry + charging)</span>
+            </div>
+            <p><strong>Objective:</strong> Ground the composition with an earthy, quiet shadowed field that makes the sunlit diagonal clearing glow.</p>
+            <p><strong>Areas:</strong> The lower clearing floor (right side, lower foreground, and subtle base around the left grasses).</p>
+            <p><strong>Mix:</strong> Warm Sunlit Earth (New Gamboge 2 : Burnt Sienna 1, milk) shifting seamlessly into Shadowed Forest Floor (Burnt Sienna 3 : French Ultramarine 2 : Sap Green 1, milk).</p>
+            <p><strong>Paper Moisture &amp; Technique:</strong> Bone dry to start — wet-on-dry with wet-into-wet color charging (dropping richer cool pigment into the wet brown wash as you move toward the bottom and right).</p>
+            <p><strong>Brush Loading &amp; Strokes:</strong> Paint broad, slightly broken horizontal sweeps across the right field and bottom foreground. As you approach the sunlit diagonal ribbon in the left-center clearing, switch to a clean, damp #8 round brush to softly feather the boundary so sunlight melts naturally into shadow rather than looking like a painted stripe. Drop subtle touches of warm russet and olive into the lower-left grass clump base while damp, leaving bright golden tips untouched.</p>
+            <p><strong>Preserve:</strong> Keep the diagonal sunlit path (left-center clearing) glowing warm golden Value 2, and preserve bright golden flicks on the lower-left weeds.</p>
+            <div class="drying-banner"><strong>Drying Cue:</strong> Let dry <strong>100% bone dry</strong> before starting the pines so tree pigment won't bleed uncontrollably into the ground.</div>
+            <div class="checkpoint-box"><strong>Checkpoint:</strong> A rich, quiet earthy forest floor with a glowing warm golden clearing path and golden backlit left grasses; pine tree areas still wait unpainted.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STAGE 5 -->
+      <article class="stage-card" data-stage-card="stage-5">
+        <div class="stage-header">
+          <h3>Stage 5: Mid-Value Pine Silhouettes &amp; Soft Backlit Edges</h3>
+          <label class="stage-done-label">
+            <input type="checkbox" data-persist="stage-5" data-stage-toggle="stage-5"> Stage Complete
+          </label>
+        </div>
+        <div class="stage-layout">
+          <figure class="stage-thumb">
+            <div class="img-frame">
+              <img src="images/08-stage-5-mid-value-pines.jpg" alt="Stage 5: Mid-Value Pine Silhouettes">
+              <div class="img-placeholder">
+                <span class="placeholder-badge">Stage 5</span>
+                <span class="placeholder-path">images/08-stage-5-mid-value-pines.jpg</span>
+              </div>
+            </div>
+            <figcaption>Reference: Mid-Value Pine Silhouettes</figcaption>
+          </figure>
+          <div>
+            <div class="spec-badges">
+              <span class="spec-badge"><strong>Brush:</strong> #8 round (belly + tip)</span>
+              <span class="spec-badge"><strong>Consistency:</strong> Milk</span>
+              <span class="spec-badge"><strong>Paper:</strong> Bone dry (wet-on-dry + softening)</span>
+            </div>
+            <p><strong>Objective:</strong> Establish the organic pine tree masses, airy sky holes, warm russet understory, and soft backlit rims where foliage meets the sky.</p>
+            <p><strong>Areas:</strong> Entire left pine curtain, stepped right pine treeline, and the delicate central pine crown framing the sun.</p>
+            <p><strong>Mix:</strong> Backlit Olive Pines (Sap Green 3 : New Gamboge 1 + touch of Burnt Sienna, milk); Russet Understory (Burnt Sienna 3 : New Gamboge 2 : Quinacridone Rose 1, milk); cooler sage-olive (Sap Green 2 : French Ultramarine 1, milk) for the shaded central pine hill beneath the sun.</p>
+            <p><strong>Paper Moisture &amp; Technique:</strong> Bone dry — wet-on-dry gestural dabbing, combined with softening edges using a clean damp brush.</p>
+            <p><strong>Brush Loading &amp; Strokes:</strong> Start at the outer lacy tips of the left and right pines. Hold your #8 round at a low angle and make irregular, slightly horizontal bouncing dabs to suggest layered pine boughs—deliberately skipping tiny jagged gaps (sky holes) so golden sky sparkles through. While the outer pine edges nearest the glowing sun are still wet, touch them gently with a clean damp brush (or a whisper of warm New Gamboge) so those backlit rims look gently eaten by bright light. Drop warm Russet Understory wet-into-wet into the lower-left mid-foliage so the autumn leaves blend organically into the pine mass. Paint the shaded pine hill directly under the sun in a smooth, mid-value muted olive-gray wash.</p>
+            <p><strong>Preserve:</strong> Do NOT cover the pure white sun orb! Paint only tiny delicate lacy pine twigs encroaching slightly around its edges.</p>
+            <div class="callout-warning"><strong>Pre-Step Warning:</strong> Avoid painting solid triangle "Christmas trees" with smooth, heavy outlines. Irregular widths, broken clusters, and sparkling sky holes are what make them read as real pines.</div>
+            <div class="drying-banner"><strong>Drying Cue:</strong> Let dry <strong>100% bone dry</strong> before deepening shadows in Stage 6.</div>
+            <div class="checkpoint-box"><strong>Checkpoint:</strong> Both pine walls and the central slope are established in luminous middle values with warm autumn touches on the left and glowing sky holes, looking soft and backlit rather than flat or heavy.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STAGE 6 -->
+      <article class="stage-card" data-stage-card="stage-6">
+        <div class="stage-header">
+          <h3>Stage 6: Deep Pine Silhouettes, Trunks &amp; Core Shadows</h3>
+          <label class="stage-done-label">
+            <input type="checkbox" data-persist="stage-6" data-stage-toggle="stage-6"> Stage Complete
+          </label>
+        </div>
+        <div class="stage-layout">
+          <figure class="stage-thumb">
+            <div class="img-frame">
+              <img src="images/09-stage-6-deep-pine-darks.jpg" alt="Stage 6: Deep Pine Darks &amp; Trunks">
+              <div class="img-placeholder">
+                <span class="placeholder-badge">Stage 6</span>
+                <span class="placeholder-path">images/09-stage-6-deep-pine-darks.jpg</span>
+              </div>
+            </div>
+            <figcaption>Reference: Deep Pine Darks &amp; Trunks</figcaption>
+          </figure>
+          <div>
+            <div class="spec-badges">
+              <span class="spec-badge"><strong>Brush:</strong> #8 round + #3–4 fine synthetic round</span>
+              <span class="spec-badge"><strong>Consistency:</strong> Cream</span>
+              <span class="spec-badge"><strong>Paper:</strong> Bone dry (wet-on-dry glazing/layering)</span>
+            </div>
+            <p><strong>Objective:</strong> Build dramatic dark-to-light contrast and 3D forest depth—creating the rich dark backdrop needed so the sunbeams will pop in Stage 7.</p>
+            <p><strong>Areas:</strong> Interior shadowed cores of the left and right pine masses, dark vertical pine trunks and lower boughs, dense lower-left understory, and the deeper shaded slope of trees directly below the sun.</p>
+            <p><strong>Mix:</strong> Deep Shadow Dark (French Ultramarine 2 : Burnt Sienna 2 : Sap Green 1, cream consistency). Vary slightly: cooler (more Ultramarine) in deep right-side tree bases, warmer (more Burnt Sienna) in left understory.</p>
+            <p><strong>Paper Moisture &amp; Technique:</strong> Bone dry — wet-on-dry glazing and layering.</p>
+            <p><strong>Brush Loading &amp; Strokes:</strong> Load rich, creamy pigment (not soupy water!) and paint inside the pine masses, leaving ~25–30% of your Stage 5 sunlit olive/russet edges showing along the sky-facing rims. Pull strong, dark vertical strokes for the towering left pine trunks and a few slender right-side trunks—varying thickness and breaking the line occasionally where foliage overlaps the trunk. Deepen the rounded pine hill directly under the sun so it reads as a rich, velvety dark Value 4–5 shadow.</p>
+            <p><strong>Preserve:</strong> Keep your sky holes open and keep the outer sunlit edges of branches lighter and warmer so the trees stay backlit.</p>
+            <div class="callout-warning"><strong>Pre-Step Warning:</strong> Don't bury all your Stage 5 olive greens and warm russet leaves! If you paint solidly edge-to-edge, the trees turn into flat cardboard cutouts.</div>
+            <div class="drying-banner"><strong>Drying Cue:</strong> <strong>CRITICAL</strong> — Let dry <strong>100% bone dry</strong> (wait at least 20 minutes or dry thoroughly with a hair dryer and let cool). Attempting to lift sunbeams while damp will create messy muddy blooms.</div>
+            <div class="checkpoint-box"><strong>Checkpoint:</strong> Strong, dramatic woodland silhouettes frame the glowing sun, with a continuously shaded, velvety dark pine slope directly below the sun—ready for lifting light.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STAGE 7 -->
+      <article class="stage-card" data-stage-card="stage-7">
+        <div class="stage-header">
+          <h3>Stage 7: Lifting Diagonal Sunbeams &amp; Atmospheric Mist</h3>
+          <label class="stage-done-label">
+            <input type="checkbox" data-persist="stage-7" data-stage-toggle="stage-7"> Stage Complete
+          </label>
+        </div>
+        <div class="stage-layout">
+          <figure class="stage-thumb">
+            <div class="img-frame">
+              <img src="images/10-stage-7-lifted-sunbeams.jpg" alt="Stage 7: Lifted Diagonal Sunbeams">
+              <div class="img-placeholder">
+                <span class="placeholder-badge">Stage 7</span>
+                <span class="placeholder-path">images/10-stage-7-lifted-sunbeams.jpg</span>
+              </div>
+            </div>
+            <figcaption>Reference: Lifted Diagonal Sunbeams</figcaption>
+          </figure>
+          <div>
+            <div class="spec-badges">
+              <span class="spec-badge"><strong>Brush:</strong> 1/4" flat synthetic (or #4 firm round) + #8 round</span>
+              <span class="spec-badge"><strong>Consistency:</strong> Clean water &rarr; weak tea glaze</span>
+              <span class="spec-badge"><strong>Paper:</strong> Bone dry (controlled damp lifting)</span>
+            </div>
+            <p><strong>Objective:</strong> Create the signature translucent shafts of golden light streaming diagonally from the sun down into the left clearing, plus soft mist hovering at the right tree base.</p>
+            <p><strong>Areas:</strong> Diagonal shafts cutting from the sun across the dark central pine slope down to the sunlit left-center clearing, a fainter secondary shaft angling slightly down-right, and a soft horizontal mist band along the base of the right pines.</p>
+            <p><strong>Mix:</strong> Clean water first (for lifting); then ultra-dilute New Gamboge (weak tea) once dry.</p>
+            <p><strong>Paper Moisture &amp; Technique:</strong> Bone dry — controlled damp lifting, followed by an optional dry warm glaze.</p>
+            <p><strong>Brush Loading &amp; Strokes:</strong></p>
+            <ol>
+              <li>Line up a clean ruler or folded card lightly <em>above</em> the paper (don't smudge) if you want a visual angle guide pointing from the sun down toward the sunlit left clearing.</li>
+              <li>Dip your synthetic lifting brush in clean water and <strong>blot it well on a paper towel</strong> so it is damp, never dripping.</li>
+              <li>Stroke smoothly in one straight diagonal pull from just below the sun down toward the clearing, lifting off gently as you reach the sunlit grass. Immediately press a clean, dry folded tissue straight down over the stroke (no rubbing!) to pick up loosened pigment.</li>
+              <li>Rinse brush, blot damp again, and repeat 2–3 gentle passes for the main central beam, plus 1–2 lighter passes for thinner parallel companion rays and the gentle right-side mist band.</li>
+              <li>Let dry 5 minutes. If the lifted rays look slightly cool or pale gray, sweep one feather-light, whisper-thin tea glaze of New Gamboge straight along the lifted rays so they glow with golden warmth.</li>
+            </ol>
+            <div class="callout-warning"><strong>Pre-Step Warning:</strong> Never scrub aggressively with a stiff brush—scrubbing roughs up paper fibers and leaves fuzzy chalky streaks. Gentle damp stroke &rarr; press with tissue &rarr; rinse &rarr; repeat.</div>
+            <div class="drying-banner"><strong>Drying Cue:</strong> Let dry <strong>100% bone dry</strong> (5–10 min).</div>
+            <div class="checkpoint-box"><strong>Checkpoint:</strong> Translucent, softly feathered shafts of golden light slice convincingly across the shadowed trees while the dark pines remain subtly visible behind the light.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STAGE 8 -->
+      <article class="stage-card" data-stage-card="stage-8">
+        <div class="stage-header">
+          <h3>Stage 8: Final Crisp Details, Foreground Anchors &amp; Backlit Grasses</h3>
+          <label class="stage-done-label">
+            <input type="checkbox" data-persist="stage-8" data-stage-toggle="stage-8"> Stage Complete
+          </label>
+        </div>
+        <div class="stage-layout">
+          <figure class="stage-thumb">
+            <div class="img-frame">
+              <img src="images/01-finished-watercolor-painting.jpg" alt="Stage 8: Finished Painting">
+              <div class="img-placeholder">
+                <span class="placeholder-badge">Stage 8</span>
+                <span class="placeholder-path">images/01-finished-watercolor-painting.jpg</span>
+              </div>
+            </div>
+            <figcaption>Reference: Finished Painting</figcaption>
+          </figure>
+          <div>
+            <div class="spec-badges">
+              <span class="spec-badge"><strong>Brush:</strong> #3–4 fine round (tip + dry brush)</span>
+              <span class="spec-badge"><strong>Consistency:</strong> Cream-to-butter</span>
+              <span class="spec-badge"><strong>Paper:</strong> Bone dry (wet-on-dry + dry brush)</span>
+            </div>
+            <p><strong>Objective:</strong> Add crisp focal clarity, anchor the bottom edge cleanly, and refine edges without overworking.</p>
+            <p><strong>Areas:</strong> Deepest bottom-right foreground shadow anchors, subtle dry-brush earth texture, crisp dark negative spaces behind the backlit lower-left golden grasses, and a few ultra-fine pine twig/branch accents around the sun and upper left.</p>
+            <p><strong>Mix:</strong> Deep Shadow Dark (Ultramarine + Burnt Sienna + Sap Green, cream-to-butter) and Warm Sunlit Earth (Burnt Sienna + New Gamboge, cream).</p>
+            <p><strong>Paper Moisture &amp; Technique:</strong> Bone dry — wet-on-dry detail + dry brush (wiping excess liquid off your brush and skimming the side of the bristles lightly across the textured bumps of the cold-press paper for organic grass/earth sparkle).</p>
+            <p><strong>Brush Loading &amp; Strokes:</strong> Paint tiny dark shadow wedges <em>between</em> the lower-left golden weed stalks (negative painting) so the sunlit golden tips suddenly leap forward. Drag 3–5 subtle dry-brush strokes of cool-warm dark earth across the lower right foreground to give quiet texture and weight without clutter. Add 4–6 delicate, crooked twig accents framing the sun orb and left tree trunks—then <strong>STOP</strong>.</p>
+            <div class="checkpoint-box"><strong>Checkpoint:</strong> Compare to the Finished Painting. Your eye moves effortlessly from the quiet shadowed foreground, up the glowing golden clearing and lifted sunbeams, straight to the radiant sun framed by crisp-yet-soft pines.</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section id="section-7" class="section-card">
+      <h2><span class="section-num">Section 7</span> Scene-Specific Technique Quick Reference (The Hard Parts)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Challenging Effect</th>
+              <th>Most Reliable Beginner Method</th>
+              <th>Why It Works</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Luminous Golden Sunset</strong></td>
+              <td>Single clean wet-on-wet tea wash of New Gamboge &rarr; Quinacridone Rose bridge on white cotton paper.</td>
+              <td>Transparent yellow over untouched white paper reflects maximum light; one pass avoids dullness.</td>
+            </tr>
+            <tr>
+              <td><strong>Layered Blue-Gray Clouds</strong></td>
+              <td>Sweep slightly drier coffee-milk slate wash onto a <em>satin-sheen</em> sky, leaving glowing peach gaps underneath.</td>
+              <td>Satin paper lets edges soften automatically without blowing out into uncontrolled blooms.</td>
+            </tr>
+            <tr>
+              <td><strong>Brilliant Light Around Sun</strong></td>
+              <td>Paint <em>around</em> a dry fingertip-sized white circle in Stage 2 and let the adjacent wet gold kiss its rim.</td>
+              <td>Bare cotton paper is brighter than any white paint; a softly feathered rim mimics optical sun glare.</td>
+            </tr>
+            <tr>
+              <td><strong>Diagonal Sunbeams</strong></td>
+              <td>Paint the dark pine slope continuously first (Stage 6), dry fully, then <strong>lift</strong> straight diagonal strokes with a damp flat synthetic brush + tissue blot, finishing with a weak New Gamboge glaze (Stage 7).</td>
+              <td>Trying to paint <em>around</em> sunbeams creates stiff, streaky lines; lifting reveals soft atmospheric light while keeping the tree forms visible behind the beam.</td>
+            </tr>
+            <tr>
+              <td><strong>Warm Atmospheric Haze</strong></td>
+              <td>Keep distant trees low-contrast (Value 3 tea-coffee mix) and lightly mist/lift the base of the right pines.</td>
+              <td>Lower contrast and softer edges trick the brain into perceiving sunlit air and distance.</td>
+            </tr>
+            <tr>
+              <td><strong>Overlapping Near vs. Far Pines</strong></td>
+              <td>Paint in strict back-to-front value steps: cool/pale distant mist &rarr; mid olive body &rarr; rich creamy dark foreground trunks.</td>
+              <td>Clear value separation automatically stacks the trees in 3D space without fussy outlines.</td>
+            </tr>
+            <tr>
+              <td><strong>Delicate Backlit Branch Edges</strong></td>
+              <td>Touch outer wet pine edges with a clean damp brush (or warm gold), and leave jagged sky holes throughout.</td>
+              <td>Strong backlighting visually dissolves crisp dark edges into warm light halos.</td>
+            </tr>
+            <tr>
+              <td><strong>Sunlit Forest Floor Patches</strong></td>
+              <td>Lay warm golden amber across the entire ground first (Stage 2), then paint the shadowed earth <em>around</em> the diagonal light patch and soften the border (Stage 4).</td>
+              <td>The shadowed soil sits cleanly over the same warm underwash, keeping light and shadow color-harmonized.</td>
+            </tr>
+            <tr>
+              <td><strong>Quiet Textured Foreground</strong></td>
+              <td>Omit the blurred rail, lens flare, and scattered sticks; use one graded cool-warm wash plus minimal dry-brush accents at the bottom corners.</td>
+              <td>A calm, darker foreground acts as a visual doorway that pushes attention straight up to the sun.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 8 -->
+    <section id="section-8" class="section-card">
+      <h2><span class="section-num">Section 8</span> Troubleshooting, Rescue Plan &amp; Knowing When to Stop</h2>
+
+      <h3>Recognizing &amp; Rescuing Common Backlit Sunset Mistakes</h3>
+      <div class="rescue-grid">
+        <div class="rescue-card">
+          <h4>Muddy Colors</h4>
+          <p>Chalky brown/gray sky or lifeless greens—caused by mixing too many pigments, letting yellow and blue collide wet in the sky, or scrubbing over damp layers. <strong>Fix:</strong> Stop immediately, let dry completely, and revive freshness with one crisp dark foreground accent—never scrub more paint into mud.</p>
+        </div>
+        <div class="rescue-card">
+          <h4>Unwanted Blooms / Backruns</h4>
+          <p>Cauliflower watermarks in clouds—caused by touching a half-dry wash with a wetter brush. <strong>Fix:</strong> Leave it alone until bone dry! Trying to fix a wet bloom makes it twice as big. Once dry, either embrace it as a natural cloud puff or lightly glaze a slightly darker cloud band cleanly over it.</p>
+        </div>
+        <div class="rescue-card">
+          <h4>Excessively Hard Edges</h4>
+          <p>Sticker-like sun, stiff sunbeams, or harsh ground shadow. <strong>Fix:</strong> Once dry, run a clean, barely damp synthetic brush gently back and forth <em>right along</em> the hard line and blot with tissue to blur it into a soft atmospheric transition.</p>
+        </div>
+        <div class="rescue-card">
+          <h4>Flat or Lifeless Shadows</h4>
+          <p>Dull cardboard trees—usually means your darks are too pale or uniform in value/color. <strong>Fix:</strong> Drop richer, cooler <strong>cream-consistency Ultramarine + Burnt Sienna</strong> into the deepest shadow cores (left trunks, lower-left understory, bottom-right ground) while leaving outer rims warmer and lighter.</p>
+        </div>
+        <div class="rescue-card">
+          <h4>Lost Highlights</h4>
+          <p>Accidentally painted over the sun or left golden weeds. <strong>Fix:</strong> Use a clean, damp small synthetic round brush to gently lift a pinpoint spot back to pale cream-white and blot with tissue. As a last-resort tiny rescue for the sun core only, a pinpoint touch of opaque white gouache can restore the sparkle.</p>
+        </div>
+        <div class="rescue-card">
+          <h4>Unconvincing Sunlight</h4>
+          <p>Painting looks dim instead of glowing—almost never caused by the light being too dark; it's caused by the <strong>surrounding darks not being dark enough!</strong> <strong>Fix:</strong> Deepen Value 5 directly around the sun's pine crown and along the framing left/right pine trunks; the sun will instantly look twice as bright.</p>
+        </div>
+        <div class="rescue-card">
+          <h4>Overworked Areas</h4>
+          <p>Tired, fuzzy, heavy paint. <strong>Fix:</strong> Stop adding brushstrokes to that area immediately. Often, deepening a nearby crisp dark or stepping back reveals the passage looks fine at viewing distance.</p>
+        </div>
+      </div>
+
+      <h3>Final Evaluation Checklist</h3>
+      <p>Before adding "just one more touch," <strong>prop your painting upright, step back 6–8 feet, and squint</strong> (squinting hides tiny flaws and reveals pure light-and-dark structure):</p>
+
+      <ul class="checklist">
+        <li class="checklist-item">
+          <input type="checkbox" id="eval-1" data-persist="eval-1">
+          <label for="eval-1" class="checklist-text"><strong>1. The Squint Test:</strong> Does the sun orb read immediately as the brightest spot, with a clear diagonal ribbon of warm light leading your eye down to the sunlit clearing?</label>
+        </li>
+        <li class="checklist-item">
+          <input type="checkbox" id="eval-2" data-persist="eval-2">
+          <label for="eval-2" class="checklist-text"><strong>2. Value Range:</strong> Do you have all five values clearly visible—sparkling white sun (Value 1) all the way down to velvety dark pine anchors (Value 5)?</label>
+        </li>
+        <li class="checklist-item">
+          <input type="checkbox" id="eval-3" data-persist="eval-3">
+          <label for="eval-3" class="checklist-text"><strong>3. Edge Variety:</strong> Are the clouds, sunbeams, and distant trees soft, while only key focal trunks and backlit grass accents stay crisp?</label>
+        </li>
+        <li class="checklist-item">
+          <input type="checkbox" id="eval-4" data-persist="eval-4">
+          <label for="eval-4" class="checklist-text"><strong>4. The Quiet Foreground Check:</strong> Does the bottom third support the sunset quietly without competing for attention?</label>
+        </li>
+      </ul>
+
+      <div class="callout">
+        <span class="callout-title">The 20-Minute Walk-Away Rule</span>
+        <p style="margin-bottom:0;">When you feel 90% satisfied and start hunting for tiny twigs or needles to fix, <strong>put the brush down and leave the room for 20 minutes</strong> (or overnight). Nine times out of ten, returning with fresh eyes confirms your watercolor is already luminous, atmospheric, and finished—and stopping early is the hallmark of a confident watercolorist.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      Backlit Pine Forest Sunset: Beginner Watercolor Masterclass &bull; Designed for Studio &amp; Easel Reference
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. Graceful Image Fallback (no broken image icons before upload)
+         ---------------------------------------------------------------------- */
+      var images = document.querySelectorAll('.img-frame img');
+      images.forEach(function (img) {
+        function markMissing() {
+          if (img.parentElement) {
+            img.parentElement.classList.add('is-missing');
+          }
+        }
+        img.addEventListener('error', markMissing);
+        // Handle images that may already have failed before script execution
+        if (img.complete && img.naturalWidth === 0) {
+          markMissing();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         2. Dismissible Website Upload Note
+         ---------------------------------------------------------------------- */
+      var uploadNote = document.getElementById('uploadNote');
+      var dismissBtn = document.getElementById('dismissUploadNote');
+      if (uploadNote && dismissBtn) {
+        try {
+          if (localStorage.getItem('wc_upload_note_dismissed') === '1') {
+            uploadNote.classList.add('is-hidden');
+          }
+        } catch (e) {}
+
+        dismissBtn.addEventListener('click', function () {
+          uploadNote.classList.add('is-hidden');
+          try {
+            localStorage.setItem('wc_upload_note_dismissed', '1');
+          } catch (e) {}
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         3. Interactive Checkboxes (Materials, Stages 1-8, Final Checklist)
+         ---------------------------------------------------------------------- */
+      var checkboxes = document.querySelectorAll('input[type="checkbox"][data-persist]');
+      checkboxes.forEach(function (cb) {
+        var key = 'wc_masterclass_' + cb.getAttribute('data-persist');
+
+        function syncVisualState() {
+          var listItem = cb.closest('.checklist-item');
+          if (listItem) {
+            listItem.classList.toggle('is-checked', cb.checked);
+          }
+          var stageKey = cb.getAttribute('data-stage-toggle');
+          if (stageKey) {
+            var stageCard = document.querySelector('[data-stage-card="' + stageKey + '"]');
+            if (stageCard) {
+              stageCard.classList.toggle('is-complete', cb.checked);
+            }
+          }
+        }
+
+        try {
+          if (localStorage.getItem(key) === '1') {
+            cb.checked = true;
+          }
+        } catch (e) {}
+
+        syncVisualState();
+
+        cb.addEventListener('change', function () {
+          syncVisualState();
+          try {
+            localStorage.setItem(key, cb.checked ? '1' : '0');
+          } catch (e) {}
+        });
+      });
+    })();
+  </script>
 <footer>
   <p>
     <a href="watercolor.html">← Back to Watrrcolor</a>
