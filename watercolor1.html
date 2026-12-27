@@ -1,3 +1,1057 @@
+<!-- Light through the Pines. Keep the images/ folder beside the page. -->
+<div id="light-through-the-pines" lang="en">
+<style>
+
+#light-through-the-pines{width:100%;max-width:100%;box-sizing:border-box;display:block;isolation:isolate}
+#light-through-the-pines .ltp-base{box-sizing:border-box;color-scheme:light;direction:ltr;text-align:left;text-transform:none;letter-spacing:normal}
+#light-through-the-pines :where(a,button,li,figure,h1,h2,h3,dt,dd,p){text-shadow:none;text-indent:0;word-break:normal;letter-spacing:normal}
+#light-through-the-pines button{box-shadow:none;min-width:0;min-height:0;text-transform:none;letter-spacing:normal}
+#light-through-the-pines :where(nav,article,section,aside){width:auto;float:none;clear:none;padding:0;margin:0;max-width:none;background:transparent}
+#light-through-the-pines :where(nav){position:static}
+#light-through-the-pines svg{max-width:none}
+#light-through-the-pines table{table-layout:auto}
+#light-through-the-pines :where(td,th,tr,tbody,table){background:transparent;border:0}
+#light-through-the-pines :where(ul,ol) > li::marker{content:""}
+#light-through-the-pines .ltp-sheet{scroll-margin-block-start:calc(var(--nav) + var(--ltp-offset,0px))}
+#light-through-the-pines .ltp-top{top:var(--ltp-offset,0px)}
+#light-through-the-pines button::after,#light-through-the-pines a::after{margin:0}
+#light-through-the-pines .ltp-plate{display:block;overflow:hidden}
+#light-through-the-pines .ltp-enlarged img{max-width:none}
+#light-through-the-pines *{box-sizing:border-box}
+#light-through-the-pines .ltp-base{--bg:#fcfaf5;--wash:#f3f1e9;--ink:#173e34;--text:#354942;--muted:#536861;--amber:#995026;--rule:#d2d8cc;--sage:#e9efe6;--cream:#faf0e2;--serif:"Lora","Iowan Old Style",Georgia,"Times New Roman",serif;--sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--gutter:clamp(22px,6vw,94px);--nav:76px;}
+#light-through-the-pines .ltp-base{margin:0;background:var(--bg);color:var(--text);font:17px/1.56 var(--sans);-webkit-font-smoothing:antialiased}
+
+#light-through-the-pines .ltp-base{-webkit-text-size-adjust:100%}
+#light-through-the-pines *::selection{background:#f0d298;color:#182f28}
+#light-through-the-pines h1, #light-through-the-pines h2, #light-through-the-pines h3, #light-through-the-pines p, #light-through-the-pines ul, #light-through-the-pines ol, #light-through-the-pines li, #light-through-the-pines dl, #light-through-the-pines dd, #light-through-the-pines dt, #light-through-the-pines figure{margin:0;padding:0}
+#light-through-the-pines ul, #light-through-the-pines ol{list-style:none}
+#light-through-the-pines a, #light-through-the-pines button{color:inherit;text-decoration:none;font:inherit;cursor:pointer;touch-action:manipulation}
+#light-through-the-pines button{border:none;background:none;padding:0}
+#light-through-the-pines b, #light-through-the-pines strong, #light-through-the-pines dt, #light-through-the-pines th{font-weight:700;color:var(--ink)}
+#light-through-the-pines a:focus-visible, #light-through-the-pines button:focus-visible, #light-through-the-pines [tabindex]:focus-visible{outline:3px solid #c97732;outline-offset:5px}
+#light-through-the-pines a, #light-through-the-pines button{transition:color .16s,background .16s,border-color .16s,box-shadow .16s}
+#light-through-the-pines a:hover, #light-through-the-pines button:hover{color:var(--amber)}
+#light-through-the-pines .ltp-js, #light-through-the-pines .ltp-onlyprint{display:none!important}
+#light-through-the-pines .ltp-mobile-label, #light-through-the-pines .ltp-measure{display:none}
+#light-through-the-pines .ltp-base.ltp-ready .ltp-js{display:inline-flex!important}
+#light-through-the-pines .ltp-base.ltp-ready #ltp-menu{display:none!important}
+#light-through-the-pines .ltp-sr, #light-through-the-pines .ltp-skip:not(:focus){position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#light-through-the-pines .ltp-skip:focus{position:fixed;top:10px;left:20px;background:white;padding:.5rem;z-index:20}
+#light-through-the-pines .ltp-ico{flex:none;display:inline-block;vertical-align:middle}
+#light-through-the-pines .ltp-plate{display:block;width:100%;height:auto;overflow:hidden}
+#light-through-the-pines .ltp-top{position:sticky;z-index:10;top:var(--ltp-offset,0px);background:#fcfaf5f7;border-bottom:1px solid var(--rule);backdrop-filter:blur(8px)}
+#light-through-the-pines .ltp-navwrap, #light-through-the-pines .ltp-wrap{margin-inline:auto;width:calc(100% - var(--gutter)*2);max-width:1140px}
+#light-through-the-pines .ltp-navwrap{display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:calc(var(--nav) - 1px);max-width:1230px}
+#light-through-the-pines .ltp-brand, #light-through-the-pines .ltp-topacts, #light-through-the-pines nav, #light-through-the-pines .ltp-links, #light-through-the-pines .ltp-primary, #light-through-the-pines .ltp-print-link, #light-through-the-pines .ltp-textlink, #light-through-the-pines .ltp-quiet, #light-through-the-pines .ltp-summary, #light-through-the-pines .ltp-artcap, #light-through-the-pines .ltp-artcap button, #light-through-the-pines .ltp-toolsbar, #light-through-the-pines .ltp-vbar, #light-through-the-pines .ltp-vnav, #light-through-the-pines .ltp-vbar button, #light-through-the-pines .ltp-vnav button, #light-through-the-pines .ltp-under-art, #light-through-the-pines .ltp-under-art div, #light-through-the-pines .ltp-endnote .ltp-wrap, #light-through-the-pines .ltp-endnote .ltp-wrap>div, #light-through-the-pines .ltp-endnote a, #light-through-the-pines #ltp-menu, #light-through-the-pines #ltp-print{display:flex;align-items:center}
+#light-through-the-pines .ltp-brand{color:var(--ink);gap:12px;font:20px/1.2 var(--serif);letter-spacing:-.7px;white-space:nowrap}
+#light-through-the-pines .ltp-brandmark{width:44px;height:43px;flex:none}
+#light-through-the-pines nav{gap:clamp(19px,2.3vw,37px);color:#2f4b40;font-size:15px;letter-spacing:-.2px}
+#light-through-the-pines nav a{position:relative;padding:8px 0}
+#light-through-the-pines nav a[aria-current]{color:var(--amber)}
+#light-through-the-pines nav a[aria-current]:after{content:'';position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor}
+#light-through-the-pines .ltp-topacts{gap:13px}
+#light-through-the-pines #ltp-print, #light-through-the-pines .ltp-print-link{gap:9px;border:1px solid #97aa9c;color:var(--ink);border-radius:5px;background:transparent;font-weight:700;font-size:14px;padding:10px 16px;justify-content:center}
+#light-through-the-pines #ltp-print:hover, #light-through-the-pines .ltp-print-link:hover{color:var(--ink);background:#e8eee4;border-color:#637c6e}
+#light-through-the-pines #ltp-print svg{width:17px;height:17px}
+#light-through-the-pines .ltp-sheet{padding:clamp(60px,6.5vw,104px) 0}
+#light-through-the-pines .ltp-sheet+.ltp-sheet{border-top:1px solid var(--rule)}
+#light-through-the-pines .ltp-wash{background:var(--wash)}
+#light-through-the-pines .ltp-hero{padding:clamp(40px,5.6vw,82px) 0 clamp(34px,4.5vw,68px);background:radial-gradient(ellipse at 69% 55%,#f1e7d5a6,transparent 56%),#faf7ee}
+#light-through-the-pines .ltp-hero-grid{display:grid;grid-template-columns:1fr 46%;align-items:center;gap:5%;max-width:1190px}
+#light-through-the-pines .ltp-intro{padding-bottom:4%}
+#light-through-the-pines .ltp-eyebrow, #light-through-the-pines .ltp-state, #light-through-the-pines .ltp-recipe dt, #light-through-the-pines .ltp-caution>strong, #light-through-the-pines .ltp-rescuebar strong, #light-through-the-pines .ltp-mixes thead th{font:700 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:1.9px;color:var(--amber)}
+#light-through-the-pines .ltp-eyebrow{display:flex;align-items:center;gap:13px}
+#light-through-the-pines .ltp-eyebrow:before{content:'';width:32px;height:1.5px;background:#bd7342}
+#light-through-the-pines h1, #light-through-the-pines h2, #light-through-the-pines h3{font-family:var(--serif);color:var(--ink);font-weight:400;text-wrap:balance}
+#light-through-the-pines h1{font-size:clamp(47px,5.95vw,83px);line-height:1.06;letter-spacing:-.042em;margin:26px 0 23px}
+#light-through-the-pines h1 em{font-weight:400;letter-spacing:-.045em;color:#315a49}
+#light-through-the-pines .ltp-dek{font:clamp(18px,1.48vw,21px)/1.6 var(--sans);max-width:455px;letter-spacing:-.2px;color:#45584f}
+#light-through-the-pines .ltp-summary{gap:15px;color:#345446;margin:26px 0 34px;font-size:15px;font-weight:700}
+#light-through-the-pines .ltp-summary i{width:4px;height:4px;border-radius:50%;background:#ac6939}
+#light-through-the-pines .ltp-links, #light-through-the-pines .ltp-toolsbar{gap:26px;flex-wrap:wrap}
+#light-through-the-pines .ltp-primary, #light-through-the-pines .ltp-quiet, #light-through-the-pines .ltp-textlink{font-weight:700;white-space:nowrap;justify-content:center;color:var(--ink);gap:10px;font-size:15px}
+#light-through-the-pines .ltp-primary{background:#204d3f;color:white;min-height:54px;padding:14px 23px;border-radius:5px;gap:21px}
+#light-through-the-pines .ltp-primary:hover{color:white;background:#13392f}
+#light-through-the-pines .ltp-primary svg{width:18px}
+#light-through-the-pines .ltp-quiet .ltp-ico, #light-through-the-pines .ltp-textlink .ltp-ico{width:17px;height:17px}
+#light-through-the-pines .ltp-hero-image{width:100%;max-width:min(550px,max(390px,calc(63vh + 22px)));justify-self:center}
+#light-through-the-pines .ltp-mat{background:#fffefa;padding:clamp(10px,1.16vw,16px);box-shadow:0 1px 2px #37250916,0 14px 36px -10px #503c202f;outline:1px solid #4238290a}
+#light-through-the-pines .ltp-picture{position:relative}
+#light-through-the-pines .ltp-base.ltp-ready .ltp-picture{cursor:zoom-in}
+#light-through-the-pines .ltp-zoom{position:absolute;bottom:13px;right:13px;border-radius:50%;width:39px;height:39px;justify-content:center;align-items:center;color:#193d33;background:#fffdf2ed;box-shadow:0 2px 6px #0002}
+#light-through-the-pines .ltp-zoom:hover, #light-through-the-pines .ltp-picture:hover .ltp-zoom{color:#713e20;background:white}
+#light-through-the-pines .ltp-comparepic, #light-through-the-pines .ltp-showphoto .ltp-reveal{display:none}
+#light-through-the-pines .ltp-showphoto .ltp-comparepic{display:block}
+#light-through-the-pines .ltp-artcap{justify-content:space-between;gap:12px;padding-top:16px;color:var(--muted);font-size:14px}
+#light-through-the-pines .ltp-artcap b{font-weight:400;color:var(--muted);margin:0 3px}
+#light-through-the-pines .ltp-artcap button{gap:7px;font-weight:700;color:var(--ink);font-size:14px}
+#light-through-the-pines .ltp-artcap button:hover{color:var(--amber)}
+#light-through-the-pines .ltp-heading{max-width:885px;margin:0 0 40px}
+#light-through-the-pines h2{font-size:clamp(34px,3.65vw,53px);line-height:1.16;letter-spacing:-.043em;margin:15px 0 18px}
+#light-through-the-pines h3{font-size:clamp(22px,2vw,28px);line-height:1.25;letter-spacing:-.029em;margin:0 0 12px}
+#light-through-the-pines h3 small{font:700 14px/1.3 var(--sans);letter-spacing:1px;color:var(--amber);margin-right:12px}
+#light-through-the-pines .ltp-lead{max-width:765px;font-size:clamp(18px,1.55vw,21px);line-height:1.55;color:#435d51}
+#light-through-the-pines .ltp-split{display:grid;grid-template-columns:42% 1fr;gap:clamp(38px,6vw,82px);align-items:center}
+#light-through-the-pines .ltp-caption, #light-through-the-pines .ltp-takeaway{font:italic 16px/1.53 var(--serif);color:var(--muted);margin-top:15px}
+#light-through-the-pines .ltp-phototicks:before, #light-through-the-pines .ltp-phototicks:after{content:'';border-top:2px solid white;box-shadow:0 1px 1px #0009;position:absolute;top:90.72%;width:8%;background:white}
+#light-through-the-pines .ltp-phototicks:after{right:0}
+#light-through-the-pines .ltp-prose h3:not(:first-child){margin-top:1.65em}
+#light-through-the-pines .ltp-left{min-width:0}
+#light-through-the-pines .ltp-planrow, #light-through-the-pines .ltp-value-grid{grid-template-columns:min(41%,440px) 1fr}
+#light-through-the-pines .ltp-tones li{display:flex;align-items:flex-start;gap:21px;padding:16px 0;border-top:1px solid #cdd1c4}
+#light-through-the-pines .ltp-tones li:last-child{border-bottom:1px solid #cdd1c4}
+#light-through-the-pines .ltp-tone{width:46px;aspect-ratio:1;flex:none;display:grid;place-items:center;border:1px solid #0001;font-size:16px}
+#light-through-the-pines .ltp-tones p{font-size:16px}
+#light-through-the-pines .ltp-edge-grid, #light-through-the-pines .ltp-drills, #light-through-the-pines .ltp-supplygrid, #light-through-the-pines .ltp-raygrid{display:grid;gap:34px}
+#light-through-the-pines .ltp-edge-grid{grid-template-columns:repeat(3,1fr);margin-top:42px;border-top:1px solid var(--rule);padding-top:32px}
+#light-through-the-pines .ltp-edge-grid p{font-size:16px}
+#light-through-the-pines .ltp-outline{outline:1px solid var(--rule)}
+#light-through-the-pines .ltp-coords{margin:22px 0 28px}
+#light-through-the-pines .ltp-coords div{border-top:1px solid var(--rule);padding:10px 0;font-size:16px;display:grid;grid-template-columns:39% 1fr;gap:10px}
+#light-through-the-pines .ltp-coords div:last-child{border-bottom:1px solid var(--rule)}
+#light-through-the-pines .ltp-supplygrid{grid-template-columns:1fr 1fr;gap:6%}
+#light-through-the-pines .ltp-supplygrid p+p{margin-top:1em}
+#light-through-the-pines .ltp-brushes li{margin-bottom:10px;padding-left:18px;position:relative}
+#light-through-the-pines .ltp-brushes li:before{content:'';position:absolute;left:0;top:.65em;width:5px;height:5px;border-radius:50%;background:#986239}
+#light-through-the-pines .ltp-extras{padding:22px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:30px 0 42px}
+#light-through-the-pines .ltp-sheen{margin:20px 0 26px}
+#light-through-the-pines .ltp-sheen>div{display:grid;grid-template-columns:19% 32% 1fr;gap:15px;align-items:baseline;padding:15px 0;border-top:1px solid var(--rule);font-size:16px}
+#light-through-the-pines .ltp-sheen>div:last-child{border-bottom:1px solid var(--rule)}
+#light-through-the-pines .ltp-note, #light-through-the-pines .ltp-caution, #light-through-the-pines .ltp-rescuebar aside{background:var(--sage);padding:21px 26px;border-left:3px solid #46725f}
+#light-through-the-pines .ltp-note p, #light-through-the-pines .ltp-caution p, #light-through-the-pines .ltp-rescuebar p{margin:5px 0 0}
+#light-through-the-pines .ltp-pigments{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-bottom:32px}
+#light-through-the-pines .ltp-pigment{display:block;height:46px;margin-bottom:12px}
+#light-through-the-pines .ltp-pigments>div{display:flex;flex-direction:column}
+#light-through-the-pines .ltp-pigments span{font-size:15px}
+#light-through-the-pines .ltp-pigments small{font-size:13px;letter-spacing:.8px;color:var(--muted)}
+#light-through-the-pines .ltp-mixes{width:100%;border-collapse:collapse;margin:24px 0 35px;text-align:left;font-size:16px;font-variant-numeric:tabular-nums}
+#light-through-the-pines .ltp-mixes tr{border-bottom:1px solid var(--rule)}
+#light-through-the-pines .ltp-mixes td, #light-through-the-pines .ltp-mixes th{padding:10px 10px 10px 0}
+#light-through-the-pines .ltp-mixes td:first-child{width:14%;padding-right:22px}
+#light-through-the-pines .ltp-mixes .ltp-plate{max-width:110px}
+#light-through-the-pines .ltp-mixes thead th{font-size:12px;letter-spacing:1.1px}
+#light-through-the-pines .ltp-mixes a{display:inline-block;color:#215d48;text-decoration:underline;text-decoration-color:#98ae9d;text-underline-offset:4px;min-width:18px;font-weight:700}
+#light-through-the-pines .ltp-mixes a:hover{color:var(--amber)}
+#light-through-the-pines .ltp-dilute{margin-bottom:24px}
+#light-through-the-pines .ltp-dilute p+p{margin-top:12px}
+#light-through-the-pines .ltp-drills article{display:grid;grid-template-columns:29% 1fr;gap:5%;align-items:center;border-top:1px solid var(--rule);padding-top:33px}
+#light-through-the-pines .ltp-drills p+p{margin-top:12px}
+#light-through-the-pines .ltp-drills a{justify-content:start;margin-top:16px}
+#light-through-the-pines .ltp-success{color:#2d5e46}
+#light-through-the-pines .ltp-raygrid{grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:33px}
+#light-through-the-pines .ltp-raygrid h3{font-size:clamp(18px,1.6vw,22px);margin:20px 0 9px}
+#light-through-the-pines .ltp-raygrid p{font-size:16px}
+#light-through-the-pines #ltp-rays .ltp-links{margin-top:26px}
+#light-through-the-pines .ltp-dark, #light-through-the-pines .ltp-dark strong, #light-through-the-pines .ltp-dark b, #light-through-the-pines .ltp-dark h2, #light-through-the-pines .ltp-dark h3, #light-through-the-pines .ltp-dark h3 small, #light-through-the-pines .ltp-dark .ltp-lead, #light-through-the-pines .ltp-dark .ltp-print-link, #light-through-the-pines .ltp-dark a{background-color:transparent;color:#fcfaf2}
+#light-through-the-pines .ltp-dark{background:#193f36}
+#light-through-the-pines .ltp-dark .ltp-lead, #light-through-the-pines .ltp-dark .ltp-gallery p{color:#dce7df}
+#light-through-the-pines .ltp-dark .ltp-eyebrow, #light-through-the-pines .ltp-dark .ltp-state, #light-through-the-pines .ltp-dark h3 small{color:#ffcf96}
+#light-through-the-pines .ltp-dark .ltp-eyebrow:before{background:#ffcf96}
+#light-through-the-pines .ltp-dark .ltp-primary, #light-through-the-pines .ltp-dark .ltp-print-link:hover{background:#f7e6cc;color:var(--ink);border-color:transparent}
+#light-through-the-pines .ltp-dark .ltp-primary:hover{background:var(--bg)}
+#light-through-the-pines .ltp-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 23px;margin:0 0 42px}
+#light-through-the-pines .ltp-gallery a{display:block;height:100%;border-top:2px solid transparent}
+#light-through-the-pines .ltp-gallery a:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+#light-through-the-pines .ltp-gallery a:focus-visible{outline-color:#ffcf96}
+#light-through-the-pines .ltp-gallery h3{font-size:clamp(21px,1.9vw,26px);margin-top:16px}
+#light-through-the-pines .ltp-gallery p, #light-through-the-pines .ltp-gallery b{font-size:15px;line-height:1.43}
+#light-through-the-pines .ltp-gallery p{margin:3px 0 9px}
+#light-through-the-pines .ltp-state{font-size:11px;letter-spacing:1.5px}
+#light-through-the-pines .ltp-study{align-self:stretch;min-width:0}
+#light-through-the-pines .ltp-study>div{position:sticky;top:calc(var(--nav) + 25px)}
+#light-through-the-pines .ltp-study .ltp-picture{max-height:calc(100svh - var(--nav) - 195px);max-width:max(245px,calc((100svh - var(--nav) - 195px)*5/6));margin-inline:auto}
+#light-through-the-pines .ltp-study .ltp-picture, #light-through-the-pines .ltp-study .ltp-plate{min-height:0}
+#light-through-the-pines .ltp-study .ltp-artcap{padding-top:12px}
+#light-through-the-pines .ltp-under-art{justify-content:space-between;gap:10px;border-block:1px solid var(--rule);margin:18px 0 14px;padding:15px 0;font-size:15px}
+#light-through-the-pines .ltp-under-art div{gap:8px}
+#light-through-the-pines .ltp-under-art b{color:var(--amber)}
+#light-through-the-pines .ltp-step-body{display:grid;grid-template-columns:42% 1fr;gap:6%}
+#light-through-the-pines .ltp-recipe div+div{margin-top:18px}
+#light-through-the-pines .ltp-recipe dt, #light-through-the-pines .ltp-rescuebar strong, #light-through-the-pines .ltp-caution>strong{display:block;letter-spacing:1.5px;font-size:12px;margin-bottom:6px;color:var(--ink)}
+#light-through-the-pines .ltp-caution, #light-through-the-pines .ltp-rescuebar aside+aside{background:var(--cream);border-left-color:#be7640}
+#light-through-the-pines .ltp-caution{margin:25px 0}
+#light-through-the-pines .ltp-caution>strong, #light-through-the-pines .ltp-rescuebar aside+aside strong{color:var(--amber)}
+#light-through-the-pines .ltp-moves{counter-reset:action}
+#light-through-the-pines .ltp-moves li{counter-increment:action;padding:17px 0 17px 40px;position:relative;border-bottom:1px solid var(--rule)}
+#light-through-the-pines .ltp-moves li:first-child{padding-top:0}
+#light-through-the-pines .ltp-moves li:last-child{border-bottom:none;padding-bottom:0}
+#light-through-the-pines .ltp-moves li:before{content:counter(action,decimal-leading-zero);position:absolute;left:0;font:italic 20px/1.25 var(--serif);color:var(--amber)}
+#light-through-the-pines .ltp-rescuebar{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px;font-size:16px}
+#light-through-the-pines .ltp-takeaway{color:#345c4a;font-size:18px;margin-top:23px}
+#light-through-the-pines .ltp-stepnav{display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid var(--rule);margin-top:30px}
+#light-through-the-pines .ltp-problems{margin-bottom:50px}
+#light-through-the-pines .ltp-problems>div{display:grid;grid-template-columns:32% 1fr;gap:6%;border-top:1px solid var(--rule);padding:22px 0}
+#light-through-the-pines .ltp-problems>div:last-child{border-bottom:1px solid var(--rule)}
+#light-through-the-pines .ltp-problems>div>div p{font-size:16px;color:var(--muted)}
+#light-through-the-pines .ltp-checks{display:grid;grid-template-columns:1fr 1fr;gap:15px 30px;margin:24px 0}
+#light-through-the-pines .ltp-checks li{display:flex;gap:12px}
+#light-through-the-pines .ltp-checks .ltp-ico{color:#327859;margin-top:3px}
+#light-through-the-pines .ltp-endnote{padding:38px 0;background:#f0eee4;border-top:1px solid var(--rule)}
+#light-through-the-pines .ltp-endnote .ltp-wrap{justify-content:space-between;gap:25px}
+#light-through-the-pines .ltp-endnote .ltp-wrap>div{gap:20px}
+#light-through-the-pines .ltp-endnote b{display:block;font:20px/1.6 var(--serif);margin-bottom:4px}
+#light-through-the-pines .ltp-endnote span{display:block;max-width:610px;font-size:14px}
+#light-through-the-pines .ltp-endnote a{gap:8px;font-weight:700;white-space:nowrap;font-size:14px}
+#light-through-the-pines dialog{border:0;margin:auto;padding:0;position:fixed;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;background:#102720;color:#fff9ef}
+#light-through-the-pines dialog[open]{display:flex;flex-direction:column}
+#light-through-the-pines dialog::backdrop{background:#102720}
+#light-through-the-pines .ltp-vbar, #light-through-the-pines .ltp-vnav{padding:12px max(var(--gutter),20px);gap:20px;justify-content:space-between;font-size:15px}
+#light-through-the-pines .ltp-vbar{padding-top:max(12px,env(safe-area-inset-top))}
+#light-through-the-pines .ltp-vnav{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#light-through-the-pines .ltp-vbar button, #light-through-the-pines .ltp-vnav button{gap:8px;min-height:40px;min-width:32px;justify-content:center;color:inherit}
+#light-through-the-pines .ltp-vbar button:hover, #light-through-the-pines .ltp-vnav button:hover{color:#ffc686}
+#light-through-the-pines #ltp-viewer-title{font-family:var(--serif);font-size:19px;flex:1}
+#light-through-the-pines #ltp-vcount{font-variant-numeric:tabular-nums}
+#light-through-the-pines .ltp-enlarged{flex:1;overflow:auto;min-height:0;overscroll-behavior:contain}
+#light-through-the-pines #ltp-full{display:block;margin:auto;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+#light-through-the-pines .ltp-enlarged.ltp-big #ltp-full{width:max(130%,1010px);object-fit:unset;height:auto;max-width:none;cursor:zoom-out}
+@media (min-width:850px) and (max-height:600px){#light-through-the-pines .ltp-study>div{position:static}#light-through-the-pines .ltp-study .ltp-picture{max-width:none;max-height:none}}
+
+@supports (container-type:inline-size){
+#light-through-the-pines {container:ltp-layout / inline-size}
+#light-through-the-pines .ltp-base{--gutter:clamp(20px,5cqw,94px)}
+#light-through-the-pines h1{font-size:clamp(47px,5.95cqw,83px)}
+@container ltp-layout (max-width:1050px){
+ #light-through-the-pines .ltp-base{--gutter:4.5cqw;--nav:68px}
+ #light-through-the-pines .ltp-navwrap{gap:14px}#light-through-the-pines .ltp-brand{font-size:18px;gap:8px}#light-through-the-pines .ltp-brandmark{width:39px}#light-through-the-pines nav{font-size:14px;gap:18px}
+ #light-through-the-pines #ltp-print{padding:10px 13px}#light-through-the-pines .ltp-wide{display:none}
+ #light-through-the-pines .ltp-heading{margin-bottom:30px}
+ #light-through-the-pines .ltp-hero{padding-block:48px}#light-through-the-pines .ltp-intro .ltp-links{gap:21px}#light-through-the-pines .ltp-primary{gap:16px;padding:13px 17px;min-height:48px}
+ #light-through-the-pines .ltp-step-body{gap:4.5%;grid-template-columns:41% 1fr}#light-through-the-pines .ltp-gallery, #light-through-the-pines .ltp-raygrid{gap:32px 17px}
+ #light-through-the-pines .ltp-under-art{font-size:14px}#light-through-the-pines .ltp-study .ltp-artcap, #light-through-the-pines .ltp-study .ltp-artcap button{font-size:13px}
+ #light-through-the-pines .ltp-tones li{padding:12px 0;gap:15px}#light-through-the-pines .ltp-tones p{font-size:15px}
+ #light-through-the-pines .ltp-mixes{font-size:15px}#light-through-the-pines .ltp-pigments{gap:16px}#light-through-the-pines .ltp-prose h3:not(:first-child){margin-top:1.15em}
+ #light-through-the-pines .ltp-raygrid, #light-through-the-pines .ltp-gallery{grid-template-columns:repeat(2,1fr);gap:32px}
+}
+@container ltp-layout (max-width:880px){
+ #light-through-the-pines .ltp-base{--gutter:5.3cqw;--nav:66px}
+ #light-through-the-pines .ltp-base{font-size:16px}
+ #light-through-the-pines .ltp-base.ltp-ready #ltp-menu{display:flex!important;width:34px;height:42px;align-items:center;justify-content:center}
+ #light-through-the-pines #ltp-menu .ltp-ico{width:23px;height:23px}
+ #light-through-the-pines #ltp-menu[aria-expanded="false"] svg+svg, #light-through-the-pines #ltp-menu[aria-expanded="true"] svg:first-child{display:none}
+ #light-through-the-pines .ltp-navwrap{flex-wrap:wrap;gap:0}
+ #light-through-the-pines .ltp-base.ltp-ready nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);padding:14px var(--gutter) 22px;box-shadow:0 12px 12px -12px #0003;z-index:20;border-top:1px solid var(--rule)}
+ #light-through-the-pines .ltp-base.ltp-ready nav.ltp-open{display:grid;gap:1px;font-size:17px}
+ #light-through-the-pines nav a{padding:10px 0}
+ #light-through-the-pines .ltp-hero-grid{grid-template-columns:1fr 46%;gap:4%}#light-through-the-pines .ltp-intro .ltp-summary{gap:10px;font-size:14px}#light-through-the-pines .ltp-intro .ltp-links{gap:16px}
+ #light-through-the-pines .ltp-hero h1{font-size:5.98cqw;margin:20px 0}#light-through-the-pines .ltp-hero .ltp-eyebrow{font-size:10.5px;letter-spacing:1.35px}
+ #light-through-the-pines .ltp-hero .ltp-eyebrow:before{width:22px}
+ #light-through-the-pines .ltp-intro .ltp-dek{font-size:17px}#light-through-the-pines .ltp-hero-image{max-width:none}
+ #light-through-the-pines .ltp-intro .ltp-links .ltp-quiet svg{display:none}
+ #light-through-the-pines .ltp-artcap, #light-through-the-pines .ltp-artcap button{font-size:13px;gap:6px}
+ #light-through-the-pines .ltp-split{gap:4%;grid-template-columns:40% 1fr}#light-through-the-pines .ltp-sheen>div{grid-template-columns:17% 29% 1fr}
+ #light-through-the-pines .ltp-coords div{font-size:15px;grid-template-columns:36% 1fr}
+ #light-through-the-pines .ltp-pigments{gap:11px}#light-through-the-pines .ltp-pigments span{font-size:14px}
+ #light-through-the-pines .ltp-step-body{grid-template-columns:40% 1fr}
+ #light-through-the-pines .ltp-study .ltp-artcap>span{display:none}
+ #light-through-the-pines .ltp-under-art{align-items:flex-start;flex-direction:column;gap:7px}
+ #light-through-the-pines .ltp-study>div{top:calc(var(--nav) + 16px)}
+ #light-through-the-pines .ltp-study .ltp-picture{max-width:none;max-height:none}
+ #light-through-the-pines .ltp-rescuebar{gap:15px}
+ #light-through-the-pines .ltp-drills article{grid-template-columns:32% 1fr}
+ #light-through-the-pines .ltp-mixes td:first-child{padding-right:12px;width:13%}#light-through-the-pines .ltp-mixes td:last-child{white-space:nowrap}
+ #light-through-the-pines .ltp-toolsbar{gap:14px}
+}
+@container ltp-layout (max-width:740px){
+ #light-through-the-pines .ltp-base{--gutter:clamp(19px,6cqw,36px);--nav:62px}
+ #light-through-the-pines .ltp-hero-grid, #light-through-the-pines .ltp-split, #light-through-the-pines .ltp-step-body, #light-through-the-pines .ltp-supplygrid, #light-through-the-pines .ltp-problems>div, #light-through-the-pines .ltp-rescuebar, #light-through-the-pines .ltp-checks, #light-through-the-pines .ltp-edge-grid{display:flex;flex-direction:column;align-items:stretch;gap:25px}
+ #light-through-the-pines .ltp-hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+ #light-through-the-pines .ltp-intro{display:contents}
+ #light-through-the-pines .ltp-intro .ltp-eyebrow{grid-row:1}#light-through-the-pines .ltp-intro h1{grid-row:2}#light-through-the-pines .ltp-intro .ltp-dek{grid-row:3}
+ #light-through-the-pines .ltp-hero-image{grid-row:4;width:min(100%,440px);justify-self:center;margin:20px 0 14px}
+ #light-through-the-pines .ltp-intro .ltp-summary{grid-row:5;margin:3px 0 16px;justify-content:center;gap:15px;font-size:14px}
+ #light-through-the-pines .ltp-intro .ltp-links{grid-row:6;justify-content:center;gap:28px}
+ #light-through-the-pines .ltp-intro .ltp-links .ltp-quiet svg{display:block}
+ #light-through-the-pines .ltp-hero{padding:29px 0 39px}
+ #light-through-the-pines .ltp-hero h1{font-size:clamp(46px,11.8cqw,72px);margin:13px 0;letter-spacing:-.055em}
+ #light-through-the-pines .ltp-hero .ltp-eyebrow{font-size:11px;letter-spacing:1.5px}
+ #light-through-the-pines .ltp-intro .ltp-dek{font-size:17px;max-width:540px;line-height:1.5}
+ #light-through-the-pines .ltp-mat{padding:10px}#light-through-the-pines .ltp-artcap{padding-top:12px;min-height:36px}
+ #light-through-the-pines .ltp-artcap button{min-height:34px}#light-through-the-pines .ltp-artcap, #light-through-the-pines .ltp-artcap button{font-size:14px}
+ #light-through-the-pines .ltp-sheet:not(.ltp-hero){padding:50px 0}
+ #light-through-the-pines h2{font-size:clamp(32px,7.5cqw,43px);line-height:1.14;margin:13px 0 15px}
+ #light-through-the-pines h3{font-size:23px}#light-through-the-pines .ltp-eyebrow{font-size:11px;letter-spacing:1.4px;gap:11px}#light-through-the-pines .ltp-eyebrow:before{width:22px}
+ #light-through-the-pines .ltp-caption{font-size:15px;margin-top:12px}#light-through-the-pines .ltp-heading{margin-bottom:27px}#light-through-the-pines .ltp-lead{font-size:17px}
+ #light-through-the-pines .ltp-left, #light-through-the-pines .ltp-study{align-self:center;width:100%;max-width:445px}
+ #light-through-the-pines .ltp-edge-grid{margin-top:22px;border:0;padding:0;gap:18px}
+ #light-through-the-pines .ltp-edge-grid h3{margin-bottom:6px}
+ #light-through-the-pines .ltp-supplygrid{gap:24px}#light-through-the-pines .ltp-extras{margin:22px 0 26px}#light-through-the-pines .ltp-sheen>div{display:block}
+ #light-through-the-pines .ltp-sheen strong, #light-through-the-pines .ltp-sheen span{display:block}#light-through-the-pines .ltp-sheen span{font-style:italic;color:var(--muted);font-size:15px;margin:3px 0}
+ #light-through-the-pines .ltp-note, #light-through-the-pines .ltp-caution, #light-through-the-pines .ltp-rescuebar aside{padding:18px}
+ #light-through-the-pines .ltp-pigments{display:flex;flex-direction:column;gap:9px;margin:26px 0}
+ #light-through-the-pines .ltp-pigments>div{display:grid;grid-template-columns:15% 18% 1fr auto;align-items:center;gap:10px}
+ #light-through-the-pines .ltp-pigments span{font-size:15px}#light-through-the-pines .ltp-pigment{height:32px;margin:0}
+ #light-through-the-pines .ltp-mixes, #light-through-the-pines .ltp-mixes tbody{display:block}#light-through-the-pines .ltp-mixes thead{position:absolute;clip:rect(0 0 0 0);overflow:hidden;width:1px;height:1px}
+ #light-through-the-pines .ltp-mixes tr{display:grid;padding:14px 0;grid-template-columns:24% 1fr auto;column-gap:15px;align-items:center}
+ #light-through-the-pines .ltp-mixes tr:first-child{border-top:1px solid var(--rule)}
+ #light-through-the-pines .ltp-mixes tr>*{padding:0}#light-through-the-pines .ltp-mixes td:first-child{width:100%;grid-column:1;grid-row:1/4;padding:0}
+ #light-through-the-pines .ltp-mixes td:first-child .ltp-plate{max-width:none}#light-through-the-pines .ltp-mixes th{font-size:16px;grid-column:2/4;grid-row:1}
+ #light-through-the-pines .ltp-mixes td:nth-child(3){grid-column:2/4;grid-row:2}#light-through-the-pines .ltp-mixes td:nth-child(4){grid-column:2;grid-row:3;color:var(--muted);font-size:14px}
+ #light-through-the-pines .ltp-mixes td:last-child{grid-column:3;grid-row:3;font-size:14px}#light-through-the-pines .ltp-mixes td:last-child a{text-align:center;min-width:21px;line-height:1.85}
+ #light-through-the-pines .ltp-mobile-label{display:inline;font-weight:500;color:var(--muted)}
+ #light-through-the-pines .ltp-drills{gap:26px}#light-through-the-pines .ltp-drills article{display:block;padding:25px 0 0}
+ #light-through-the-pines .ltp-drills figure{width:56%;max-width:250px;margin:0 0 22px}
+ #light-through-the-pines .ltp-raygrid, #light-through-the-pines .ltp-gallery{gap:28px 16px}
+ #light-through-the-pines .ltp-raygrid h3, #light-through-the-pines .ltp-gallery h3{font-size:19px;margin:13px 0 8px}
+ #light-through-the-pines .ltp-raygrid h3 small, #light-through-the-pines .ltp-gallery h3 small{display:block;font-size:12px;margin:0 0 4px}
+ #light-through-the-pines .ltp-raygrid p, #light-through-the-pines .ltp-gallery p, #light-through-the-pines .ltp-gallery b{font-size:14px}
+ #light-through-the-pines .ltp-gallery a{display:block}#light-through-the-pines .ltp-dark .ltp-links{gap:14px}
+ #light-through-the-pines .ltp-study>div{position:static}
+ #light-through-the-pines .ltp-study .ltp-artcap>span{display:inline}
+ #light-through-the-pines .ltp-under-art{flex-direction:row;align-items:center;margin-top:12px;gap:6px}
+ #light-through-the-pines .ltp-recipe div+div{margin-top:16px}#light-through-the-pines .ltp-caution{margin:20px 0}
+ #light-through-the-pines .ltp-rescuebar{gap:13px;margin-top:23px}
+ #light-through-the-pines .ltp-takeaway{font-size:17px}
+ #light-through-the-pines .ltp-problems>div{gap:9px;padding:18px 0}
+ #light-through-the-pines .ltp-problems>div strong{font-size:19px}#light-through-the-pines .ltp-problems>div>div p{font-size:15px;margin-top:3px}
+ #light-through-the-pines .ltp-problems{margin-bottom:30px}#light-through-the-pines .ltp-checks{gap:10px}
+ #light-through-the-pines .ltp-endnote .ltp-wrap{align-items:start;flex-direction:column}#light-through-the-pines .ltp-endnote .ltp-wrap>div{align-items:start;gap:12px}
+ #light-through-the-pines .ltp-stepnav :is(a,.ltp-quiet){font-size:14px;gap:6px}
+ #light-through-the-pines .ltp-vbar, #light-through-the-pines .ltp-vnav{font-size:14px;gap:10px;padding-inline:18px}#light-through-the-pines #ltp-viewer-title{font-size:17px}#light-through-the-pines .ltp-vbar #ltp-magnify span{display:none}
+ #light-through-the-pines .ltp-links{gap:18px}
+}
+@container ltp-layout (max-width:540px){
+ #light-through-the-pines .ltp-brand{font-size:17.5px;gap:8px;letter-spacing:-.6px}#light-through-the-pines .ltp-brandmark{width:36px}
+ #light-through-the-pines .ltp-topacts{gap:6px}#light-through-the-pines #ltp-print{width:36px;height:42px;border:0;padding:0}#light-through-the-pines #ltp-print .ltp-ico{width:20px;height:20px}#light-through-the-pines #ltp-print span{display:none}
+ #light-through-the-pines .ltp-eyebrow{flex-wrap:nowrap}
+ #light-through-the-pines .ltp-intro .ltp-links{gap:22px}#light-through-the-pines .ltp-intro .ltp-links a{font-size:14px}
+ #light-through-the-pines .ltp-gallery h3{font-size:20px}#light-through-the-pines .ltp-gallery p{margin-top:6px}
+ #light-through-the-pines .ltp-raygrid{display:flex;flex-direction:column;gap:24px}#light-through-the-pines .ltp-raygrid article{display:grid;grid-template-columns:36% 1fr;grid-template-rows:auto 1fr;gap:6px 14px}#light-through-the-pines .ltp-raygrid .ltp-plate{grid-row:1/3}
+ #light-through-the-pines .ltp-raygrid h3{margin:0;font-size:20px}#light-through-the-pines .ltp-raygrid h3 small{display:inline;margin-right:7px}#light-through-the-pines .ltp-raygrid p{font-size:15px}
+ #light-through-the-pines .ltp-stepnav .ltp-quiet span{display:none}
+ #light-through-the-pines .ltp-stepnav .ltp-quiet{width:38px;height:38px;border:1px solid var(--rule);border-radius:50%}
+ #light-through-the-pines .ltp-print-link, #light-through-the-pines .ltp-primary{min-height:46px}
+ #light-through-the-pines .ltp-moves li{padding-left:32px}#light-through-the-pines .ltp-moves li:before{font-size:18px}
+ #light-through-the-pines .ltp-pigments>div{gap:7px}#light-through-the-pines .ltp-pigments strong, #light-through-the-pines .ltp-pigments span{font-size:14px}#light-through-the-pines .ltp-pigments small{font-size:12px}
+}
+@container ltp-layout (max-width:375px){
+ #light-through-the-pines .ltp-base{--gutter:17px}
+ #light-through-the-pines .ltp-brand{font-size:16px}#light-through-the-pines .ltp-brandmark{width:31px}#light-through-the-pines .ltp-hero h1{font-size:44px}
+ #light-through-the-pines .ltp-intro .ltp-summary{gap:11px;font-size:13px}#light-through-the-pines .ltp-intro .ltp-links{gap:15px}#light-through-the-pines .ltp-primary{gap:10px;padding:12px 14px}
+ #light-through-the-pines .ltp-intro .ltp-links .ltp-quiet svg{display:none}#light-through-the-pines .ltp-artcap, #light-through-the-pines .ltp-artcap button{font-size:12px}
+ #light-through-the-pines .ltp-raygrid article{grid-template-columns:32% 1fr}#light-through-the-pines .ltp-gallery{gap:22px 12px}
+ #light-through-the-pines .ltp-under-art, #light-through-the-pines .ltp-mixes td:nth-child(4), #light-through-the-pines .ltp-mixes td:last-child{font-size:13px}
+}
+}
+@supports not (container-type:inline-size){
+@media (max-width:1050px){
+ #light-through-the-pines .ltp-base{--gutter:4.5vw;--nav:68px}
+ #light-through-the-pines .ltp-navwrap{gap:14px}#light-through-the-pines .ltp-brand{font-size:18px;gap:8px}#light-through-the-pines .ltp-brandmark{width:39px}#light-through-the-pines nav{font-size:14px;gap:18px}
+ #light-through-the-pines #ltp-print{padding:10px 13px}#light-through-the-pines .ltp-wide{display:none}
+ #light-through-the-pines .ltp-heading{margin-bottom:30px}
+ #light-through-the-pines .ltp-hero{padding-block:48px}#light-through-the-pines .ltp-intro .ltp-links{gap:21px}#light-through-the-pines .ltp-primary{gap:16px;padding:13px 17px;min-height:48px}
+ #light-through-the-pines .ltp-step-body{gap:4.5%;grid-template-columns:41% 1fr}#light-through-the-pines .ltp-gallery, #light-through-the-pines .ltp-raygrid{gap:32px 17px}
+ #light-through-the-pines .ltp-under-art{font-size:14px}#light-through-the-pines .ltp-study .ltp-artcap, #light-through-the-pines .ltp-study .ltp-artcap button{font-size:13px}
+ #light-through-the-pines .ltp-tones li{padding:12px 0;gap:15px}#light-through-the-pines .ltp-tones p{font-size:15px}
+ #light-through-the-pines .ltp-mixes{font-size:15px}#light-through-the-pines .ltp-pigments{gap:16px}#light-through-the-pines .ltp-prose h3:not(:first-child){margin-top:1.15em}
+ #light-through-the-pines .ltp-raygrid, #light-through-the-pines .ltp-gallery{grid-template-columns:repeat(2,1fr);gap:32px}
+}
+@media (max-width:880px){
+ #light-through-the-pines .ltp-base{--gutter:5.3vw;--nav:66px}
+ #light-through-the-pines .ltp-base{font-size:16px}
+ #light-through-the-pines .ltp-base.ltp-ready #ltp-menu{display:flex!important;width:34px;height:42px;align-items:center;justify-content:center}
+ #light-through-the-pines #ltp-menu .ltp-ico{width:23px;height:23px}
+ #light-through-the-pines #ltp-menu[aria-expanded="false"] svg+svg, #light-through-the-pines #ltp-menu[aria-expanded="true"] svg:first-child{display:none}
+ #light-through-the-pines .ltp-navwrap{flex-wrap:wrap;gap:0}
+ #light-through-the-pines .ltp-base.ltp-ready nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);padding:14px var(--gutter) 22px;box-shadow:0 12px 12px -12px #0003;z-index:20;border-top:1px solid var(--rule)}
+ #light-through-the-pines .ltp-base.ltp-ready nav.ltp-open{display:grid;gap:1px;font-size:17px}
+ #light-through-the-pines nav a{padding:10px 0}
+ #light-through-the-pines .ltp-hero-grid{grid-template-columns:1fr 46%;gap:4%}#light-through-the-pines .ltp-intro .ltp-summary{gap:10px;font-size:14px}#light-through-the-pines .ltp-intro .ltp-links{gap:16px}
+ #light-through-the-pines .ltp-hero h1{font-size:5.98vw;margin:20px 0}#light-through-the-pines .ltp-hero .ltp-eyebrow{font-size:10.5px;letter-spacing:1.35px}
+ #light-through-the-pines .ltp-hero .ltp-eyebrow:before{width:22px}
+ #light-through-the-pines .ltp-intro .ltp-dek{font-size:17px}#light-through-the-pines .ltp-hero-image{max-width:none}
+ #light-through-the-pines .ltp-intro .ltp-links .ltp-quiet svg{display:none}
+ #light-through-the-pines .ltp-artcap, #light-through-the-pines .ltp-artcap button{font-size:13px;gap:6px}
+ #light-through-the-pines .ltp-split{gap:4%;grid-template-columns:40% 1fr}#light-through-the-pines .ltp-sheen>div{grid-template-columns:17% 29% 1fr}
+ #light-through-the-pines .ltp-coords div{font-size:15px;grid-template-columns:36% 1fr}
+ #light-through-the-pines .ltp-pigments{gap:11px}#light-through-the-pines .ltp-pigments span{font-size:14px}
+ #light-through-the-pines .ltp-step-body{grid-template-columns:40% 1fr}
+ #light-through-the-pines .ltp-study .ltp-artcap>span{display:none}
+ #light-through-the-pines .ltp-under-art{align-items:flex-start;flex-direction:column;gap:7px}
+ #light-through-the-pines .ltp-study>div{top:calc(var(--nav) + 16px)}
+ #light-through-the-pines .ltp-study .ltp-picture{max-width:none;max-height:none}
+ #light-through-the-pines .ltp-rescuebar{gap:15px}
+ #light-through-the-pines .ltp-drills article{grid-template-columns:32% 1fr}
+ #light-through-the-pines .ltp-mixes td:first-child{padding-right:12px;width:13%}#light-through-the-pines .ltp-mixes td:last-child{white-space:nowrap}
+ #light-through-the-pines .ltp-toolsbar{gap:14px}
+}
+@media (max-width:740px){
+ #light-through-the-pines .ltp-base{--gutter:clamp(19px,6vw,36px);--nav:62px}
+ #light-through-the-pines .ltp-hero-grid, #light-through-the-pines .ltp-split, #light-through-the-pines .ltp-step-body, #light-through-the-pines .ltp-supplygrid, #light-through-the-pines .ltp-problems>div, #light-through-the-pines .ltp-rescuebar, #light-through-the-pines .ltp-checks, #light-through-the-pines .ltp-edge-grid{display:flex;flex-direction:column;align-items:stretch;gap:25px}
+ #light-through-the-pines .ltp-hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+ #light-through-the-pines .ltp-intro{display:contents}
+ #light-through-the-pines .ltp-intro .ltp-eyebrow{grid-row:1}#light-through-the-pines .ltp-intro h1{grid-row:2}#light-through-the-pines .ltp-intro .ltp-dek{grid-row:3}
+ #light-through-the-pines .ltp-hero-image{grid-row:4;width:min(100%,440px);justify-self:center;margin:20px 0 14px}
+ #light-through-the-pines .ltp-intro .ltp-summary{grid-row:5;margin:3px 0 16px;justify-content:center;gap:15px;font-size:14px}
+ #light-through-the-pines .ltp-intro .ltp-links{grid-row:6;justify-content:center;gap:28px}
+ #light-through-the-pines .ltp-intro .ltp-links .ltp-quiet svg{display:block}
+ #light-through-the-pines .ltp-hero{padding:29px 0 39px}
+ #light-through-the-pines .ltp-hero h1{font-size:clamp(46px,11.8vw,72px);margin:13px 0;letter-spacing:-.055em}
+ #light-through-the-pines .ltp-hero .ltp-eyebrow{font-size:11px;letter-spacing:1.5px}
+ #light-through-the-pines .ltp-intro .ltp-dek{font-size:17px;max-width:540px;line-height:1.5}
+ #light-through-the-pines .ltp-mat{padding:10px}#light-through-the-pines .ltp-artcap{padding-top:12px;min-height:36px}
+ #light-through-the-pines .ltp-artcap button{min-height:34px}#light-through-the-pines .ltp-artcap, #light-through-the-pines .ltp-artcap button{font-size:14px}
+ #light-through-the-pines .ltp-sheet:not(.ltp-hero){padding:50px 0}
+ #light-through-the-pines h2{font-size:clamp(32px,7.5vw,43px);line-height:1.14;margin:13px 0 15px}
+ #light-through-the-pines h3{font-size:23px}#light-through-the-pines .ltp-eyebrow{font-size:11px;letter-spacing:1.4px;gap:11px}#light-through-the-pines .ltp-eyebrow:before{width:22px}
+ #light-through-the-pines .ltp-caption{font-size:15px;margin-top:12px}#light-through-the-pines .ltp-heading{margin-bottom:27px}#light-through-the-pines .ltp-lead{font-size:17px}
+ #light-through-the-pines .ltp-left, #light-through-the-pines .ltp-study{align-self:center;width:100%;max-width:445px}
+ #light-through-the-pines .ltp-edge-grid{margin-top:22px;border:0;padding:0;gap:18px}
+ #light-through-the-pines .ltp-edge-grid h3{margin-bottom:6px}
+ #light-through-the-pines .ltp-supplygrid{gap:24px}#light-through-the-pines .ltp-extras{margin:22px 0 26px}#light-through-the-pines .ltp-sheen>div{display:block}
+ #light-through-the-pines .ltp-sheen strong, #light-through-the-pines .ltp-sheen span{display:block}#light-through-the-pines .ltp-sheen span{font-style:italic;color:var(--muted);font-size:15px;margin:3px 0}
+ #light-through-the-pines .ltp-note, #light-through-the-pines .ltp-caution, #light-through-the-pines .ltp-rescuebar aside{padding:18px}
+ #light-through-the-pines .ltp-pigments{display:flex;flex-direction:column;gap:9px;margin:26px 0}
+ #light-through-the-pines .ltp-pigments>div{display:grid;grid-template-columns:15% 18% 1fr auto;align-items:center;gap:10px}
+ #light-through-the-pines .ltp-pigments span{font-size:15px}#light-through-the-pines .ltp-pigment{height:32px;margin:0}
+ #light-through-the-pines .ltp-mixes, #light-through-the-pines .ltp-mixes tbody{display:block}#light-through-the-pines .ltp-mixes thead{position:absolute;clip:rect(0 0 0 0);overflow:hidden;width:1px;height:1px}
+ #light-through-the-pines .ltp-mixes tr{display:grid;padding:14px 0;grid-template-columns:24% 1fr auto;column-gap:15px;align-items:center}
+ #light-through-the-pines .ltp-mixes tr:first-child{border-top:1px solid var(--rule)}
+ #light-through-the-pines .ltp-mixes tr>*{padding:0}#light-through-the-pines .ltp-mixes td:first-child{width:100%;grid-column:1;grid-row:1/4;padding:0}
+ #light-through-the-pines .ltp-mixes td:first-child .ltp-plate{max-width:none}#light-through-the-pines .ltp-mixes th{font-size:16px;grid-column:2/4;grid-row:1}
+ #light-through-the-pines .ltp-mixes td:nth-child(3){grid-column:2/4;grid-row:2}#light-through-the-pines .ltp-mixes td:nth-child(4){grid-column:2;grid-row:3;color:var(--muted);font-size:14px}
+ #light-through-the-pines .ltp-mixes td:last-child{grid-column:3;grid-row:3;font-size:14px}#light-through-the-pines .ltp-mixes td:last-child a{text-align:center;min-width:21px;line-height:1.85}
+ #light-through-the-pines .ltp-mobile-label{display:inline;font-weight:500;color:var(--muted)}
+ #light-through-the-pines .ltp-drills{gap:26px}#light-through-the-pines .ltp-drills article{display:block;padding:25px 0 0}
+ #light-through-the-pines .ltp-drills figure{width:56%;max-width:250px;margin:0 0 22px}
+ #light-through-the-pines .ltp-raygrid, #light-through-the-pines .ltp-gallery{gap:28px 16px}
+ #light-through-the-pines .ltp-raygrid h3, #light-through-the-pines .ltp-gallery h3{font-size:19px;margin:13px 0 8px}
+ #light-through-the-pines .ltp-raygrid h3 small, #light-through-the-pines .ltp-gallery h3 small{display:block;font-size:12px;margin:0 0 4px}
+ #light-through-the-pines .ltp-raygrid p, #light-through-the-pines .ltp-gallery p, #light-through-the-pines .ltp-gallery b{font-size:14px}
+ #light-through-the-pines .ltp-gallery a{display:block}#light-through-the-pines .ltp-dark .ltp-links{gap:14px}
+ #light-through-the-pines .ltp-study>div{position:static}
+ #light-through-the-pines .ltp-study .ltp-artcap>span{display:inline}
+ #light-through-the-pines .ltp-under-art{flex-direction:row;align-items:center;margin-top:12px;gap:6px}
+ #light-through-the-pines .ltp-recipe div+div{margin-top:16px}#light-through-the-pines .ltp-caution{margin:20px 0}
+ #light-through-the-pines .ltp-rescuebar{gap:13px;margin-top:23px}
+ #light-through-the-pines .ltp-takeaway{font-size:17px}
+ #light-through-the-pines .ltp-problems>div{gap:9px;padding:18px 0}
+ #light-through-the-pines .ltp-problems>div strong{font-size:19px}#light-through-the-pines .ltp-problems>div>div p{font-size:15px;margin-top:3px}
+ #light-through-the-pines .ltp-problems{margin-bottom:30px}#light-through-the-pines .ltp-checks{gap:10px}
+ #light-through-the-pines .ltp-endnote .ltp-wrap{align-items:start;flex-direction:column}#light-through-the-pines .ltp-endnote .ltp-wrap>div{align-items:start;gap:12px}
+ #light-through-the-pines .ltp-stepnav :is(a,.ltp-quiet){font-size:14px;gap:6px}
+ #light-through-the-pines .ltp-vbar, #light-through-the-pines .ltp-vnav{font-size:14px;gap:10px;padding-inline:18px}#light-through-the-pines #ltp-viewer-title{font-size:17px}#light-through-the-pines .ltp-vbar #ltp-magnify span{display:none}
+ #light-through-the-pines .ltp-links{gap:18px}
+}
+@media (max-width:540px){
+ #light-through-the-pines .ltp-brand{font-size:17.5px;gap:8px;letter-spacing:-.6px}#light-through-the-pines .ltp-brandmark{width:36px}
+ #light-through-the-pines .ltp-topacts{gap:6px}#light-through-the-pines #ltp-print{width:36px;height:42px;border:0;padding:0}#light-through-the-pines #ltp-print .ltp-ico{width:20px;height:20px}#light-through-the-pines #ltp-print span{display:none}
+ #light-through-the-pines .ltp-eyebrow{flex-wrap:nowrap}
+ #light-through-the-pines .ltp-intro .ltp-links{gap:22px}#light-through-the-pines .ltp-intro .ltp-links a{font-size:14px}
+ #light-through-the-pines .ltp-gallery h3{font-size:20px}#light-through-the-pines .ltp-gallery p{margin-top:6px}
+ #light-through-the-pines .ltp-raygrid{display:flex;flex-direction:column;gap:24px}#light-through-the-pines .ltp-raygrid article{display:grid;grid-template-columns:36% 1fr;grid-template-rows:auto 1fr;gap:6px 14px}#light-through-the-pines .ltp-raygrid .ltp-plate{grid-row:1/3}
+ #light-through-the-pines .ltp-raygrid h3{margin:0;font-size:20px}#light-through-the-pines .ltp-raygrid h3 small{display:inline;margin-right:7px}#light-through-the-pines .ltp-raygrid p{font-size:15px}
+ #light-through-the-pines .ltp-stepnav .ltp-quiet span{display:none}
+ #light-through-the-pines .ltp-stepnav .ltp-quiet{width:38px;height:38px;border:1px solid var(--rule);border-radius:50%}
+ #light-through-the-pines .ltp-print-link, #light-through-the-pines .ltp-primary{min-height:46px}
+ #light-through-the-pines .ltp-moves li{padding-left:32px}#light-through-the-pines .ltp-moves li:before{font-size:18px}
+ #light-through-the-pines .ltp-pigments>div{gap:7px}#light-through-the-pines .ltp-pigments strong, #light-through-the-pines .ltp-pigments span{font-size:14px}#light-through-the-pines .ltp-pigments small{font-size:12px}
+}
+@media (max-width:375px){
+ #light-through-the-pines .ltp-base{--gutter:17px}
+ #light-through-the-pines .ltp-brand{font-size:16px}#light-through-the-pines .ltp-brandmark{width:31px}#light-through-the-pines .ltp-hero h1{font-size:44px}
+ #light-through-the-pines .ltp-intro .ltp-summary{gap:11px;font-size:13px}#light-through-the-pines .ltp-intro .ltp-links{gap:15px}#light-through-the-pines .ltp-primary{gap:10px;padding:12px 14px}
+ #light-through-the-pines .ltp-intro .ltp-links .ltp-quiet svg{display:none}#light-through-the-pines .ltp-artcap, #light-through-the-pines .ltp-artcap button{font-size:12px}
+ #light-through-the-pines .ltp-raygrid article{grid-template-columns:32% 1fr}#light-through-the-pines .ltp-gallery{gap:22px 12px}
+ #light-through-the-pines .ltp-under-art, #light-through-the-pines .ltp-mixes td:nth-child(4), #light-through-the-pines .ltp-mixes td:last-child{font-size:13px}
+}
+}
+@media (prefers-reduced-motion:reduce){#light-through-the-pines .ltp-base{scroll-behavior:auto}#light-through-the-pines *, #light-through-the-pines *::before, #light-through-the-pines *::after{transition:none!important}}
+
+#light-through-the-pines .ltp-base:not(.ltp-ready) .ltp-top{position:static}
+#light-through-the-pines .ltp-base:not(.ltp-ready) .ltp-navwrap{flex-wrap:wrap;gap:10px;padding-block:12px}
+#light-through-the-pines .ltp-base:not(.ltp-ready) nav{display:flex;flex-wrap:wrap;gap:5px 15px}
+#light-through-the-pines .ltp-base:not(.ltp-ready) nav a{padding:2px 0}
+#light-through-the-pines .ltp-base.ltp-ready .ltp-picture{cursor:zoom-in}
+#light-through-the-pines .ltp-enlarged{overscroll-behavior:contain}
+
+/* Reuse the full paintings for swatches and close-up details. */
+#light-through-the-pines img.ltp-plate,
+#light-through-the-pines .ltp-window > img,
+#light-through-the-pines #ltp-full {padding:0;border:0;border-radius:0;box-shadow:none;float:none}
+#light-through-the-pines img.ltp-plate {margin:0;max-width:100%;min-width:0;vertical-align:middle}
+#light-through-the-pines .ltp-plate.ltp-window {position:relative;isolation:isolate}
+#light-through-the-pines .ltp-window > img {display:block;position:absolute;max-width:none;max-height:none;min-width:0;min-height:0;margin:0;object-fit:fill}
+#light-through-the-pines .ltp-plate.ltp-photo-crop {aspect-ratio:5/6;object-fit:cover;object-position:50% 0}
+#light-through-the-pines .ltp-download {font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#light-through-the-pines .ltp-download:hover {text-decoration-thickness:2px}
+#light-through-the-pines .ltp-dark .ltp-download:hover {color:#ffcf96}
+#light-through-the-pines .ltp-gallery > li, #light-through-the-pines .ltp-step-body > div,
+#light-through-the-pines .ltp-hero-grid > div, #light-through-the-pines .ltp-split > div{min-width:0}
+#light-through-the-pines .ltp-gallery a:hover img {box-shadow:0 0 0 3px #f7e6cc}
+</style>
+<style media="print">
+@page ltp-portrait{size:letter portrait;margin:.4in .5in}
+#light-through-the-pines .ltp-base{--gutter:0;--nav:0px;background:#fff;scroll-padding-top:0}
+#light-through-the-pines *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important}
+#light-through-the-pines .ltp-base{color:#253b33;line-height:1.38;background:white;font-size:10.6pt}
+#light-through-the-pines .ltp-base.ltp-ready .ltp-js, #light-through-the-pines .ltp-js, #light-through-the-pines button, #light-through-the-pines .ltp-onweb, #light-through-the-pines .ltp-top, #light-through-the-pines .ltp-endnote, #light-through-the-pines dialog, #light-through-the-pines dialog[open], #light-through-the-pines .ltp-skip, #light-through-the-pines .ltp-hero .ltp-comparepic, #light-through-the-pines .ltp-artcap .ltp-js, #light-through-the-pines .ltp-hero .ltp-links, #light-through-the-pines .ltp-hero .ltp-dek, #light-through-the-pines .ltp-hero .ltp-summary, #light-through-the-pines .ltp-heading .ltp-onweb, #light-through-the-pines .ltp-mobile-label{display:none!important}
+#light-through-the-pines .ltp-onlyprint{display:block!important}
+#light-through-the-pines .ltp-base[data-only="pencil"] .ltp-sheet:not(#ltp-drawing), #light-through-the-pines .ltp-base[data-only="palette"] .ltp-sheet:not(#ltp-palette), #light-through-the-pines .ltp-base[data-only="steps"] .ltp-sheet:not(#ltp-steps){display:none!important}
+#light-through-the-pines .ltp-wrap, #light-through-the-pines .ltp-sheet{width:100%;max-width:none;padding:0;margin:0}
+#light-through-the-pines .ltp-sheet, #light-through-the-pines .ltp-sheet:not(.ltp-hero), #light-through-the-pines .ltp-sheet+.ltp-sheet{background:white;border:0;padding:0}
+#light-through-the-pines .ltp-sheet{break-after:page;page-break-after:always}
+#light-through-the-pines .ltp-sheet:last-child{break-after:auto;page-break-after:auto}
+#light-through-the-pines .ltp-hero-grid{display:block}
+#light-through-the-pines .ltp-intro{display:block;padding:0}
+#light-through-the-pines .ltp-hero-image{max-width:none;width:7.5in;height:9.24in}
+#light-through-the-pines .ltp-mat{padding:0;outline:none}
+#light-through-the-pines .ltp-hero .ltp-reveal, #light-through-the-pines .ltp-hero.ltp-showphoto .ltp-reveal, #light-through-the-pines .ltp-hero .ltp-showphoto .ltp-reveal{display:block}
+#light-through-the-pines .ltp-hero-image .ltp-plate{width:7.5in;height:9in}
+#light-through-the-pines .ltp-hero .ltp-eyebrow{font-size:8pt}
+#light-through-the-pines .ltp-hero .ltp-artcap{font-size:9pt;padding-top:.06in;min-height:0}
+#light-through-the-pines h1, #light-through-the-pines h1 em, #light-through-the-pines .ltp-hero h1{display:block;letter-spacing:-.04em;font-size:25pt;line-height:1.05;margin:3pt 0 6pt}
+#light-through-the-pines h1 br{display:none}#light-through-the-pines h1 em{display:inline;margin:0}#light-through-the-pines h1 em:before{content:' '}
+#light-through-the-pines .ltp-eyebrow, #light-through-the-pines .ltp-state, #light-through-the-pines .ltp-caution>strong, #light-through-the-pines .ltp-rescuebar strong, #light-through-the-pines .ltp-mixes thead th, #light-through-the-pines .ltp-recipe dt{font-size:8pt;letter-spacing:1.2px}
+#light-through-the-pines h2{font-size:23pt;margin:7pt 0;letter-spacing:-.04em}
+#light-through-the-pines h3{font-size:15pt;margin-bottom:6pt}
+#light-through-the-pines .ltp-heading{max-width:none;margin-bottom:15pt}
+#light-through-the-pines .ltp-lead, #light-through-the-pines .ltp-caption, #light-through-the-pines .ltp-takeaway{font-size:11pt;line-height:1.36}
+#light-through-the-pines .ltp-caption{font-size:9.5pt;margin-top:7pt}
+#light-through-the-pines .ltp-split, #light-through-the-pines .ltp-planrow, #light-through-the-pines .ltp-value-grid{display:grid;grid-template-columns:42% 1fr;gap:5%;align-items:start}
+#light-through-the-pines .ltp-prose h3:not(:first-child){margin-top:14pt}
+#light-through-the-pines #ltp-plan .ltp-split{margin-top:18pt;border-bottom:1px solid #bbb;padding-bottom:12pt;margin-bottom:14pt}
+#light-through-the-pines .ltp-hardcopy-map .ltp-coords{display:grid;grid-template-columns:1fr 1fr;gap:0 13pt;margin:5pt 0 0}
+#light-through-the-pines .ltp-coords div{font-size:8.8pt;grid-template-columns:36% 1fr;padding:5pt 0;gap:4pt}
+#light-through-the-pines .ltp-tones li{padding:8pt 0;gap:10pt}#light-through-the-pines .ltp-tones p, #light-through-the-pines .ltp-edge-grid p{font-size:10pt}#light-through-the-pines .ltp-tone{width:24pt}
+#light-through-the-pines .ltp-edge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17pt;padding-top:17pt;margin-top:22pt}
+#light-through-the-pines #ltp-drawing .ltp-heading{height:.43in;display:flex;margin:0;justify-content:space-between;align-items:start}
+#light-through-the-pines #ltp-drawing .ltp-heading .ltp-eyebrow, #light-through-the-pines #ltp-drawing .ltp-heading .ltp-lead, #light-through-the-pines #ltp-drawing .ltp-locations{display:none}
+#light-through-the-pines #ltp-drawing h2{font-size:0;margin:0}#light-through-the-pines #ltp-drawing h2:after{font-size:19pt;content:'Pencil guide   /   7½ × 9 inches'}
+#light-through-the-pines .ltp-pencil-grid{display:block}
+#light-through-the-pines .ltp-pencil-grid .ltp-left, #light-through-the-pines .ltp-pencil-grid .ltp-picture, #light-through-the-pines .ltp-pencil-grid .ltp-plate{width:7.5in;max-width:none}
+#light-through-the-pines .ltp-pencil-grid .ltp-plate, #light-through-the-pines .ltp-pencil-grid .ltp-picture{height:9in}
+#light-through-the-pines .ltp-outline{outline:0}
+#light-through-the-pines .ltp-measure{display:flex!important;align-items:center;font-size:8pt;gap:9pt;height:.235in}
+#light-through-the-pines .ltp-measure i{display:block;width:1in;height:.07in;border-inline:1px solid #222;background:linear-gradient(transparent 43%,#222 43%,#222 56%,transparent 56%)}
+#light-through-the-pines .ltp-pencil-note{font-size:9.25pt;margin-top:1pt}
+#light-through-the-pines .ltp-supplygrid{display:grid;gap:4%;grid-template-columns:1fr 1fr}
+#light-through-the-pines .ltp-supplygrid p+p{margin-top:8pt}#light-through-the-pines .ltp-brushes li{margin-bottom:6pt}
+#light-through-the-pines .ltp-extras{padding:11pt 0;margin:15pt 0 18pt}
+#light-through-the-pines .ltp-sheen{margin:12pt 0 16pt}
+#light-through-the-pines .ltp-sheen>div{display:grid;grid-template-columns:17% 31% 1fr;gap:7pt;padding:7pt 0;font-size:9.8pt}
+#light-through-the-pines .ltp-sheen span{font-style:normal;margin:0;font-size:9.8pt}
+#light-through-the-pines .ltp-note, #light-through-the-pines .ltp-caution, #light-through-the-pines .ltp-rescuebar aside{padding:10pt 12pt}
+#light-through-the-pines .ltp-note p, #light-through-the-pines .ltp-caution p, #light-through-the-pines .ltp-rescuebar p{margin-top:3pt}
+#light-through-the-pines #ltp-palette{font-size:10pt}
+#light-through-the-pines .ltp-pigments{display:grid;grid-template-columns:repeat(5,1fr);gap:10pt;margin:0 0 13pt}
+#light-through-the-pines .ltp-pigments>div{display:flex;align-items:stretch;gap:0}
+#light-through-the-pines .ltp-pigment{height:14pt;margin-bottom:4pt}#light-through-the-pines .ltp-pigments span, #light-through-the-pines .ltp-pigments strong{font-size:9pt}
+#light-through-the-pines .ltp-pigments small{font-size:8pt}
+#light-through-the-pines .ltp-mixes{display:table;margin:9pt 0 14pt;font-size:9.6pt}
+#light-through-the-pines .ltp-mixes thead{display:table-header-group;position:static;clip:auto;width:auto;height:auto}
+#light-through-the-pines .ltp-mixes tbody{display:table-row-group}#light-through-the-pines .ltp-mixes tr{display:table-row}
+#light-through-the-pines .ltp-mixes td, #light-through-the-pines .ltp-mixes th, #light-through-the-pines .ltp-mixes td:nth-child(4), #light-through-the-pines .ltp-mixes td:last-child{display:table-cell;padding:5pt 4pt 5pt 0;font-size:9.4pt}
+#light-through-the-pines .ltp-mixes td:first-child{width:13%;padding-right:9pt}#light-through-the-pines .ltp-mixes a{min-width:10pt;text-decoration:none}#light-through-the-pines .ltp-mixes td:first-child .ltp-plate{width:56pt}
+#light-through-the-pines .ltp-dilute{margin:0}#light-through-the-pines .ltp-dilute p+p{margin-top:6pt}
+#light-through-the-pines #ltp-practice{font-size:10pt}#light-through-the-pines .ltp-drills{display:grid;gap:15pt}
+#light-through-the-pines .ltp-drills article{display:grid;grid-template-columns:30% 1fr;gap:4%;padding-top:11pt}
+#light-through-the-pines .ltp-drills figure{width:100%;margin:0}
+#light-through-the-pines .ltp-drills p+p{margin-top:5pt}
+#light-through-the-pines .ltp-drills a, #light-through-the-pines .ltp-textlink{display:none}
+#light-through-the-pines .ltp-raygrid{display:grid;grid-template-columns:1fr 1fr;gap:11pt 25pt;margin-bottom:15pt}
+#light-through-the-pines .ltp-raygrid article{display:block}#light-through-the-pines .ltp-raygrid .ltp-plate{width:170pt;margin:auto}
+#light-through-the-pines .ltp-raygrid h3, #light-through-the-pines .ltp-gallery h3{font-size:13pt;margin:8pt 0 4pt}#light-through-the-pines .ltp-raygrid h3 small, #light-through-the-pines .ltp-gallery h3 small, #light-through-the-pines h3 small{display:inline;margin-right:5pt;font-size:9pt}
+#light-through-the-pines .ltp-raygrid p{font-size:9.9pt}#light-through-the-pines #ltp-rays .ltp-note{font-size:9pt}
+#light-through-the-pines .ltp-dark, #light-through-the-pines .ltp-dark h2, #light-through-the-pines .ltp-dark h3, #light-through-the-pines .ltp-dark .ltp-lead, #light-through-the-pines .ltp-dark b, #light-through-the-pines .ltp-dark a, #light-through-the-pines .ltp-dark .ltp-gallery p{color:#1A3D33}
+#light-through-the-pines .ltp-dark .ltp-eyebrow, #light-through-the-pines .ltp-dark .ltp-state, #light-through-the-pines .ltp-dark h3 small{color:var(--amber)}
+#light-through-the-pines .ltp-gallery{display:grid;grid-template-columns:1fr 1fr;gap:13pt 16pt;margin:0}
+#light-through-the-pines .ltp-gallery a{display:grid;grid-template-columns:36% 1fr;gap:5%;padding-top:10pt;border-top:1px solid var(--rule)}
+#light-through-the-pines .ltp-gallery h3{margin:0 0 4pt}#light-through-the-pines .ltp-gallery p, #light-through-the-pines .ltp-gallery b{font-size:9.25pt}
+#light-through-the-pines .ltp-gallery p{margin:3pt 0}#light-through-the-pines .ltp-state{font-size:8pt}
+#light-through-the-pines .ltp-painting{font-size:10.45pt}
+#light-through-the-pines .ltp-step-body{display:block}
+#light-through-the-pines .ltp-study{float:left;width:50%;max-width:none;margin:0 18pt 0 0}
+#light-through-the-pines .ltp-study>div{position:static}
+#light-through-the-pines .ltp-study .ltp-picture, #light-through-the-pines .ltp-study .ltp-plate{max-width:none;max-height:none;width:100%}
+#light-through-the-pines .ltp-study .ltp-artcap{display:none}
+#light-through-the-pines .ltp-under-art{display:flex;flex-direction:row;gap:5pt;font-size:8.8pt;margin:0;padding:7pt 0;border:none}
+#light-through-the-pines .ltp-under-art .ltp-ico{display:none}#light-through-the-pines .ltp-recipe dt, #light-through-the-pines .ltp-caution>strong, #light-through-the-pines .ltp-rescuebar strong{margin-bottom:2pt}
+#light-through-the-pines .ltp-recipe div+div{margin-top:10pt}#light-through-the-pines .ltp-recipe, #light-through-the-pines .ltp-caution{margin-left:calc(50% + 18pt);margin-right:0}
+#light-through-the-pines .ltp-caution{margin-block:11pt}
+#light-through-the-pines .ltp-moves{clear:both;border-top:1px solid var(--rule);padding-top:10pt}
+#light-through-the-pines .ltp-moves li, #light-through-the-pines .ltp-moves li:first-child, #light-through-the-pines .ltp-moves li:last-child{padding:0 0 6pt 22pt;border:0;line-height:1.31}
+#light-through-the-pines .ltp-moves li:before{font-size:11pt}
+#light-through-the-pines .ltp-rescuebar{display:grid;grid-template-columns:1fr 1fr;gap:12pt;margin-top:3pt;font-size:9.3pt;line-height:1.29}
+#light-through-the-pines .ltp-rescuebar aside{padding:8pt}
+#light-through-the-pines .ltp-takeaway{font-size:9.5pt;margin-top:8pt}
+#light-through-the-pines #ltp-finish{font-size:10pt}#light-through-the-pines .ltp-problems>div{display:grid;grid-template-columns:31% 1fr;gap:5%;padding:8pt 0}
+#light-through-the-pines .ltp-problems>div>div p, #light-through-the-pines .ltp-problems>div strong{font-size:9.7pt}
+#light-through-the-pines .ltp-problems{margin-bottom:15pt}#light-through-the-pines .ltp-checks{display:grid;grid-template-columns:1fr 1fr;gap:6pt;margin:10pt 0}
+#light-through-the-pines .ltp-checks li{font-size:9.5pt;gap:6pt}#light-through-the-pines .ltp-checks .ltp-ico{margin:0;width:13pt;height:13pt}
+
+#light-through-the-pines #ltp-drawing .ltp-pencil-grid .ltp-picture{border:0}
+#light-through-the-pines #ltp-drawing .ltp-pencil-note{line-height:1.28}
+#light-through-the-pines #ltp-drawing .ltp-measure i{border:0;position:relative;background:none}
+#light-through-the-pines .ltp-measure i:before{content:"";position:absolute;inset:0;border-inline:1pt solid #214237}
+#light-through-the-pines .ltp-measure i:after{content:"";position:absolute;top:50%;width:100%;border-top:.65pt solid #214237}
+#light-through-the-pines #ltp-drawing .ltp-measure{padding-top:2pt}
+#light-through-the-pines .ltp-sheet .ltp-wrap{display:flow-root}
+#light-through-the-pines .ltp-sheet{page:ltp-portrait}
+#light-through-the-pines .ltp-base{font-family:Arial,sans-serif}
+#light-through-the-pines .ltp-hero #ltp-mode{font-size:0}
+#light-through-the-pines .ltp-hero #ltp-mode:before{content:"Finished study · 7½ × 9 in";font-size:9pt}
+#light-through-the-pines {isolation:auto;container-type:normal}
+body.ltp-printing *:has(#light-through-the-pines),body.ltp-printing{display:block!important;position:static!important;width:auto!important;max-width:none!important;height:auto!important;overflow:visible!important;margin:0!important;padding:0!important;transform:none!important}
+body.ltp-printing > :not(#light-through-the-pines):not(:has(#light-through-the-pines)),body.ltp-printing *:has(#light-through-the-pines) > :not(#light-through-the-pines):not(:has(#light-through-the-pines)){display:none!important}
+
+</style>
+<div class="ltp-base">
+<a class="ltp-skip" href="#ltp-plan">Skip to the lesson</a>
+<div class="ltp-top" id="ltp-mast"><div class="ltp-navwrap">
+<a class="ltp-brand" href="#light-through-the-pines"><svg class="ltp-brandmark" width="47" height="44" viewBox="0 0 54 48" fill="none" aria-hidden="true"><circle cx="31" cy="21" r="14" fill="#DE9452"/><path fill="#224C40" d="M13 2 6 17l4-2-7 12 6-2-8 12 11-2v6h3v-6l11 2-8-12 6 2-7-12 4 2zM29 15l-5 11 3-1-5 8 4-1-5 8h16l-5-8 4 1-5-8 3 1zm13 7-4 8 2-1-3 6 2-.7-4 6h14l-4-6 2 .7-3-6 2 1z"/><path d="M3 42q20-4 48 0M10 45q11-1 26 0" stroke="#224C40" stroke-width="1.4" stroke-linecap="round"/></svg><span>Watercolor workshop</span></a>
+<nav id="ltp-chapters" aria-label="Lesson sections"><a href="#ltp-plan">Plan</a><a href="#ltp-materials">Materials</a><a href="#ltp-practice">Practice</a><a href="#ltp-steps">Painting steps</a><a href="#ltp-finish">Finish</a></nav>
+<div class="ltp-topacts"><button type="button" id="ltp-print" class="ltp-js" aria-label="Print lesson" data-print="lesson"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h1"/></svg><span>Print<span class="ltp-wide"> lesson</span></span></button>
+<button type="button" id="ltp-menu" class="ltp-js" aria-label="Open lesson menu" aria-controls="ltp-chapters" aria-expanded="false"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
+</div></div>
+<div class="ltp-content">
+
+<section id="ltp-start" class="ltp-sheet ltp-hero">
+<div class="ltp-wrap ltp-hero-grid">
+<div class="ltp-intro">
+<p class="ltp-eyebrow">A beginner’s watercolor class</p>
+<h1>Light through<br><em>the pines</em></h1>
+<p class="ltp-dek">Paint a glowing sunset, backlit pines and two shafts of golden light falling across a quiet clearing.</p>
+<div class="ltp-summary"><span>5 pigments</span><i></i><span>3 brushes</span><i></i><span>8 steps</span></div>
+<div class="ltp-links"><a class="ltp-primary" href="#ltp-plan">Start the lesson <svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a><a href="#ltp-steps" class="ltp-quiet"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> View steps</a></div>
+</div>
+<div class="ltp-hero-image">
+<div class="ltp-mat"><figure class="ltp-picture ltp-reveal" data-art="8">
+<img class="ltp-plate" src="images/08-finished-painting.webp" alt="The finished watercolor. Beneath a blue-gray sky, two golden rays stream down-left past dark pines onto a patch of tawny grass." width="1145" height="1374" data-pines="8" fetchpriority="high">
+<button type="button" class="ltp-zoom ltp-js" aria-label="Enlarge finished painting" data-open="8"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></figure><figure class="ltp-picture ltp-comparepic" data-art="photo"><img class="ltp-plate ltp-photo-crop" src="images/reference-photo.webp" alt="Source photograph of late sunlight breaking through tall pines and reaching a clearing. The rail is cropped out." width="1320" height="1584" data-pines="photo">
+<button type="button" class="ltp-zoom ltp-js" aria-label="Enlarge source photograph" data-open="photo"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></figure></div>
+<div class="ltp-artcap"><span id="ltp-mode" aria-live="polite">Finished study <b>·</b> 7½ × 9 in</span><button type="button" id="ltp-compare" class="ltp-js" aria-pressed="false"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M9 5H3v14h6M15 5h6v14h-6M3 16l4-5 2 2M15 13l2-3 4 6"/></svg><span>Show photo</span></button></div>
+</div>
+</div></section>
+
+<section id="ltp-plan" class="ltp-sheet"><div class="ltp-wrap">
+<div class="ltp-heading"><p class="ltp-eyebrow">Composition</p><h2>Follow the light into the clearing</h2><p class="ltp-lead">Find the little pine that catches the sun. Then look down and left, through the warm air to the narrow patch on the ground. Those two stops give this painting its movement.</p></div><div class="ltp-split ltp-planrow"><div class="ltp-left"><figure class="ltp-picture ltp-phototicks" data-art="photo">
+<img class="ltp-plate" src="images/reference-photo.webp" alt="Source photograph of late sunlight breaking through tall pines and reaching a clearing, with a blurred wooden rail at the bottom." width="1320" height="1746" data-pines="photo">
+<button type="button" class="ltp-zoom ltp-js" aria-label="Enlarge source photograph" data-open="photo"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></figure><p class="ltp-caption">The side marks show the crop. Keep the top and full width of the photo. Trim about 9% off the bottom for a 5-to-6 width-to-height ratio.</p></div><div class="ltp-prose"><h3>Keep the two openings</h3>
+<p>The sun floats just right of center. The gap in the distant pines sits left of center. Keep them offset. A tall, cropped trunk gives the left side weight. Two thinner pines on the right let light through.</p><h3>Simplify three big shapes</h3>
+<p>Keep a rolling cloud ceiling and a lower shelf. Make each wooded bank one connected shape with a few gaps. Give the field a shallow slope and two broad shadows. Group needles into boughs and grasses into small tufts.</p><h3>Make room for the glow</h3>
+<p>Omit the rail, bright flare, scattered sticks and most litter. Narrow the blown-out white band to one white sun surrounded by pale yellow. Let the upper sky lean cooler and the distant trees fade into amber. The contrast makes the air feel warm.</p></div></div><div class="ltp-onlyprint ltp-hardcopy-map"><h3>Place seven landmarks</h3>
+<p>Use the <b>painted rectangle</b> as your ruler. Measure across from the left, then down from the top. The study lowers the sun a few percentage points to give the clouds more room.</p><dl class="ltp-coords"><div><dt>Sun center</dt><dd>56% across, 46% down</dd></div><div><dt>Small pine top</dt><dd>60% across, 42% down</dd></div><div><dt>Distant opening</dt><dd>41% across, 54–55% down</dd></div><div><dt>Left trunk</dt><dd>2% across, off the top</dd></div><div><dt>Two right tips</dt><dd>80% / 31% and 91% / 25%</dd></div><div><dt>Woodland floor</dt><dd>76% down left, 69% right</dd></div><div><dt>Fading rays</dt><dd>30% and 40% across, 73% down</dd></div></dl></div></div></section>
+
+<section id="ltp-values" class="ltp-sheet ltp-wash"><div class="ltp-wrap">
+<div class="ltp-heading"><p class="ltp-eyebrow">Values &amp; edges</p><h2>Give the sun the only white</h2><p class="ltp-lead">Value means how light or dark a shape looks. Squint at the study until the branches disappear. The light should still travel from the sun to the grass.</p></div><div class="ltp-split ltp-value-grid"><div class="ltp-left"><figure class="ltp-picture" data-art="9">
+<img class="ltp-plate" src="images/five-values.png" alt="Five-tone plan with a pure white sun, pale gold sky and rays, middle gray clouds and haze, and the deepest darks on the outer trees." width="1145" height="1374" data-pines="9">
+<button type="button" class="ltp-zoom ltp-js" aria-label="Enlarge five-value study" data-open="9"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></figure><p class="ltp-caption">Read these shapes as guides to brightness. The rays have firm borders here so you can see their direction. In paint, let their edges dissolve.</p></div><ol class="ltp-tones">
+<li><span class="ltp-tone" style="background:#fff;color:#192e28">1</span><div><strong>White paper</strong>
+<p>Keep the sun about 4 mm wide. Everything else gets at least a tint.</p></div></li>
+<li><span class="ltp-tone" style="background:#dadada;color:#192e28">2</span><div><strong>Light</strong>
+<p>Pale gold halo, peach sky breaks, brighter shaft and a few gold flecks.</p></div></li>
+<li><span class="ltp-tone" style="background:#a1a1a1;color:#192e28">3</span><div><strong>Middle</strong>
+<p>Blue-gray clouds, far trees, warm air, weaker shaft and the lit field.</p></div></li>
+<li><span class="ltp-tone" style="background:#636363;color:#fff">4</span><div><strong>Dark</strong>
+<p>Near foliage, little pine beside the sun, broad ground shadows and the side banks.</p></div></li>
+<li><span class="ltp-tone" style="background:#292929;color:#fff">5</span><div><strong>Deepest dark</strong>
+<p>A few joined pockets under the left boughs, lower right trunks and outside corners.</p></div></li></ol></div><div class="ltp-edge-grid"><div><h3>Hard edges</h3>
+<p>A clear boundary. Keep a few crisp tips against the bright sky, especially beside the sun. Paint on dry paper.</p></div><div><h3>Soft edges</h3>
+<p>A blurred boundary. Let cloud bases and the two shafts spread slightly on evenly moist paper.</p></div><div><h3>Lost edges</h3>
+<p>No visible boundary. Merge trunk bases into shade. Let the ends of the rays disappear into warm grass.</p></div></div></div></section>
+
+<section id="ltp-drawing" class="ltp-sheet"><div class="ltp-wrap">
+<div class="ltp-heading"><p class="ltp-eyebrow">Preliminary drawing</p><h2>Place seven landmarks</h2><p class="ltp-lead">Use the <b>painted rectangle</b> as your ruler. Measure across from the left, then down from the top. The study lowers the sun a few percentage points to give the clouds more room.</p></div><div class="ltp-split ltp-pencil-grid"><div class="ltp-left"><figure class="ltp-picture ltp-outline" data-art="0">
+<img class="ltp-plate" src="images/pencil-guide.webp" alt="Sparse pencil guide with a large left trunk, two slender right pines, a small sun and a sloping line for the edge of the clearing." width="1145" height="1374" data-pines="0">
+<button type="button" class="ltp-zoom ltp-js" aria-label="Enlarge pencil drawing" data-open="0"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></figure><div class="ltp-measure"><span>1 inch at 100% scale</span><i></i></div></div><div class="ltp-locations">
+<p>Draw two faint ticks for the 4 mm sun, a few trunks and a broken tree line. Leave the grass, clouds and rays undrawn. Dab with a soft eraser to lighten the lines before painting.</p><dl class="ltp-coords"><div><dt>Sun center</dt><dd>56% across, 46% down</dd></div><div><dt>Small pine top</dt><dd>60% across, 42% down</dd></div><div><dt>Distant opening</dt><dd>41% across, 54–55% down</dd></div><div><dt>Left trunk</dt><dd>2% across, off the top</dd></div><div><dt>Two right tips</dt><dd>80% / 31% and 91% / 25%</dd></div><div><dt>Woodland floor</dt><dd>76% down left, 69% right</dd></div><div><dt>Fading rays</dt><dd>30% and 40% across, 73% down</dd></div></dl><button type="button" class="ltp-js ltp-print-link" data-print="pencil"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h1"/></svg>Print pencil guide</button><p class="ltp-caption">For a 7½ × 9-inch guide, print on US Letter at 100% with headers and footers turned off. Check the one-inch line on the printout.</p></div></div><p class="ltp-onlyprint ltp-pencil-note">Copy the sun position, trunks and broken outline lightly. Omit the rays, clouds and grass. The reference rectangle measures 7½ × 9 inches.</p></div></section>
+
+<section id="ltp-materials" class="ltp-sheet ltp-wash"><div class="ltp-wrap">
+<div class="ltp-heading"><p class="ltp-eyebrow">Materials</p><h2>Set up before the paper gets wet</h2><p class="ltp-lead">Use a round brush that springs back to a point. Its side makes the broad pine boughs and its tip gives you the little breaks of sky.</p></div><div class="ltp-supplygrid"><div><h3>Paper &amp; tools</h3>
+<p><b>One 9 × 12 in sheet</b> of white, 100% cotton, 140 lb / 300 gsm, cold-pressed watercolor paper. Its slight texture catches broken strokes. Use matching scraps for your tests.</p>
+<p>Center a <b>7½ × 9 in</b> opening with low-tack tape on a rigid board. Allow ¾ in at the sides and 1½ in at top and bottom. Test the tape on scrap. Work flat so the wash stays put.</p></div>
+<div><h3>Three synthetic brushes</h3><ul class="ltp-brushes">
+<li><b>1-inch soft flat</b> for clean water, the first wash and the broad field shadows.</li>
+<li><b>No. 10 pointed round</b> for cloud shapes, woodland masses and broken boughs.</li>
+<li><b>No. 4 pointed round</b> for the sun, tree tips, thin trunks and a few grass heads.</li></ul><p class="ltp-caption">Sizes vary. The large round should hold a puddle and come back to a fine tip.</p></div></div>
+<p class="ltp-extras"><b>Also gather</b> the five paints in the chart below, a white plate, two water jars, paper towel, an HB pencil, a soft eraser and a ruler. Keep one jar for rinsing and the other for clean water. Use the clean one around the sun.</p><h3>Read the surface in side light</h3>
+<p>Tip your head until you see a reflection. Look across the sheet after every few strokes. Trust the sheen more than the clock.</p><div class="ltp-sheen"><div><strong>Glossy wet</strong><span>Mirror shine or moving beads</span>
+<p>Broad blends only. Touch a blotted brush to puddles.</p></div><div><strong>Satin sheen</strong><span>Even glow, no moving water</span>
+<p>Add clouds or feather a shaft. Color moves a little.</p></div><div><strong>Damp</strong><span>Matte, still cool to the touch</span>
+<p>Stop adding water. Fresh liquid can push paint out.</p></div><div><strong>Bone dry</strong><span>Matte and room temperature</span>
+<p>Start the next layer. Test a painted margin first.</p></div></div><aside class="ltp-note"><strong>How much water is in the brush?</strong>
+<p><b>Full</b> means the bristles are plump but no drop hangs from the tip. For a <b>half load</b>, touch the side to the plate rim. A <b>thirsty brush</b> is rinsed and blotted until it just feels damp. It takes up liquid. A wet brush adds it and can leave a pale ring.</p></aside></div></section>
+
+<section id="ltp-palette" class="ltp-sheet"><div class="ltp-wrap">
+<div class="ltp-heading"><p class="ltp-eyebrow">Palette &amp; swatches</p><h2>Five paints for evening light</h2><p class="ltp-lead">Start with single-pigment transparent watercolors. Check the small code on the tube. Both siennas can be PBr7. Choose one raw and one burnt.</p></div><div class="ltp-pigments"><div><span class="ltp-pigment" style="background:#E8AD22"></span><strong>Yellow</strong><span>Nickel azo yellow</span><small>PY150</small></div><div><span class="ltp-pigment" style="background:#C4436C"></span><strong>Rose</strong><span>Quinacridone rose</span><small>PV19</small></div><div><span class="ltp-pigment" style="background:#4056A3"></span><strong>Blue</strong><span>Ultramarine blue</span><small>PB29</small></div><div><span class="ltp-pigment" style="background:#BF8B41"></span><strong>Raw</strong><span>Raw sienna</span><small>PBr7</small></div><div><span class="ltp-pigment" style="background:#A44B2D"></span><strong>Burnt</strong><span>Burnt sienna</span><small>PBr7</small></div></div>
+<p><b>One part</b> is one equal brushload of paint at the same starting strength. Mix the colors, then dilute. A touch means just the very tip. The samples come from the illustrations. Compare your own test when dry.</p><table class="ltp-mixes"><caption class="ltp-sr">Twelve color mixtures, with sample, parts of color, dilution and steps</caption><thead>
+<tr><th>Target</th><th>Area</th><th>Parts of color</th><th>Strength</th><th>Step</th></tr></thead><tbody>
+<tr><td><span class="ltp-plate ltp-window" style="aspect-ratio:108/30.1"><img src="images/01-first-light.webp" alt="" width="1145" height="1374" data-pines="1" style="width:1060.185185%;height:4564.784053%;left:-458.333333%;top:-2019.933555%"></span></td><th scope="row">Golden halo</th><td>6 yellow + a touch of burnt</td><td>Tea</td><td><span class="ltp-mobile-label">Step </span><a href="#ltp-step-1" aria-label="Step 1">1</a> <a href="#ltp-step-3" aria-label="Step 3">3</a></td></tr>
+<tr><td><span class="ltp-plate ltp-window" style="aspect-ratio:134/37.34"><img src="images/01-first-light.webp" alt="" width="1145" height="1374" data-pines="1" style="width:854.477612%;height:3679.700054%;left:-545.522388%;top:-1114.086770%"></span></td><th scope="row">Peach transition</th><td>4 raw + 1 rose</td><td>Weak tea</td><td><span class="ltp-mobile-label">Step </span><a href="#ltp-step-1" aria-label="Step 1">1</a> <a href="#ltp-step-3" aria-label="Step 3">3</a></td></tr>
+<tr><td><span class="ltp-plate ltp-window" style="aspect-ratio:140/39.02"><img src="images/02-high-clouds.webp" alt="" width="1145" height="1374" data-pines="2" style="width:817.857143%;height:3521.271143%;left:-250.000000%;top:-2455.151205%"></span></td><th scope="row">Warm foundation</th><td>3 raw + 1 burnt</td><td>Tea</td><td><span class="ltp-mobile-label">Step </span><a href="#ltp-step-1" aria-label="Step 1">1</a> <a href="#ltp-step-7" aria-label="Step 7">7</a></td></tr>
+<tr><td><span class="ltp-plate ltp-window" style="aspect-ratio:155/43.2"><img src="images/03-cloud-shelf.webp" alt="" width="1145" height="1374" data-pines="3" style="width:738.709677%;height:3180.555556%;left:-283.870968%;top:-321.759259%"></span></td><th scope="row">High clouds</th><td>4 blue + 1 burnt + a touch of rose</td><td>Coffee</td><td><span class="ltp-mobile-label">Step </span><a href="#ltp-step-2" aria-label="Step 2">2</a></td></tr>
+<tr><td><span class="ltp-plate ltp-window" style="aspect-ratio:175/48.77"><img src="images/03-cloud-shelf.webp" alt="" width="1145" height="1374" data-pines="3" style="width:654.285714%;height:2817.305721%;left:-324.000000%;top:-785.318844%"></span></td><th scope="row">Low cloud shelf</th><td>3 blue + 1 burnt + ½ rose</td><td>Tea to coffee</td><td><span class="ltp-mobile-label">Step </span><a href="#ltp-step-3" aria-label="Step 3">3</a></td></tr>
+<tr><td><span class="ltp-plate ltp-window" style="aspect-ratio:153/42.64"><img src="images/04-distant-haze.webp" alt="" width="1145" height="1374" data-pines="4" style="width:748.366013%;height:3222.326454%;left:-140.522876%;top:-1679.174484%"></span></td><th scope="row">Misty distance</th><td>3 raw + 1 burnt + 1 blue</td><td>Weak tea</td><td><span class="ltp-mobile-label">Step </span><a href="#ltp-step-4" aria-label="Step 4">4</a></td></tr>
+<tr><td><span class="ltp-plate ltp-window" style="aspect-ratio:174/48.49"><img src="images/05-sunbeams.webp" alt="" width="1145" height="1374" data-pines="5" style="width:658.045977%;height:2833.573933%;left:-478.160920%;top:-1608.579088%"></span></td><th scope="row">Middle woods</th><td>2 burnt + 2 blue + 1 raw</td><td>Coffee</td><td><span class="ltp-mobile-label">Step </span><a href="#ltp-step-5" aria-label="Step 5">5</a></td></tr>
+<tr><td><span class="ltp-plate ltp-window" style="aspect-ratio:65/18.11"><img src="images/08-finished-painting.webp" alt="" width="1145" height="1374" data-pines="8" style="width:1761.538462%;height:7586.968526%;left:-472.307692%;top:-3412.479293%"></span></td><th scope="row">Lit pine tips</th><td>2 raw + 1 burnt + a touch of blue</td><td>Coffee</td><td><span class="ltp-mobile-label">Step </span><a href="#ltp-step-5" aria-label="Step 5">5</a> <a href="#ltp-step-6" aria-label="Step 6">6</a></td></tr>
+<tr><td><span class="ltp-plate ltp-window" style="aspect-ratio:120/33.44"><img src="images/08-finished-painting.webp" alt="" width="1145" height="1374" data-pines="8" style="width:954.166667%;height:4108.851675%;left:-115.000000%;top:-1444.377990%"></span></td><th scope="row">Pine shadows</th><td>3 blue + 2 burnt + 1 raw</td><td>Milk</td><td><span class="ltp-mobile-label">Step </span><a href="#ltp-step-6" aria-label="Step 6">6</a></td></tr>
+<tr><td><span class="ltp-plate ltp-window" style="aspect-ratio:78/21.74"><img src="images/08-finished-painting.webp" alt="" width="1145" height="1374" data-pines="8" style="width:1467.948718%;height:6320.147194%;left:-473.076923%;top:-4645.814167%"></span></td><th scope="row">Gold on grass</th><td>3 yellow + 2 raw + 1 burnt</td><td>Tea to coffee</td><td><span class="ltp-mobile-label">Step </span><a href="#ltp-step-7" aria-label="Step 7">7</a></td></tr>
+<tr><td><span class="ltp-plate ltp-window" style="aspect-ratio:120/33.44"><img src="images/08-finished-painting.webp" alt="" width="1145" height="1374" data-pines="8" style="width:954.166667%;height:4108.851675%;left:-660.000000%;top:-3824.760766%"></span></td><th scope="row">Cool ground</th><td>3 blue + 3 burnt + ½ rose</td><td>Milk</td><td><span class="ltp-mobile-label">Step </span><a href="#ltp-step-7" aria-label="Step 7">7</a></td></tr>
+<tr><td><span class="ltp-plate ltp-window" style="aspect-ratio:76/21.18"><img src="images/08-finished-painting.webp" alt="" width="1145" height="1374" data-pines="8" style="width:1506.578947%;height:6487.252125%;left:-1.315789%;top:-2851.746931%"></span></td><th scope="row">Trunk accents</th><td>3 blue + 2 burnt</td><td>Cream</td><td><span class="ltp-mobile-label">Step </span><a href="#ltp-step-8" aria-label="Step 8">8</a></td></tr></tbody></table><div class="ltp-dilute"><h3>Dilute by sight</h3>
+<p>For a trial, start with one part of creamy mixed paint. Add about <b>12 parts water for tea</b> (a tint), <b>6 for coffee</b> (flows freely), <b>2 for milk</b> (rich but mobile) or only a damp brush for <b>cream</b> (holds a mark). Double the water for weak tea. Adjust to the way your paint flows.</p>
+<p><b>Test the dry color.</b> Washes often dry lighter. Compare a dry stripe with a fresh one. If your trial is too pale, add pigment to the next mix. Keep the sun wash delicate.</p></div><div class="ltp-links ltp-onweb"><button type="button" class="ltp-js ltp-print-link" data-print="palette"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h1"/></svg>Print mixing chart</button>
+<a class="ltp-download" href="images/mixing-chart.png" download>Download mixing chart (PNG)</a></div></div></section>
+
+<section id="ltp-practice" class="ltp-sheet ltp-wash"><div class="ltp-wrap">
+<div class="ltp-heading"><p class="ltp-eyebrow">Warm-ups</p><h2>Three five-minute rehearsals</h2><p class="ltp-lead">Make three postcard-size tests. First, wash the second scrap with pale gold around a tiny sun so it can dry while you practice the sky. Drying time is extra.</p></div><div class="ltp-drills">
+<article><figure><span class="ltp-plate ltp-window" style="aspect-ratio:603/488"><img src="images/03-cloud-shelf.webp" alt="High cloud over the peach transition" width="1145" height="1374" data-pines="3" style="width:189.883914%;height:281.557377%;left:-33.167496%;top:-18.852459%"></span></figure><div><h3><small>01</small> Make gold meet blue</h3>
+<p>Wet a strip, leaving a tiny circle dry. Brush golden tea around it. Glide weak peach above the yellow. Rinse and blot, then place a little blue-gray cloud mix at the top while the paper still shines softly.</p>
+<p>Let the colors approach through the peach. Do not stroke back through the join.</p><p class="ltp-success"><b>The disk stays white.</b> The cool and warm bands meet in a peach-gray transition with no green stripe.</p></div></article>
+<article><figure><span class="ltp-plate ltp-window" style="aspect-ratio:519/420"><img src="images/05-sunbeams.webp" alt="Warm shafts in the middle woods" width="1145" height="1374" data-pines="5" style="width:220.616570%;height:327.142857%;left:-51.830443%;top:-136.904762%"></span></figure><div><h3><small>02</small> Leave two beams in a shadow</h3>
+<p>On the dry gold scrap, rewet a small square to a satin sheen. Aim from a point near the upper right. Sweep the woodland mix at coffee strength down-left on either side of a widening gap. Add a thinner shadow inside it.</p>
+<p>With a rinsed, well-blotted brush, skim one edge in the same direction. Lift the tip as you finish.</p><p class="ltp-success"><b>Both lights point to one source.</b> One is fainter, and neither ends in a hard line.</p><a class="ltp-textlink" href="#ltp-rays">See the four close-ups <svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></article>
+<article><figure><span class="ltp-plate ltp-window" style="aspect-ratio:364/294"><img src="images/08-finished-painting.webp" alt="Separated clusters of pine boughs" width="1145" height="1374" data-pines="8" style="width:314.560440%;height:467.346939%;left:-212.912088%;top:-106.462585%"></span></figure><div><h3><small>03</small> Break a pine into clusters</h3>
+<p>On dry paper, pull one tapered trunk upward with the No. 4. Use the side of the No. 10 to press, turn and lift uneven clusters. Leave air between them. Try the same shape again in weak mist color.</p>
+<p>While the first tree still shines, touch warm brown to just two tips. Let some branches disappear into the mass.</p><p class="ltp-success"><b>The darker tree advances.</b> Both read as pines at arm’s length without a single drawn needle.</p></div></article></div></div></section>
+
+<section id="ltp-rays" class="ltp-sheet"><div class="ltp-wrap">
+<div class="ltp-heading"><p class="ltp-eyebrow">Practice detail  ·  Drill 2</p><h2>One brushstroke between two rays</h2><p class="ltp-lead">Try this on one small square of scrap paper. The first wash supplies the gold. Everything that follows happens in the shadows.</p></div><div class="ltp-raygrid">
+<article><span class="ltp-plate ltp-window" style="aspect-ratio:594/594"><img src="images/sunbeam-practice.webp" alt="Leave the sun dry" width="1254" height="1254" data-pines="11" style="width:211.111111%;height:211.111111%;left:-4.040404%;top:-4.040404%"></span><h3><small>A</small> Leave the sun dry</h3>
+<p>Brush pale gold around the tiny disk. Let it dry completely. Rewet the area below the sun until it has an even satin sheen.</p></article>
+<article><span class="ltp-plate ltp-window" style="aspect-ratio:594/594"><img src="images/sunbeam-practice.webp" alt="Shade the two sides" width="1254" height="1254" data-pines="11" style="width:211.111111%;height:211.111111%;left:-106.902357%;top:-4.040404%"></span><h3><small>B</small> Shade the two sides</h3>
+<p>With the No. 10, lay the middle-woods mix along both sides of a wedge. Keep it narrow at the top and open toward the lower left.</p></article>
+<article><span class="ltp-plate ltp-window" style="aspect-ratio:594/594"><img src="images/sunbeam-practice.webp" alt="Split the wedge" width="1254" height="1254" data-pines="11" style="width:211.111111%;height:211.111111%;left:-4.040404%;top:-106.734007%"></span><h3><small>C</small> Split the wedge</h3>
+<p>While satin, set the tip just below the sun. Pull a lighter shadow down-left. Press a little more as you go so the shadow grows wider.</p></article>
+<article><span class="ltp-plate ltp-window" style="aspect-ratio:594/594"><img src="images/sunbeam-practice.webp" alt="Lose the ends" width="1254" height="1254" data-pines="11" style="width:211.111111%;height:211.111111%;left:-106.902357%;top:-106.734007%"></span><h3><small>D</small> Lose the ends</h3>
+<p>Before the shine fades, skim one edge with a blotted brush and ease off the pressure. Let the weaker shaft blend into the lower shadow.</p></article></div><aside class="ltp-note"><strong>Do B, C and D in one wet passage.</strong>
+<p>If the color floods the gap, let the shine settle a little longer next time. If a line stays sharp, you waited too long.</p></aside><div class="ltp-links ltp-onweb"><button type="button" class="ltp-js ltp-quiet" data-open="11"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg> Enlarge study</button><a class="ltp-textlink" href="#ltp-step-5">Go to step 5 <svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></div></section>
+
+<section id="ltp-steps" class="ltp-sheet ltp-dark"><div class="ltp-wrap">
+<div class="ltp-heading"><p class="ltp-eyebrow">Easel sheet  ·  Five passes</p><h2>The eight steps at a glance</h2><p class="ltp-lead">Read steps 1 and 2 together. Continue straight from the first into the second. After that, let each step dry completely. <span class="ltp-onweb">Select a study for its full instructions.</span></p></div><ol class="ltp-gallery">
+<li><a href="#ltp-step-1">
+<img class="ltp-plate" src="images/01-first-light.webp" alt="" width="1145" height="1374" data-pines="1"><div><h3><small>01</small> First light</h3><b>Flat + No. 4</b>
+<p>Leave a 4 mm sun. Float gold into peach and raw sienna below.</p><span class="ltp-state">Stay wet</span></div></a></li>
+<li><a href="#ltp-step-2">
+<img class="ltp-plate" src="images/02-high-clouds.webp" alt="" width="1145" height="1374" data-pines="2"><div><h3><small>02</small> High clouds</h3><b>No. 10 at satin</b>
+<p>Touch in cool gray above the peach. Let the edges drift.</p><span class="ltp-state">Dry fully</span></div></a></li>
+<li><a href="#ltp-step-3">
+<img class="ltp-plate" src="images/03-cloud-shelf.webp" alt="" width="1145" height="1374" data-pines="3"><div><h3><small>03</small> Lower shelf</h3><b>No. 10 + No. 4</b>
+<p>Rewet a strip. Leave warm breaks. Add small bars on dry sky.</p><span class="ltp-state">Dry fully</span></div></a></li>
+<li><a href="#ltp-step-4">
+<img class="ltp-plate" src="images/04-distant-haze.webp" alt="" width="1145" height="1374" data-pines="4"><div><h3><small>04</small> Warm haze</h3><b>No. 10 at satin</b>
+<p>Tint the distant V with weak tea. Keep the diagonal light.</p><span class="ltp-state">Dry fully</span></div></a></li>
+<li><a href="#ltp-step-5">
+<img class="ltp-plate" src="images/05-sunbeams.webp" alt="" width="1145" height="1374" data-pines="5"><div><h3><small>05</small> Two rays</h3><b>No. 10 + No. 4</b>
+<p>Shade both sides. Pull one soft dividing stroke down-left.</p><span class="ltp-state">Dry fully</span></div></a></li>
+<li><a href="#ltp-step-6">
+<img class="ltp-plate" src="images/06-near-pines.webp" alt="" width="1145" height="1374" data-pines="6"><div><h3><small>06</small> Near pines</h3><b>Rounds on dry</b>
+<p>Taper trunks, press uneven clusters. Keep sky holes and warm tips.</p><span class="ltp-state">Dry fully</span></div></a></li>
+<li><a href="#ltp-step-7">
+<img class="ltp-plate" src="images/07-forest-floor.webp" alt="" width="1145" height="1374" data-pines="7"><div><h3><small>07</small> Ground</h3><b>Flat at satin</b>
+<p>Save a broken gold strip. Let shadows rise slightly to the right.</p><span class="ltp-state">Dry fully</span></div></a></li>
+<li><a href="#ltp-step-8">
+<img class="ltp-plate" src="images/08-finished-painting.webp" alt="" width="1145" height="1374" data-pines="8"><div><h3><small>08</small> Last marks</h3><b>Rounds on dry</b>
+<p>Add three dark notes and a few grass tips. Step back six feet.</p><span class="ltp-state">Stop</span></div></a></li></ol><div class="ltp-links ltp-onweb"><a class="ltp-primary" href="#ltp-step-1">Begin step 1 <svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a><button type="button" class="ltp-js ltp-print-link" data-print="steps"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h1"/></svg>Print easel sheet</button>
+<a class="ltp-download" href="images/easel-sheet.png" download>Download easel sheet (PNG)</a></div></div></section>
+
+<section id="ltp-step-1" class="ltp-sheet ltp-painting"><div class="ltp-wrap"><div class="ltp-step-intro">
+<div class="ltp-heading"><p class="ltp-eyebrow">Step 1 of 8 &nbsp; / &nbsp; Pass 01 · Sky wash</p><h2>Keep the center of the sun dry</h2><p class="ltp-lead">Give the sky and the ground a common warmth. Protect the brightest light before the first stroke.</p></div></div>
+<div class="ltp-step-body"><div class="ltp-study"><div><figure class="ltp-picture" data-art="1">
+<img class="ltp-plate" src="images/01-first-light.webp" alt="A warm transparent gold wash with a tiny white sun just right of center and pale peach fading upward." width="1145" height="1374" data-pines="1">
+<button type="button" class="ltp-zoom ltp-js" aria-label="Enlarge step 1" data-open="1"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></figure><div class="ltp-artcap"><span>Step 1 &nbsp;·&nbsp; Checkpoint</span></div>
+<div class="ltp-under-art"><div><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg> <span>Work 3–5 min</span></div><b>No drying break</b></div>
+<div class="ltp-toolsbar ltp-onweb"><a class="ltp-quiet" href="#ltp-palette"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4c-4 4-7 8-7 11a7 7 0 0 0 14 0c0-3-4-8-7-11zM8 16q.5 2 3 2.5"/></svg> Mixing chart</a></div>
+</div></div>
+<div class="ltp-direction">
+<dl class="ltp-recipe"><div><dt>Brush &amp; paper</dt><dd>Soft flat, full. No. 4, half load. Start dry, then wet the sheet evenly until glossy. Keep the little sun dry.</dd></div><div><dt>Mix by brushload</dt><dd>6 yellow + a touch of burnt, tea. For peach use 4 raw + 1 rose, weak tea. For the base use 3 raw + 1 burnt, tea.</dd></div></dl>
+<aside class="ltp-caution"><strong>Before you paint</strong>
+<p>Read step 2 and premix its clouds now. Skip masking fluid. Paint around the disk. Masking the halo would give it a hard rim.</p></aside>
+<ol class="ltp-moves">
+<li><b>Reserve the light.</b> Put two tiny pencil ticks 4 mm apart. Wet around a dry island about 10 mm across, then wet the rest. With the No. 4, bring pale gold inward to the ticks, leaving a 4 mm paper disk.</li>
+<li><b>Spread warmth outward.</b> With the flat, carry the pale gold sideways. Strengthen the yellow a brush-width from the sun. Pull the foundation wash down through the future woods and field. A wash is a broad layer of fluid color.</li>
+<li><b>Join the sky.</b> Rinse well. Sweep the peach across the middle, fading upward into clean water. Leave the top fifth nearly clear. Wick away any bead with a thirsty brush. Keep the board level.</li></ol>
+</div></div>
+<div class="ltp-rescuebar"><aside><strong>Continue at satin sheen</strong>
+<p>You see one white sun in a pale halo, an unbroken warm lower half and a reflective upper sky. Start step 2 while that sky is moist.</p></aside><aside><strong>If it goes wrong</strong>
+<p>If color creeps in, touch the wet spot once with the tip of a clean, thirsty brush. Lift straight up. Leave a slightly irregular disk alone.</p></aside></div>
+<p class="ltp-takeaway">If the sky loses its shine, dry fully and rewet the top gently before step 2.</p>
+<div class="ltp-stepnav ltp-onweb"><a class="ltp-textlink" href="#ltp-practice"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m6-6-6 6 6 6"/></svg> Warm-ups</a><a class="ltp-quiet" href="#ltp-steps" aria-label="All eight painting steps"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span> All steps</span></a><a class="ltp-textlink" href="#ltp-step-2">Next step <svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></div></section>
+
+<section id="ltp-step-2" class="ltp-sheet ltp-painting ltp-wash"><div class="ltp-wrap"><div class="ltp-step-intro">
+<div class="ltp-heading"><p class="ltp-eyebrow">Step 2 of 8 &nbsp; / &nbsp; Pass 01 · Sky wash</p><h2>Float the high clouds</h2><p class="ltp-lead">Build a cool ceiling across the top quarter. Leave the peach gaps open so the sky glows from below.</p></div></div>
+<div class="ltp-step-body"><div class="ltp-study"><div><figure class="ltp-picture" data-art="2">
+<img class="ltp-plate" src="images/02-high-clouds.webp" alt="Soft blue-gray clouds roll across the upper quarter above a reserve of warm peach and gold." width="1145" height="1374" data-pines="2">
+<button type="button" class="ltp-zoom ltp-js" aria-label="Enlarge step 2" data-open="2"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></figure><div class="ltp-artcap"><span>Step 2 &nbsp;·&nbsp; Checkpoint</span><button type="button" class="ltp-js ltp-quiet" data-open="1"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg> Previous study</button></div>
+<div class="ltp-under-art"><div><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg> <span>Work 2–4 min</span></div><b>Dry about 20–35 min</b></div>
+<div class="ltp-toolsbar ltp-onweb"><a class="ltp-quiet" href="#ltp-palette"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4c-4 4-7 8-7 11a7 7 0 0 0 14 0c0-3-4-8-7-11zM8 16q.5 2 3 2.5"/></svg> Mixing chart</a></div>
+</div></div>
+<div class="ltp-direction">
+<dl class="ltp-recipe"><div><dt>Brush &amp; paper</dt><dd>No. 10 round, half loaded. Start on the satin sheet from step 1. The brush should carry less water than the paper.</dd></div><div><dt>Mix by brushload</dt><dd>4 blue + 1 burnt + a touch of rose, coffee. Keep a second puddle diluted to tea for soft edges.</dd></div></dl>
+<aside class="ltp-caution"><strong>Before you paint</strong>
+<p>Blue meeting wet yellow can go green. Keep an open strip of peach between them. Stop as soon as the shine goes patchy.</p></aside>
+<ol class="ltp-moves">
+<li><b>Use wet-on-wet.</b> Place fluid paint onto moist paper. Lay the side of the round at the upper left, sweep toward the center and lift. Start again from the upper right at a different angle. Leave a peach break between the lobes.</li>
+<li><b>Give the clouds weight.</b> As the color spreads, touch stronger gray into two upper shadows. Keep the lowest edges pale. Carry the last diluted curl down to about 25% of the height. Stop well above the sun.</li>
+<li><b>Watch one edge.</b> If the color spreads a few millimeters, let it. If it races, blot the brush and wait. If it sits still on a matte surface, stop. A fresh drop there can push out a cauliflower-shaped rim.</li></ol>
+</div></div>
+<div class="ltp-rescuebar"><aside><strong>Dry completely</strong>
+<p>The cloud shapes overlap softly. You can still see a wide warm band above the sun. Wait for a matte, room-temperature surface.</p></aside><aside><strong>If it goes wrong</strong>
+<p>If blue strays downward, take up the leading bead with a thirsty tip while glossy. Once matte, leave it. Rubbing now will dull the peach.</p></aside></div>
+<p class="ltp-takeaway">An early dry edge is recoverable. Scrubbing a half-dry wash is much harder to undo.</p>
+<div class="ltp-stepnav ltp-onweb"><a href="#ltp-step-1" class="ltp-textlink"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m6-6-6 6 6 6"/></svg> Previous</a><a class="ltp-quiet" href="#ltp-steps" aria-label="All eight painting steps"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span> All steps</span></a><a class="ltp-textlink" href="#ltp-step-3">Next step <svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></div></section>
+
+<section id="ltp-step-3" class="ltp-sheet ltp-painting"><div class="ltp-wrap"><div class="ltp-step-intro">
+<div class="ltp-heading"><p class="ltp-eyebrow">Step 3 of 8 &nbsp; / &nbsp; Pass 02 · Lower sky</p><h2>Break the sky into layers</h2><p class="ltp-lead">Place a quieter band of cloud between the high blue and the little horizontal lights above the pines.</p></div></div>
+<div class="ltp-step-body"><div class="ltp-study"><div><figure class="ltp-picture" data-art="3">
+<img class="ltp-plate" src="images/03-cloud-shelf.webp" alt="A lower lavender cloud shelf and thin salmon bars frame the white sun in the warm sky." width="1145" height="1374" data-pines="3">
+<button type="button" class="ltp-zoom ltp-js" aria-label="Enlarge step 3" data-open="3"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></figure><div class="ltp-artcap"><span>Step 3 &nbsp;·&nbsp; Checkpoint</span><button type="button" class="ltp-js ltp-quiet" data-open="2"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg> Previous study</button></div>
+<div class="ltp-under-art"><div><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg> <span>Work 5–8 min</span></div><b>Dry about 12–20 min</b></div>
+<div class="ltp-toolsbar ltp-onweb"><a class="ltp-quiet" href="#ltp-palette"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4c-4 4-7 8-7 11a7 7 0 0 0 14 0c0-3-4-8-7-11zM8 16q.5 2 3 2.5"/></svg> Mixing chart</a></div>
+</div></div>
+<div class="ltp-direction">
+<dl class="ltp-recipe"><div><dt>Brush &amp; paper</dt><dd>No. 10 round, half loaded. Work over dry paint. Rewet only the lower cloud band to satin. No. 4 for the dry sky.</dd></div><div><dt>Mix by brushload</dt><dd>3 blue + 1 burnt + ½ rose, tea to coffee. For the little warm bars use 4 raw + 1 rose, weak tea.</dd></div></dl>
+<aside class="ltp-caution"><strong>Before you paint</strong>
+<p>Save the bright strip at 42–48% down. A single continuous dark line here would cut straight across the light.</p></aside>
+<ol class="ltp-moves">
+<li><b>Dampen a broken band.</b> Brush clean water lightly from 26% to 37% down, higher at the right. Keep the upper edge uneven. A glaze is a transparent layer over dry color. Touch yours in without disturbing the first wash.</li>
+<li><b>Shape the shelf.</b> Sweep the gray across in two or three broad, linked strokes. Concentrate color high on the right. Soften the underside with the side of a clean blotted brush. Leave gaps of peach above and below.</li>
+<li><b>Use wet-on-dry.</b> On the untouched dry strip below, drag the No. 4 sideways for two thin, broken peach bars. Skip the halo. Lose one end with a barely damp tip. These sharper marks bring the low clouds forward.</li></ol>
+</div></div>
+<div class="ltp-rescuebar"><aside><strong>Dry completely</strong>
+<p>A lower gray shelf floats clear of the sun. Warm slivers show between layers. The white center and pale glow still dominate.</p></aside><aside><strong>If it goes wrong</strong>
+<p>If the shelf makes a straight stripe, interrupt one wet section with a thirsty brush. If dry, leave its ends for the pines to cover.</p></aside></div>
+<p class="ltp-takeaway">The pale gaps do more to separate the clouds than another layer of gray.</p>
+<div class="ltp-stepnav ltp-onweb"><a href="#ltp-step-2" class="ltp-textlink"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m6-6-6 6 6 6"/></svg> Previous</a><a class="ltp-quiet" href="#ltp-steps" aria-label="All eight painting steps"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span> All steps</span></a><a class="ltp-textlink" href="#ltp-step-4">Next step <svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></div></section>
+
+<section id="ltp-step-4" class="ltp-sheet ltp-painting ltp-wash"><div class="ltp-wrap"><div class="ltp-step-intro">
+<div class="ltp-heading"><p class="ltp-eyebrow">Step 4 of 8 &nbsp; / &nbsp; Pass 03 · Distant woods</p><h2>Put warm air in the opening</h2><p class="ltp-lead">Suggest the far tree line with one pale shape. Keep the air under the sun light enough to become the rays.</p></div></div>
+<div class="ltp-step-body"><div class="ltp-study"><div><figure class="ltp-picture" data-art="4">
+<img class="ltp-plate" src="images/04-distant-haze.webp" alt="Pale brown mist forms a shallow V below the sun, with an opening left of center." width="1145" height="1374" data-pines="4">
+<button type="button" class="ltp-zoom ltp-js" aria-label="Enlarge step 4" data-open="4"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></figure><div class="ltp-artcap"><span>Step 4 &nbsp;·&nbsp; Checkpoint</span><button type="button" class="ltp-js ltp-quiet" data-open="3"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg> Previous study</button></div>
+<div class="ltp-under-art"><div><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg> <span>Work 4–6 min</span></div><b>Dry about 12–20 min</b></div>
+<div class="ltp-toolsbar ltp-onweb"><a class="ltp-quiet" href="#ltp-palette"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4c-4 4-7 8-7 11a7 7 0 0 0 14 0c0-3-4-8-7-11zM8 16q.5 2 3 2.5"/></svg> Mixing chart</a></div>
+</div></div>
+<div class="ltp-direction">
+<dl class="ltp-recipe"><div><dt>Brush &amp; paper</dt><dd>No. 10 round, half loaded. Start bone dry. Use clean water on the future woods only, then wait for satin.</dd></div><div><dt>Mix by brushload</dt><dd>3 raw + 1 burnt + 1 blue, weak tea. Try a stroke first. It should look like warm, dusty tan over the gold.</dd></div></dl>
+<aside class="ltp-caution"><strong>Before you paint</strong>
+<p>Keep the sky and the sun dry. Do not give distant trees dark trunks. Individual marks there would bring them too close.</p></aside>
+<ol class="ltp-moves">
+<li><b>Wet a shallow V.</b> Start at about 44% down each outer edge, dipping to 54–55% down at the opening, left of center. Wet below this line almost to the field. Reduce pressure and water toward the foot of the woods.</li>
+<li><b>Place the mist.</b> Touch the side of the round into the damp shape from each side. Make a few low, uneven upward taps at the notch. Let them spread. The far trees should almost disappear against the gold.</li>
+<li><b>Keep a light corridor.</b> Draw the weak color down away from the sun, easing pressure toward the field. Leave the broad diagonal from the sun to the left-center grass mostly gold. The closer woods will narrow it later.</li></ol>
+</div></div>
+<div class="ltp-rescuebar"><aside><strong>Dry completely</strong>
+<p>You see a shallow pale dip left of the sun, soft warm air below it and no distinct trunks. The foreground still looks empty.</p></aside><aside><strong>If it goes wrong</strong>
+<p>If the ridge is too sharp, touch just outside its wet edge with a clean blotted brush and sweep once toward the color. Stop if it has gone matte.</p></aside></div>
+<p class="ltp-takeaway">This is an intentionally faint stage. The next layer will make it visible.</p>
+<div class="ltp-stepnav ltp-onweb"><a href="#ltp-step-3" class="ltp-textlink"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m6-6-6 6 6 6"/></svg> Previous</a><a class="ltp-quiet" href="#ltp-steps" aria-label="All eight painting steps"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span> All steps</span></a><a class="ltp-textlink" href="#ltp-step-5">Next step <svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></div></section>
+
+<section id="ltp-step-5" class="ltp-sheet ltp-painting"><div class="ltp-wrap"><div class="ltp-step-intro">
+<div class="ltp-heading"><p class="ltp-eyebrow">Step 5 of 8 &nbsp; / &nbsp; Pass 03 · Distant woods</p><h2>Paint the shadows between the rays</h2><p class="ltp-lead">Let two unequal shafts appear in the middle woods. Keep them narrower and brighter under the sun.</p></div></div>
+<div class="ltp-step-body"><div class="ltp-study"><div><figure class="ltp-picture" data-art="5">
+<img class="ltp-plate" src="images/05-sunbeams.webp" alt="Two soft shafts slant down-left through the middle woods from the sun beside a small pine." width="1145" height="1374" data-pines="5">
+<button type="button" class="ltp-zoom ltp-js" aria-label="Enlarge step 5" data-open="5"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></figure><div class="ltp-artcap"><span>Step 5 &nbsp;·&nbsp; Checkpoint</span><button type="button" class="ltp-js ltp-quiet" data-open="4"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg> Previous study</button></div>
+<div class="ltp-under-art"><div><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg> <span>Work 6–10 min</span></div><b>Dry about 15–25 min</b></div>
+<div class="ltp-toolsbar ltp-onweb"><a class="ltp-quiet" href="#ltp-palette"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4c-4 4-7 8-7 11a7 7 0 0 0 14 0c0-3-4-8-7-11zM8 16q.5 2 3 2.5"/></svg> Mixing chart</a><a class="ltp-quiet" href="#ltp-rays"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M9 5H3v14h6M15 5h6v14h-6M3 16l4-5 2 2M15 13l2-3 4 6"/></svg> Ray study</a></div>
+</div></div>
+<div class="ltp-direction">
+<dl class="ltp-recipe"><div><dt>Brush &amp; paper</dt><dd>No. 10, half loaded, on locally satin paper. No. 4 on dry sky for treetops. Keep a clean, blotted flat ready.</dd></div><div><dt>Mix by brushload</dt><dd>Mix both to coffee strength. Woods use 2 burnt + 2 blue + 1 raw. Tips use 2 raw + 1 burnt + a touch of blue.</dd></div></dl>
+<aside class="ltp-caution"><strong>Before you paint</strong>
+<p>Practice the motion first. Keep the bands pale gold. White stripes or parallel edges will make the light look solid.</p></aside>
+<ol class="ltp-moves">
+<li><b>Set the aim.</b> Sight from the sun toward 30% and 40% across, both about 73% down. Rewet just the broad area below the treetops to satin. Sweep the woodland mix down-left on each side of this fan. Leave the warm center clear.</li>
+<li><b>Divide the light.</b> With the round’s tip start just below the sun. Pull a thin shadow between the shafts, widening it as you go. Skim one edge with the blotted flat, easing off before the grass. Soften the weaker shaft more.</li>
+<li><b>Join the crowns.</b> Tap uneven pines on dry sky. Join the bases to the banks. If they dry, pause and return on dry paper. Keep the notch pale. At 60% across, use the No. 4 for a crooked stem and three short, warm, flat tiers beside the sun. Leave holes in the crown.</li></ol>
+</div></div>
+<div class="ltp-rescuebar"><aside><strong>Dry completely</strong>
+<p>Both beams point back to one sun. The left one is stronger. The soft ends disappear just above the grass. The notch remains visible.</p></aside><aside><strong>If it goes wrong</strong>
+<p>If the gaps fill, draw a clean thirsty brush down-left once while satin. This is lifting, or removing wet pigment. On dry paper, deepen one side instead.</p></aside></div>
+<p class="ltp-takeaway">This is negative painting. Paint around the light so that the gold shows through.</p>
+<div class="ltp-stepnav ltp-onweb"><a href="#ltp-step-4" class="ltp-textlink"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m6-6-6 6 6 6"/></svg> Previous</a><a class="ltp-quiet" href="#ltp-steps" aria-label="All eight painting steps"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span> All steps</span></a><a class="ltp-textlink" href="#ltp-step-6">Next step <svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></div></section>
+
+<section id="ltp-step-6" class="ltp-sheet ltp-painting ltp-wash"><div class="ltp-wrap"><div class="ltp-step-intro">
+<div class="ltp-heading"><p class="ltp-eyebrow">Step 6 of 8 &nbsp; / &nbsp; Pass 04 · Near shapes</p><h2>Frame the glow with open pines</h2><p class="ltp-lead">Bring the left trunk and the two tall right pines forward. Their dark weight makes the middle distance recede.</p></div></div>
+<div class="ltp-step-body"><div class="ltp-study"><div><figure class="ltp-picture" data-art="6">
+<img class="ltp-plate" src="images/06-near-pines.webp" alt="Dark open boughs frame the left side. Two tall pines rise on the right above a pale, unfinished field." width="1145" height="1374" data-pines="6">
+<button type="button" class="ltp-zoom ltp-js" aria-label="Enlarge step 6" data-open="6"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></figure><div class="ltp-artcap"><span>Step 6 &nbsp;·&nbsp; Checkpoint</span><button type="button" class="ltp-js ltp-quiet" data-open="5"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg> Previous study</button></div>
+<div class="ltp-under-art"><div><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg> <span>Work 12–18 min</span></div><b>Dry about 15–25 min</b></div>
+<div class="ltp-toolsbar ltp-onweb"><a class="ltp-quiet" href="#ltp-palette"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4c-4 4-7 8-7 11a7 7 0 0 0 14 0c0-3-4-8-7-11zM8 16q.5 2 3 2.5"/></svg> Mixing chart</a></div>
+</div></div>
+<div class="ltp-direction">
+<dl class="ltp-recipe"><div><dt>Brush &amp; paper</dt><dd>No. 10 round, half loaded. No. 4 with a fine point. Work on bone-dry sky. Soften only selected tips and bases.</dd></div><div><dt>Mix by brushload</dt><dd>3 blue + 2 burnt + 1 raw, milk. For lit tips, 2 raw + 1 burnt + a touch of blue, coffee.</dd></div></dl>
+<aside class="ltp-caution"><strong>Before you paint</strong>
+<p>Leave more sky holes than you think you need. Dark paint can close them later. Avoid outlining every bough in gold.</p></aside>
+<ol class="ltp-moves">
+<li><b>Set the trunks.</b> With the No. 4 pull upward, easing pressure to taper. Crop the left trunk at 2% across. Set the two right tips at 80% across, 31% down and 91% across, 25% down. Interrupt the lines behind foliage.</li>
+<li><b>Build broken clusters.</b> Curve a few left branches up and inward. Press the side of the No. 10, twist, then lift. Join the shaded undersides. Let the right trees stand apart above the bank. Vary both the gaps and the branch lengths.</li>
+<li><b>Turn toward the light.</b> Touch warm tip color into a few wet inner edges. Soften two or three with a blotted tip. Leave others crisp. Merge lower trunks into a cooler wash at the sides. Use the point to paint around two tiny grass heads at lower left. Keep the beams open.</li></ol>
+</div></div>
+<div class="ltp-rescuebar"><aside><strong>Dry completely</strong>
+<p>The left bank feels heavier. You can see through the right pines. The warm tree by the sun remains much lighter than the foreground.</p></aside><aside><strong>If it goes wrong</strong>
+<p>If a pine looks like a ladder, join two tiers on one side and skip the opposite branch. If a wet edge closes, lift one gap and leave the rest.</p></aside></div>
+<p class="ltp-takeaway">Vary the dark mix. More blue cools a shadow and more burnt sienna warms it.</p>
+<div class="ltp-stepnav ltp-onweb"><a href="#ltp-step-5" class="ltp-textlink"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m6-6-6 6 6 6"/></svg> Previous</a><a class="ltp-quiet" href="#ltp-steps" aria-label="All eight painting steps"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span> All steps</span></a><a class="ltp-textlink" href="#ltp-step-7">Next step <svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></div></section>
+
+<section id="ltp-step-7" class="ltp-sheet ltp-painting"><div class="ltp-wrap"><div class="ltp-step-intro">
+<div class="ltp-heading"><p class="ltp-eyebrow">Step 7 of 8 &nbsp; / &nbsp; Pass 04 · Near shapes</p><h2>Let light skim the grass</h2><p class="ltp-lead">Settle the trees onto a sloping field. Give the rays a small warm landing place without adding a path.</p></div></div>
+<div class="ltp-step-body"><div class="ltp-study"><div><figure class="ltp-picture" data-art="7">
+<img class="ltp-plate" src="images/07-forest-floor.webp" alt="Blue-brown shadow covers the foreground, leaving a warm oblique strip between the clearing and the rays." width="1145" height="1374" data-pines="7">
+<button type="button" class="ltp-zoom ltp-js" aria-label="Enlarge step 7" data-open="7"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></figure><div class="ltp-artcap"><span>Step 7 &nbsp;·&nbsp; Checkpoint</span><button type="button" class="ltp-js ltp-quiet" data-open="6"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg> Previous study</button></div>
+<div class="ltp-under-art"><div><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg> <span>Work 6–10 min</span></div><b>Dry about 15–30 min</b></div>
+<div class="ltp-toolsbar ltp-onweb"><a class="ltp-quiet" href="#ltp-palette"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4c-4 4-7 8-7 11a7 7 0 0 0 14 0c0-3-4-8-7-11zM8 16q.5 2 3 2.5"/></svg> Mixing chart</a></div>
+</div></div>
+<div class="ltp-direction">
+<dl class="ltp-recipe"><div><dt>Brush &amp; paper</dt><dd>Soft flat, full for the undercolor, half loaded for shadow. No. 10 for joins. Start dry, then work at satin.</dd></div><div><dt>Mix by brushload</dt><dd>3 yellow + 2 raw + 1 burnt, tea. For shade use 3 blue + 3 burnt + ½ rose, milk. Warm part with extra burnt.</dd></div></dl>
+<aside class="ltp-caution"><strong>Before you paint</strong>
+<p>Plan the lit patch before laying shadow. It runs across the slope at 74–76% down. Leave parts of it untouched by the dark wash.</p></aside>
+<ol class="ltp-moves">
+<li><b>Warm the field.</b> Brush a thin gold layer over the lower quarter, brushing almost horizontally. Run it slightly uphill to the right. Soften only a few joins at the foot of the trees so the field meets the woods.</li>
+<li><b>Keep a broken strip.</b> At satin sheen, draw shadow from the corners around the saved grass tips. Leave a narrow, uneven patch of gold from about 16% to 55% across, below the rays. Break its ends with the corner of the flat.</li>
+<li><b>Change the temperature.</b> Touch the warmer brown into the middle of the field. Place the cooler violet-brown low on the right. Let the strokes merge on their own. A second, dimmer band can echo the slope closer to you.</li></ol>
+</div></div>
+<div class="ltp-rescuebar"><aside><strong>Dry completely</strong>
+<p>The sunlight lies across the field. The bottom is quieter and darker than the clearing. No stick or bright streak competes with the sun.</p></aside><aside><strong>If it goes wrong</strong>
+<p>If the strip is too even, soften and interrupt one end while wet. If it vanishes, let it dry and deepen a small adjacent shadow once.</p></aside></div>
+<p class="ltp-takeaway">A broad quiet foreground lets the eye travel up the shafts toward the light.</p>
+<div class="ltp-stepnav ltp-onweb"><a href="#ltp-step-6" class="ltp-textlink"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m6-6-6 6 6 6"/></svg> Previous</a><a class="ltp-quiet" href="#ltp-steps" aria-label="All eight painting steps"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span> All steps</span></a><a class="ltp-textlink" href="#ltp-step-8">Next step <svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></div></section>
+
+<section id="ltp-step-8" class="ltp-sheet ltp-painting ltp-wash"><div class="ltp-wrap"><div class="ltp-step-intro">
+<div class="ltp-heading"><p class="ltp-eyebrow">Step 8 of 8 &nbsp; / &nbsp; Pass 05 · Accents</p><h2>Choose the last few marks</h2><p class="ltp-lead">Set the darkest notes under the boughs. Add just enough broken grass to show the surface of the field.</p></div></div>
+<div class="ltp-step-body"><div class="ltp-study"><div><figure class="ltp-picture" data-art="8">
+<img class="ltp-plate" src="images/08-finished-painting.webp" alt="The finished watercolor. Beneath a blue-gray sky, two golden rays stream down-left past dark pines onto a patch of tawny grass." width="1145" height="1374" data-pines="8">
+<button type="button" class="ltp-zoom ltp-js" aria-label="Enlarge finished painting" data-open="8"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></figure><div class="ltp-artcap"><span>Step 8 &nbsp;·&nbsp; Checkpoint</span><button type="button" class="ltp-js ltp-quiet" data-open="7"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg> Previous study</button></div>
+<div class="ltp-under-art"><div><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg> <span>Work 4–7 min</span></div><b>Dry about 10–20 min</b></div>
+<div class="ltp-toolsbar ltp-onweb"><a class="ltp-quiet" href="#ltp-palette"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4c-4 4-7 8-7 11a7 7 0 0 0 14 0c0-3-4-8-7-11zM8 16q.5 2 3 2.5"/></svg> Mixing chart</a></div>
+</div></div>
+<div class="ltp-direction">
+<dl class="ltp-recipe"><div><dt>Brush &amp; paper</dt><dd>No. 4, pointed with a small load. No. 10, nearly dry. Work only on a bone-dry painting. Test each mark first.</dd></div><div><dt>Mix by brushload</dt><dd>3 blue + 2 burnt, cream for darks. For warm grass use 3 yellow + 2 raw + 1 burnt, coffee, blotted well.</dd></div></dl>
+<aside class="ltp-caution"><strong>Before you paint</strong>
+<p>Transparent yellow cannot make a dark field lighter. Put grass marks on saved gold. Leave any missing bright flecks out.</p></aside>
+<ol class="ltp-moves">
+<li><b>Place three dark notes.</b> Pick the underside of a left branch, part of the near trunk and one right trunk base. Use the No. 4 and let each stroke taper away. Beside the sun, sharpen just one short branch if needed.</li>
+<li><b>Find the grass in the light.</b> At the lower left, flick two or three stems up through the pale patch. Add a few shadow touches beside the saved light heads. Use the surrounding dark to make the lighter paper show.</li>
+<li><b>Dry brush once.</b> Blot the No. 10 until a trial stroke skips. Drag its side almost flat across a small part of the lit strip. The raised paper catches paint and leaves tiny gaps. Step back before adding anything else.</li></ol>
+</div></div>
+<div class="ltp-rescuebar"><aside><strong>Stop and step back</strong>
+<p>From six feet away, the sun draws your eye first. The shafts lead to the clearing. The nearest trunks are distinct, the far ones suggested.</p></aside><aside><strong>If it goes wrong</strong>
+<p>If a fresh mark is too dark, blot once. Resist a final overall glaze. When dry, peel the tape slowly back over itself, away from the painted edge.</p></aside></div>
+<p class="ltp-takeaway">The last decision is what to leave untouched. A quiet corner needs no decoration.</p>
+<div class="ltp-stepnav ltp-onweb"><a href="#ltp-step-7" class="ltp-textlink"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m6-6-6 6 6 6"/></svg> Previous</a><a class="ltp-quiet" href="#ltp-steps" aria-label="All eight painting steps"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span> All steps</span></a><a class="ltp-textlink" href="#ltp-finish">Finishing check <svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></div></section>
+
+<section id="ltp-finish" class="ltp-sheet"><div class="ltp-wrap">
+<div class="ltp-heading"><p class="ltp-eyebrow">Troubleshooting</p><h2>When to fix it and when to stop</h2><p class="ltp-lead">First check the surface. A shiny wash is still moving. A cool, matte wash is fragile. Let it dry before deciding what to change.</p></div><div class="ltp-problems"><div><div><strong>Muddy or green sky</strong>
+<p>A dirty seam appears where blue meets yellow.</p></div>
+<p>Rinse between colors and keep a pale peach gap. While glossy, wick away a bead. Once dry, leave a small neutral patch as cloud shadow. More mixing will dull it.</p></div><div><div><strong>Blooms or backruns</strong>
+<p>A pale pool develops a dark, branching rim.</p></div>
+<p>Water has flowed back into a drying wash. Blot the brush and remove the feeding puddle at its source. Avoid chasing the rim. A small bloom can become a cloud edge.</p></div><div><div><strong>Hard cloud or ray</strong>
+<p>An edge looks cut out.</p></div>
+<p>On a wet edge, run a clean blotted brush just along the outside. On dry paint, test on scrap, dampen a short section and lift once. Stop if the grain begins to roughen.</p></div><div><div><strong>Flat, heavy shadows</strong>
+<p>The forest reads as one black wall.</p></div>
+<p>Use blue and burnt sienna with less water for depth. Keep the inner pines warm. If the shadow is already dark, leave it and sharpen only a few gaps at its edge.</p></div><div><div><strong>Lost highlights</strong>
+<p>The sun or grass has filled with color.</p></div>
+<p>Blot fresh paint once. If dry, test gentle lifting with clean water on a scrap. Some paints stain. Keep a tinted sun and deepen a nearby warm branch. Avoid scraping.</p></div><div><div><strong>Light feels artificial</strong>
+<p>The two rays look like matching ribbons.</p></div>
+<p>Check that both lead to the disk. Soften one edge, shorten the weaker beam and lose the ends. A thin glaze of the mist mix over one dry shaft can lower its contrast.</p></div><div><div><strong>Overworked paper</strong>
+<p>Fuzz, streaks or dull, uneven patches appear.</p></div>
+<p>Stop brushing immediately. Let the area dry. Leave damaged fibers alone. If you still need contrast, make one clean mark on intact paper nearby.</p></div></div><h3>The six-foot check</h3><ul class="ltp-checks">
+<li><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>The white sun catches my eye first.</li>
+<li><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>The rays fade into a quieter patch of grass.</li>
+<li><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>I can see pale, middle and near trees.</li>
+<li><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>One crisp bough sits beside soft haze.</li>
+<li><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>The foreground stays quieter than the sky.</li>
+<li><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>I can still see light coming through the color.</li></ul><p class="ltp-takeaway">If these hold, set the brush down. If one fails, choose one correction, let it dry and look again.</p></div></section>
+
+</div>
+<div class="ltp-endnote"><div class="ltp-wrap"><div><svg class="ltp-brandmark" width="47" height="44" viewBox="0 0 54 48" fill="none" aria-hidden="true"><circle cx="31" cy="21" r="14" fill="#DE9452"/><path fill="#224C40" d="M13 2 6 17l4-2-7 12 6-2-8 12 11-2v6h3v-6l11 2-8-12 6 2-7-12 4 2zM29 15l-5 11 3-1-5 8 4-1-5 8h16l-5-8 4 1-5-8 3 1zm13 7-4 8 2-1-3 6 2-.7-4 6h14l-4-6 2 .7-3-6 2 1z"/><path d="M3 42q20-4 48 0M10 45q11-1 26 0" stroke="#224C40" stroke-width="1.4" stroke-linecap="round"/></svg>
+<p><b>Light through the pines</b><span>Digital studies illustrate traditional transparent watercolor techniques. Let your brush marks vary.</span></p></div><a href="#light-through-the-pines">Back to top <svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a></div></div>
+<dialog id="ltp-viewer" aria-labelledby="ltp-viewer-title">
+<div class="ltp-vbar"><span id="ltp-viewer-title" aria-live="polite">Study</span><button type="button" id="ltp-magnify" aria-label="Zoom in"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg><span>Zoom in</span></button><button type="button" id="ltp-dismiss" aria-label="Close enlarged artwork"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
+<div class="ltp-enlarged" tabindex="0"><img id="ltp-full" alt="" src="images/08-finished-painting.webp"></div>
+<div class="ltp-vnav"><button type="button" id="ltp-vprev"><svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m6-6-6 6 6 6"/></svg> Previous</button><span id="ltp-vcount"></span><button type="button" id="ltp-vnext">Next <svg class="ltp-ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button></div>
+</dialog>
+</div>
+<script>
+(() => {
+  const site = document.getElementById("light-through-the-pines");
+  if (!site) return;
+  const root = site.querySelector(".ltp-base");
+  if (!root || root.classList.contains("ltp-ready")) return;
+const descriptions={"photo": "Source photograph of late sunlight breaking through tall pines and reaching a clearing, with a blurred wooden rail at the bottom.", "0": "Sparse pencil guide with a large left trunk, two slender right pines, a small sun and a sloping line for the edge of the clearing.", "1": "A warm transparent gold wash with a tiny white sun just right of center and pale peach fading upward.", "2": "Soft blue-gray clouds roll across the upper quarter above a reserve of warm peach and gold.", "3": "A lower lavender cloud shelf and thin salmon bars frame the white sun in the warm sky.", "4": "Pale brown mist forms a shallow V below the sun, with an opening left of center.", "5": "Two soft shafts slant down-left through the middle woods from the sun beside a small pine.", "6": "Dark open boughs frame the left side. Two tall pines rise on the right above a pale, unfinished field.", "7": "Blue-brown shadow covers the foreground, leaving a warm oblique strip between the clearing and the rays.", "8": "The finished watercolor. Beneath a blue-gray sky, two golden rays stream down-left past dark pines onto a patch of tawny grass.", "9": "Five-tone plan with a pure white sun, pale gold sky and rays, middle gray clouds and haze, and the deepest darks on the outer trees.", "11": "Four stages of the same practice swatch, from pale gold around a white disk to two softly defined diagonal shafts."};
+(() => {
+  'use strict';
+  const $ = (selector,parent=root)=>parent.querySelector(selector);
+  const all = selector=>Array.from(root.querySelectorAll(selector));
+  const menu = $('#ltp-menu'), nav = $('#ltp-chapters'), viewer = $('#ltp-viewer');
+  const menuState = open=>{
+    menu.setAttribute('aria-expanded',String(open));
+    menu.setAttribute('aria-label',open?'Close lesson menu':'Open lesson menu');
+    nav.classList.toggle('ltp-open',open);
+  };
+  menu.addEventListener('click',()=>menuState(!nav.classList.contains('ltp-open')));
+  document.addEventListener('click',e=>{if(!menu.contains(e.target))menuState(false)});
+  root.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&nav.classList.contains('ltp-open')) {menuState(false);menu.focus();}
+  });
+  const anchors=all('#ltp-chapters a');
+  let queued=false;
+  function highlight(){
+    const key=anchors.filter(a=>$(a.hash).getBoundingClientRect().top<window.innerHeight*.34).pop();
+    anchors.forEach(a=>a===key?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+    queued=false;
+  }
+  document.addEventListener('scroll',()=>{if(!queued)requestAnimationFrame(highlight);queued=true},{passive:true});
+  const comparison=$('#ltp-compare');
+  comparison.addEventListener('click',()=>{
+    const on=$('.ltp-hero-image').classList.toggle('ltp-showphoto');
+    comparison.setAttribute('aria-pressed',String(on));
+    $('span',comparison).textContent=on?'Show painting':'Show photo';
+    $('#ltp-mode').textContent=on?'Photo · 5 × 6 crop':'Finished study · 7½ × 9 in';
+  });
+  const order=['photo','0','9','1','2','3','4','5','6','7','8','11'];
+  let current='8';
+  const names={'photo':'Source photograph','0':'Pencil guide','9':'Five-value study','11':'Sunbeam practice','8':'Step 8 · Finished watercolor'};
+  const frame=$('.ltp-enlarged'), image=$('#ltp-full');
+  const magnify=on=>{
+    frame.classList.toggle('ltp-big',on);
+    const title=on?'Fit image':'Zoom in';
+    $('#ltp-magnify span').textContent=title;
+    $('#ltp-magnify').setAttribute('aria-label',title);
+    requestAnimationFrame(()=>{
+      frame.scrollLeft=on?(frame.scrollWidth-frame.clientWidth)*.54:0;
+      frame.scrollTop=on?Math.max(0,frame.scrollHeight*.46-frame.clientHeight*.5):0;
+    });
+  };
+  function display(id){
+    current=id;
+    image.alt=descriptions[id];
+    image.src=$('img[data-pines="'+id+'"]').src;
+    $('#ltp-viewer-title').textContent=names[id]||'Step '+id+' · '+$('#ltp-step-'+id+' h2').textContent;
+    $('#ltp-vcount').textContent=(order.indexOf(id)+1)+' / '+order.length;
+    magnify(false);
+    if(!viewer.open)viewer.showModal();
+  }
+  function turn(d){display(order[(order.indexOf(current)+d+order.length)%order.length])}
+  all('.ltp-picture[data-art]').forEach(f=>f.addEventListener('click',()=>display(f.dataset.art)));
+  all('button[data-open]:not(.ltp-zoom)').forEach(b=>b.addEventListener('click',()=>display(b.dataset.open)));
+  $('#ltp-vprev').addEventListener('click',()=>turn(-1));
+  $('#ltp-vnext').addEventListener('click',()=>turn(1));
+  $('#ltp-dismiss').addEventListener('click',()=>viewer.close());
+  [image,$('#ltp-magnify')].forEach(b=>b.addEventListener('click',()=>magnify(!frame.classList.contains('ltp-big'))));
+  viewer.addEventListener('keydown',e=>{
+    if(!frame.classList.contains('ltp-big')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){
+      e.preventDefault();turn(e.key==='ArrowLeft'?-1:1);
+    }
+  });
+  all('[data-print]').forEach(b=>b.addEventListener('click',async()=>{
+    if(b.dataset.print!=='lesson')root.dataset.only=b.dataset.print;
+    else delete root.dataset.only;
+    if(document.fonts) await document.fonts.ready;
+    document.body.classList.add('ltp-printing');
+    window.print();
+  }));
+  window.addEventListener('afterprint',()=>{delete root.dataset.only;document.body.classList.remove('ltp-printing');});
+  root.addEventListener('click',e=>{
+    const link=e.target.closest('a[href="#light-through-the-pines"]');
+    if(link){ e.preventDefault(); site.scrollIntoView({block:'start'}); }
+  });
+  root.classList.add('ltp-ready');
+  highlight();
+})();
+})();
+</script>
+</div>
+<!-- End of watercolor lesson -->
 
 <footer>
   <p>
